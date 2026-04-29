@@ -10,7 +10,8 @@ import lombok.Setter;
 import org.iesch.TuerceBotas.model.Enums.PaymentMethod;
 import org.iesch.TuerceBotas.model.Enums.PaymentState;
 
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -23,6 +24,9 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(updatable = false, nullable = false, unique = true)
+    private UUID uuid = UUID.randomUUID();
+
     @NotBlank(message = "El concepto no puede estar vacio")
     private String concept;
     @NotNull
@@ -31,7 +35,7 @@ public class Payment {
     @NotNull
     private PaymentMethod paymentMethod;
     @NotNull
-    private Date paymentDate;
+    private LocalDate paymentDate;
 
     @Enumerated(EnumType.STRING)
     @NotNull

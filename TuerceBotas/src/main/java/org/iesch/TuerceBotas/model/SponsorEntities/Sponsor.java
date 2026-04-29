@@ -9,6 +9,7 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -20,6 +21,9 @@ public class Sponsor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(updatable = false, nullable = false, unique = true)
+    private UUID uuid = UUID.randomUUID();
 
     @NotBlank(message = "El nif no puede estar vacio")
     @Column(nullable = false, unique = true)

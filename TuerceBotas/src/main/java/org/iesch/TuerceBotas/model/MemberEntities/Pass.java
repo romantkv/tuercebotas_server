@@ -9,8 +9,9 @@ import lombok.Setter;
 import org.iesch.TuerceBotas.model.Enums.PassState;
 import org.iesch.TuerceBotas.model.Enums.PassType;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -23,10 +24,13 @@ public class Pass {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(updatable = false, nullable = false, unique = true)
+    private UUID uuid = UUID.randomUUID();
+
     @NotNull
-    private Date startDate;
+    private LocalDate startDate;
     @NotNull
-    private Date endDate;
+    private LocalDate endDate;
     @NotNull
     private Double price;
 

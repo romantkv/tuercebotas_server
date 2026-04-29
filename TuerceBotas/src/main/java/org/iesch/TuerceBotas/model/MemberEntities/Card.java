@@ -9,6 +9,7 @@ import lombok.Setter;
 import org.iesch.TuerceBotas.model.Enums.CardState;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -20,6 +21,9 @@ public class Card {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(updatable = false, nullable = false, unique = true)
+    private UUID uuid = UUID.randomUUID();
 
     @Column(nullable = false, unique = true)
     private Long cardNumber;

@@ -10,9 +10,11 @@ import lombok.Setter;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
 import org.iesch.TuerceBotas.model.Enums.MemberType;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -24,6 +26,9 @@ public class Member {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(updatable = false, nullable = false, unique = true)
+    private UUID uuid = UUID.randomUUID();
 
     @NotBlank(message = "El dni no puede estar vacio")
     @Column(nullable = false, unique = true)
@@ -42,7 +47,7 @@ public class Member {
     private String phoneNumber;
 
     @NotNull
-    private Date registerDate;
+    private LocalDate registerDate;
 
     @Enumerated(EnumType.STRING)
     @NotNull
