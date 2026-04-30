@@ -1,7 +1,9 @@
 package org.iesch.TuerceBotas.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.Enums.PassState;
 import org.iesch.TuerceBotas.model.Enums.PassType;
 import org.iesch.TuerceBotas.model.MemberEntities.Pass;
@@ -13,6 +15,8 @@ import java.util.UUID;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class PassResponseDTO {
 
     private UUID uuid;

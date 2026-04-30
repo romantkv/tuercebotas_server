@@ -3,21 +3,18 @@ package org.iesch.TuerceBotas.model.MemberEntities;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
 import org.iesch.TuerceBotas.model.Enums.MemberType;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -27,6 +24,7 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Builder.Default
     @Column(updatable = false, nullable = false, unique = true)
     private UUID uuid = UUID.randomUUID();
 
@@ -39,7 +37,7 @@ public class Member {
     @NotBlank
     private String lastName;
     @NotNull
-    private Date birthDate;
+    private LocalDate birthDate;
     private String address;
     @NotBlank(message = "El email no puede estar vacio")
     @Column(nullable = false,unique = true)
@@ -52,19 +50,26 @@ public class Member {
     @Enumerated(EnumType.STRING)
     @NotNull
     private MemberType memberType;
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @NotNull
-    private MemberState memberState;
+    private MemberState memberState = MemberState.ACTIVE;
 
     @NotBlank
     private String passwd;
 
     @NotNull
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "card_id", referencedColumnName = "id")
     private Card card;
 
+    @Builder.Default
     @NotNull
     @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Pass> passes;
+    private List<Pass> passes = new ArrayList<>();
+
+    @PrePersist
+    protected void onCreate(){
+        this.registerDate = LocalDate.now();
+    }
 }

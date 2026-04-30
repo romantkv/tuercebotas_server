@@ -1,7 +1,9 @@
 package org.iesch.TuerceBotas.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
 import org.iesch.TuerceBotas.model.Enums.MemberType;
 import org.iesch.TuerceBotas.model.MemberEntities.Member;
@@ -12,6 +14,8 @@ import java.util.UUID;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class MemberResponseDTO {
 
     private UUID uuid;

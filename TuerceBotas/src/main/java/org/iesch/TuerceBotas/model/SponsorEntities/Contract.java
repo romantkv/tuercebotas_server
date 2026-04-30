@@ -10,6 +10,7 @@ import org.iesch.TuerceBotas.model.Enums.BenefitType;
 import org.iesch.TuerceBotas.model.Enums.ContractState;
 import org.iesch.TuerceBotas.model.Enums.SponsorshipType;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -29,9 +30,9 @@ public class Contract {
     private UUID uuid = UUID.randomUUID();
 
     @NotNull
-    private Date startDate;
+    private LocalDate startDate;
     @NotNull
-    private Date endDate;
+    private LocalDate endDate;
 
     private Double paymentAmount;
 

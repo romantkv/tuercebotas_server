@@ -2,10 +2,7 @@ package org.iesch.TuerceBotas.model.MemberEntities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.iesch.TuerceBotas.model.Enums.PassState;
 import org.iesch.TuerceBotas.model.Enums.PassType;
 
@@ -15,6 +12,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -52,5 +50,11 @@ public class Pass {
     @NotNull
     @OneToMany(mappedBy = "pass", cascade = CascadeType.ALL)
     private List<Payment> payments;
+
+    @PrePersist
+    protected void onCreate(){
+        this.startDate = LocalDate.now();
+        this.startDate = LocalDate.now().plusYears(1);
+    }
 
 }

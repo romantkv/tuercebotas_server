@@ -1,7 +1,9 @@
 package org.iesch.TuerceBotas.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.Enums.PaymentMethod;
 import org.iesch.TuerceBotas.model.Enums.PaymentState;
 import org.iesch.TuerceBotas.model.MemberEntities.Payment;
@@ -11,6 +13,8 @@ import java.util.UUID;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class PaymentResponseDTO {
 
     private UUID uuid;
