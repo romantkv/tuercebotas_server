@@ -3,9 +3,12 @@ package org.iesch.TuerceBotas.service;
 import jakarta.transaction.Transactional;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
+import org.iesch.TuerceBotas.config.JwtUtils;
 import org.iesch.TuerceBotas.config.MemberMapper;
+import org.iesch.TuerceBotas.dto.responses.AuthResponseDTO;
 import org.iesch.TuerceBotas.dto.MemberRegistrationDTO;
-import org.iesch.TuerceBotas.dto.MemberResponseDTO;
+import org.iesch.TuerceBotas.dto.responses.MemberResponseDTO;
+import org.iesch.TuerceBotas.exceptions.BusinessException;
 import org.iesch.TuerceBotas.exceptions.LoginFailedException;
 import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.model.MemberEntities.Member;
@@ -21,8 +24,9 @@ public class MemberService {
     private final MemberRepository memberRepository;
     private final PasswordEncoder encoder;
     private final MemberMapper memberMapper;
+    private final JwtUtils jwtUtils;
 
-    public MemberResponseDTO memberLogin(String dni, String passwd){
+    public AuthResponseDTO memberLogin(String dni, String passwd){
         Member member = memberRepository.findByDNI(dni).orElseThrow(() ->
                     new LoginFailedException("Login failed, user or password incorrect"));
 
@@ -30,7 +34,9 @@ public class MemberService {
             throw new LoginFailedException("Login failed, user or password incorrect");
         }
 
-        return new MemberResponseDTO(member);
+        String token = jwtUtils.generateToken(member.getUuid());
+
+        return new AuthResponseDTO(new MemberResponseDTO(member),token);
 
     }
 
@@ -39,7 +45,11 @@ public class MemberService {
     }
 
     @Transactional
-    public MemberResponseDTO memberRegistration(MemberRegistrationDTO request){
+    public AuthResponseDTO memberRegistration(MemberRegistrationDTO request){
+        if (!request.getPasswd().equals(request.getRepeatPasswd())){
+            throw new BusinessException("Registration failed, the passwords dont match");
+        }
+
         Member newMember = memberMapper.toEntity(request);
 
         newMember.setPasswd(encoder.encode(request.getPasswd()));
@@ -50,6 +60,8 @@ public class MemberService {
 
         memberRepository.save(newMember);
 
-        return new MemberResponseDTO(newMember);
+        String token = jwtUtils.generateToken(newMember.getUuid());
+
+        return new AuthResponseDTO(new MemberResponseDTO(newMember),token);
     }
 }

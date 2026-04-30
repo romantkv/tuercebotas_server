@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto;
+package org.iesch.TuerceBotas.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

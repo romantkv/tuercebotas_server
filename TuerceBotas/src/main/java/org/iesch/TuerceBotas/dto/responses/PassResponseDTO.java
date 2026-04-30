@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto;
+package org.iesch.TuerceBotas.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.Enums.PassState;
 import org.iesch.TuerceBotas.model.Enums.PassType;
 import org.iesch.TuerceBotas.model.MemberEntities.Pass;
-import org.iesch.TuerceBotas.model.MemberEntities.Payment;
 
 import java.time.LocalDate;
 import java.util.List;
