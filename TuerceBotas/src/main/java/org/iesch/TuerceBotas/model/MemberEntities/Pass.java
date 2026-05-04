@@ -54,7 +54,7 @@ public class Pass {
     @PrePersist
     protected void onCreate(){
         this.startDate = LocalDate.now();
-        this.startDate = LocalDate.now().plusYears(1);
+        this.endDate = LocalDate.now().plusYears(1);
     }
 
 }
