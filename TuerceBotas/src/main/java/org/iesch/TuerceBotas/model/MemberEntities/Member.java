@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
 import org.iesch.TuerceBotas.model.Enums.MemberType;
+import org.iesch.TuerceBotas.model.Enums.Role;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -54,6 +55,10 @@ public class Member {
     @Enumerated(EnumType.STRING)
     @NotNull
     private MemberState memberState = MemberState.ACTIVE;
+
+    @Builder.Default
+    @NotNull
+    private Role role = Role.MEMBER;
 
     @NotBlank
     private String passwd;

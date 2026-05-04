@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto;
+package org.iesch.TuerceBotas.dto.requests;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

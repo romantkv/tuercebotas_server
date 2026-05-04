@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
 import org.iesch.TuerceBotas.model.Enums.MemberType;
+import org.iesch.TuerceBotas.model.Enums.Role;
 import org.iesch.TuerceBotas.model.MemberEntities.Member;
 
 import java.time.LocalDate;
@@ -25,6 +26,7 @@ public class MemberResponseDTO {
     private String email;
     private String phoneNumber;
     private String address;
+    private Role role;
     private MemberType memberType;  // Enviamos el String del Enum
     private MemberState memberState; // Enviamos el String del Enum
     private LocalDate registerDate; // Puedes formatearlo a String para el cliente
@@ -41,6 +43,7 @@ public class MemberResponseDTO {
         this.email = member.getEmail();
         this.phoneNumber = member.getPhoneNumber();
         this.address = member.getAddress();
+        this.role = member.getRole();
         this.memberType = member.getMemberType();
         this.memberState = member.getMemberState();
         this.registerDate = member.getRegisterDate();

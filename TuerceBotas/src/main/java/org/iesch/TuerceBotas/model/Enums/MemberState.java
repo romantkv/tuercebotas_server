@@ -2,5 +2,7 @@ package org.iesch.TuerceBotas.model.Enums;
 
 public enum MemberState {
     ACTIVE,
-    TERMINATED,
+    DEACTIVATED,
+    SUSPENDED,
+    TERMINATED
 }
