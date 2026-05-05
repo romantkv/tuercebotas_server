@@ -4,7 +4,6 @@ public enum CardState {
     ACTIVE,
     INACTIVE,
     SUSPENDED,
-    PENDING,
     EXPIRED,
     LOST,
     STOLEN,

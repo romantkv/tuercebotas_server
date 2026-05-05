@@ -41,6 +41,13 @@ public class MemberController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("{dni}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<MemberResponseDTO> getMemberByDni(@PathVariable String dni){
+        MemberResponseDTO response = memberService.getMember(dni);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("all")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<MemberResponseDTO>> getAllMembers(){

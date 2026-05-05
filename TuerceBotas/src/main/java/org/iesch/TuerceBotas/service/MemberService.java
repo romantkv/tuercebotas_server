@@ -135,4 +135,10 @@ public class MemberService {
                 new MemberNotFoundException("Member not found"));
         return new MemberResponseDTO(member);
     }
+
+    public MemberResponseDTO getMember(String dni) {
+        Member member = memberRepository.findByDNI(dni).orElseThrow(()->
+                new MemberNotFoundException("Member not found"));
+        return new MemberResponseDTO(member);
+    }
 }
