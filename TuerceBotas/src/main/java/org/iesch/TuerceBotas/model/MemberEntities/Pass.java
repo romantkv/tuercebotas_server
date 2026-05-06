@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.iesch.TuerceBotas.model.Enums.PassState;
 import org.iesch.TuerceBotas.model.Enums.PassType;
+import org.iesch.TuerceBotas.model.Enums.PassZone;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -32,7 +33,10 @@ public class Pass {
     @NotNull
     private Double price;
 
-    private String zone;
+    private Integer usesLeft;
+
+    @NotNull
+    private PassZone zone;
     private String seat;
 
     @Enumerated(EnumType.STRING)
@@ -54,7 +58,6 @@ public class Pass {
     @PrePersist
     protected void onCreate(){
         this.startDate = LocalDate.now();
-        this.endDate = LocalDate.now().plusYears(1);
     }
 
 }

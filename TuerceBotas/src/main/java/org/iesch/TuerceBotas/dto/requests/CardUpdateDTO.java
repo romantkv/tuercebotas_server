@@ -13,7 +13,6 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CardUpdateDTO {
-
     private CardState cardState;
     private LocalDate expirationDate;
 }
