@@ -2,10 +2,7 @@ package org.iesch.TuerceBotas.model.SponsorEntities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.iesch.TuerceBotas.model.Enums.BenefitType;
 import org.iesch.TuerceBotas.model.Enums.ContractState;
 import org.iesch.TuerceBotas.model.Enums.SponsorshipType;
@@ -17,6 +14,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -26,6 +24,7 @@ public class Contract {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Builder.Default
     @Column(updatable = false, nullable = false, unique = true)
     private UUID uuid = UUID.randomUUID();
 

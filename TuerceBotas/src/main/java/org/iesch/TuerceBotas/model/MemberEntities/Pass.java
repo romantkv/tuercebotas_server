@@ -8,6 +8,7 @@ import org.iesch.TuerceBotas.model.Enums.PassType;
 import org.iesch.TuerceBotas.model.Enums.PassZone;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,6 +24,7 @@ public class Pass {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Builder.Default
     @Column(updatable = false, nullable = false, unique = true)
     private UUID uuid = UUID.randomUUID();
 
@@ -33,6 +35,7 @@ public class Pass {
     @NotNull
     private Double price;
 
+    @NotNull
     private Integer usesLeft;
 
     @NotNull
@@ -52,8 +55,9 @@ public class Pass {
     private Member member;
 
     @NotNull
+    @Builder.Default
     @OneToMany(mappedBy = "pass", cascade = CascadeType.ALL)
-    private List<Payment> payments;
+    private List<Payment> payments = new ArrayList<>();
 
     @PrePersist
     protected void onCreate(){
