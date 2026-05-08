@@ -14,7 +14,7 @@ import org.iesch.TuerceBotas.dto.requests.MemberRegistrationDTO;
 import org.iesch.TuerceBotas.dto.responses.MemberResponseDTO;
 import org.iesch.TuerceBotas.exceptions.BusinessException;
 import org.iesch.TuerceBotas.exceptions.LoginFailedException;
-import org.iesch.TuerceBotas.exceptions.MemberNotFoundException;
+import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
 import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.model.MemberEntities.Member;
@@ -75,7 +75,7 @@ public class MemberService {
     @Transactional
     public MemberResponseDTO updateMyData(String uuid, MemberUpdateDTO request) {
         Member member = memberRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
-                new MemberNotFoundException("Member not found"));
+                new ResourceNotFoundException("Member not found"));
 
         member.setName(request.getName() != null && !request.getName().isBlank() ? request.getName() : member.getName());
         member.setLastName(request.getLastname() != null && !request.getLastname().isBlank() ? request.getLastname() : member.getLastName());
@@ -89,7 +89,7 @@ public class MemberService {
     @Transactional
     public MemberResponseDTO updateMemberData(String uuid, AdminMemberUpdateDTO request) {
         Member member = memberRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
-                new MemberNotFoundException("Member not found"));
+                new ResourceNotFoundException("Member not found"));
 
         member.setDNI(request.getDNI() != null && !request.getDNI().isBlank() ? request.getDNI() : member.getDNI());
         member.setBirthDate(request.getBirthDate() != null ?  request.getBirthDate() : member.getBirthDate());
@@ -102,7 +102,7 @@ public class MemberService {
     @Transactional
     public MemberResponseDTO deactivateMember(String uuid) {
         Member member = memberRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
-                new MemberNotFoundException("Member not found"));
+                new ResourceNotFoundException("Member not found"));
         member.setMemberState(MemberState.DEACTIVATED);
         return new MemberResponseDTO(member);
     }
@@ -110,7 +110,7 @@ public class MemberService {
     @Transactional
     public MemberResponseDTO updateMyPasswd(String uuid, @Valid ChangePasswdRequestDTO request) {
         Member member = memberRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
-                new MemberNotFoundException("Didnt find the member with the uuid: "+uuid));
+                new ResourceNotFoundException("Didnt find the member with the uuid: "+uuid));
 
         if (!verifyPassword(member.getPasswd(), request.getCurrentPasswd())){
             throw new BusinessException("The current password isn't correct");
@@ -132,13 +132,13 @@ public class MemberService {
 
     public MemberResponseDTO getMyProfile(String uuid) {
         Member member = memberRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
-                new MemberNotFoundException("Member not found"));
+                new ResourceNotFoundException("Member not found"));
         return new MemberResponseDTO(member);
     }
 
     public MemberResponseDTO getMember(String dni) {
         Member member = memberRepository.findByDNI(dni).orElseThrow(()->
-                new MemberNotFoundException("Member not found"));
+                new ResourceNotFoundException("Member not found"));
         return new MemberResponseDTO(member);
     }
 }

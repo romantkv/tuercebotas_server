@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.CardReportRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.CardUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.CardResponseDTO;
-import org.iesch.TuerceBotas.exceptions.MemberNotFoundException;
+import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;
 import org.iesch.TuerceBotas.model.Enums.CardState;
 import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.repository.CardRepository;
@@ -25,14 +25,14 @@ public class CardService {
 
     public CardResponseDTO getMyCard(String uuid){
         Card card = cardRepository.findByMemberUuid(UUID.fromString(uuid)).orElseThrow(() ->
-                new MemberNotFoundException("Couldn't find member associated with card"));
+                new ResourceNotFoundException("Couldn't find member associated with card"));
         return new CardResponseDTO(card);
     }
 
     @Transactional
     public CardResponseDTO patchCardState(String uuid, @Valid CardReportRequestDTO request) {
         Card card = cardRepository.findByMemberUuid(UUID.fromString(uuid)).orElseThrow(() ->
-                new MemberNotFoundException("Couldn't find member associated with card"));
+                new ResourceNotFoundException("Couldn't find member associated with card"));
 
         card.setCardState(CardState.valueOf(request.getCardState()));
 
@@ -50,7 +50,7 @@ public class CardService {
     @Transactional
     public CardResponseDTO renewCard(String uuid) {
         Card card = cardRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(() ->
-                new MemberNotFoundException("Couldn't find member associated with card"));
+                new ResourceNotFoundException("Couldn't find member associated with card"));
         card.setExpirationDate(LocalDate.now().plusYears(1));
         return new CardResponseDTO(card);
     }
@@ -58,7 +58,7 @@ public class CardService {
     @Transactional
     public CardResponseDTO updateCard(String uuid, CardUpdateDTO request) {
         Card card = cardRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(() ->
-                new MemberNotFoundException("Couldn't find member associated with card"));
+                new ResourceNotFoundException("Couldn't find member associated with card"));
         card.setCardState(request.getCardState() != null ? request.getCardState() : card.getCardState());
         card.setExpirationDate(request.getExpirationDate() != null ? request.getExpirationDate() : card.getExpirationDate());
 
@@ -67,7 +67,7 @@ public class CardService {
 
     public CardResponseDTO getUsersCard(String uuid) {
         Card card = cardRepository.findByMemberUuid(UUID.fromString(uuid)).orElseThrow(() ->
-                new MemberNotFoundException("Couldn't find member associated with card"));
+                new ResourceNotFoundException("Couldn't find member associated with card"));
 
         return new CardResponseDTO(card);
     }

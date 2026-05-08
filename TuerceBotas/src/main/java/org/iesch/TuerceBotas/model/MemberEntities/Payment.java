@@ -8,6 +8,7 @@ import org.iesch.TuerceBotas.model.Enums.PaymentMethod;
 import org.iesch.TuerceBotas.model.Enums.PaymentState;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -34,11 +35,13 @@ public class Payment {
     @NotNull
     private PaymentMethod paymentMethod;
     @NotNull
-    private LocalDate paymentDate;
+    private LocalDateTime paymentDate;
 
     @Enumerated(EnumType.STRING)
     @NotNull
     private PaymentState paymentState;
+
+    private String paymentToken;
 
     @NotNull
     @ManyToOne

@@ -13,7 +13,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class CardScheduler {
+public class Scheduler {
 
     private final CardRepository cardRepository;
 
