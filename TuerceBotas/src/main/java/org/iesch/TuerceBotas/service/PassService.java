@@ -102,7 +102,6 @@ public class PassService {
                 .concept("Initial Payment | Pass:" + request.getPassType()+" Zone: "+request.getZone())
                 .amount(price)
                 .paymentMethod(request.getPaymentMethod())
-                .paymentDate(LocalDateTime.now())
                 .paymentState(paid ? PaymentState.COMPLETED : PaymentState.PROCESSING)
                 .paymentToken(request.getPaymentToken())
                 .pass(newPass).build();
@@ -141,7 +140,6 @@ public class PassService {
                 .concept("Ticket bought on box office (member discount)")
                 .amount(15.00)
                 .paymentMethod(PaymentMethod.CARD)
-                .paymentDate(LocalDateTime.now())
                 .paymentState(savedToken.isPresent() ? PaymentState.COMPLETED : PaymentState.FAILED)
                 .paymentToken(savedToken.orElse(null))
                 .pass(pass)
@@ -174,7 +172,6 @@ public class PassService {
                 .concept("Pass recharge with "+request.getNumberUses()+" uses")
                 .amount(request.getNumberUses()*12D)
                 .paymentMethod(request.getPaymentMethod())
-                .paymentDate(LocalDateTime.now())
                 .paymentState(paid ? PaymentState.COMPLETED : PaymentState.FAILED)
                 .paymentToken(request.getPaymentToken())
                 .pass(pass).build();
@@ -221,12 +218,6 @@ public class PassService {
         }
 
         throw new BusinessException("Something went wrong, please try again later");
-    }
-
-    public List<PassResponseDTO> getPasses() {
-        List<Pass> passes = passRepository.findAll();
-
-        return passes.stream().map(PassResponseDTO::new).toList();
     }
 
     public List<PassResponseDTO> getUserPasses(String uuid) {

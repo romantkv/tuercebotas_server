@@ -47,13 +47,6 @@ public class PassController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping()
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<PassResponseDTO>> getPasses(){
-        List<PassResponseDTO> response = passService.getPasses();
-        return ResponseEntity.ok(response);
-    }
-
     @GetMapping("get/{passUuid}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PassResponseDTO> getPass(@PathVariable String passUuid){
