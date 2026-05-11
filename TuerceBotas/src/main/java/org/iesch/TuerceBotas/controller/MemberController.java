@@ -41,14 +41,14 @@ public class MemberController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("{dni}")
+    @GetMapping("{cardNumber}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<MemberResponseDTO> getMemberByDni(@PathVariable String dni){
-        MemberResponseDTO response = memberService.getMember(dni);
+    public ResponseEntity<MemberResponseDTO> getMemberByDni(@PathVariable String cardNumber){
+        MemberResponseDTO response = memberService.getMember(cardNumber);
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("all")
+    @GetMapping()
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<MemberResponseDTO>> getAllMembers(){
         List<MemberResponseDTO> list = memberService.getAllMembers();

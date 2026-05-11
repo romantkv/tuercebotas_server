@@ -13,4 +13,6 @@ public interface MemberRepository extends JpaRepository<Member,Long> {
     Optional<Member> findByDNI(String dni);
 
     Optional<Member> findByUuid(UUID uuid);
+
+    Optional<Member> findByCard_CardNumber(String cardNumber);
 }

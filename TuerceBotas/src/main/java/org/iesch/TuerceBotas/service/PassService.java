@@ -3,7 +3,7 @@ package org.iesch.TuerceBotas.service;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.BuyPassRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.ChargeNewUseRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.PassUpdateRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.RechargeRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PassResponseDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
@@ -24,6 +24,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -37,7 +39,7 @@ public class PassService {
     @Transactional
     public PassResponseDTO registerPass(String uuid, BuyPassRequestDTO request) {
         Member member = memberRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(() ->
-                new ResourceNotFoundException("coudnt find member with uuid: " + uuid));
+                new ResourceNotFoundException("couldn't find member with uuid: " + uuid));
 
         LocalDate endDate;
         double price;
@@ -113,7 +115,7 @@ public class PassService {
     }
 
     @Transactional
-    public PaymentResponseDTO chargeNewUse(String cardNumber, ChargeNewUseRequestDTO request) {
+    public PaymentResponseDTO chargeNewUse(String cardNumber) {
         Card card = cardRepository.findByCardNumber(cardNumber).orElseThrow(()->
                 new ResourceNotFoundException("No such card in the system"));
 
@@ -130,19 +132,24 @@ public class PassService {
             throw new BusinessException("Member already bought a pass today");
         }
 
+        Optional<String> savedToken = pass.getPayments().stream()
+                .map(Payment::getPaymentToken)
+                .filter(token -> token != null && !token.isBlank())
+                .findFirst();
+
         Payment ticketPayment = Payment.builder()
                 .concept("Ticket bought on box office (member discount)")
                 .amount(15.00)
                 .paymentMethod(PaymentMethod.CARD)
                 .paymentDate(LocalDateTime.now())
-                .paymentState(request.getPaymentToken() != null ? PaymentState.COMPLETED : PaymentState.FAILED)
-                .paymentToken(request.getPaymentToken())
+                .paymentState(savedToken.isPresent() ? PaymentState.COMPLETED : PaymentState.FAILED)
+                .paymentToken(savedToken.orElse(null))
                 .pass(pass)
                 .build();
 
         pass.getPayments().add(ticketPayment);
 
-        passRepository.save(pass);
+        passRepository.saveAndFlush(pass);
 
         return new PaymentResponseDTO(ticketPayment);
     }
@@ -156,7 +163,8 @@ public class PassService {
             throw new BusinessException("Pass type must be RECHARGEABLE");
         }
 
-        boolean paid = request.getPaymentMethod() == PaymentMethod.CASH || request.getPaymentToken() != null;
+        boolean paid = request.getPaymentMethod() == PaymentMethod.CASH ||
+                (request.getPaymentToken() != null && !request.getPaymentToken().isBlank());
 
         if (paid) {
             pass.setUsesLeft(pass.getUsesLeft() + request.getNumberUses());
@@ -172,6 +180,77 @@ public class PassService {
                 .pass(pass).build();
 
         pass.getPayments().add(newPayment);
+
+        return new PassResponseDTO(pass);
+    }
+
+    @Transactional
+    public PassResponseDTO consumeAccess(String passUuid) {
+        Pass pass = passRepository.findByUuid(UUID.fromString(passUuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such pass in the system"));
+
+        if (pass.getPassState() != PassState.ACTIVE){
+            throw new BusinessException("Access denied: The pass is not active");
+        }
+
+        if (pass.getEndDate().isBefore(LocalDate.now())){
+            throw new BusinessException("Access denied: The pass is expired");
+        }
+
+        switch (pass.getPassType()){
+            case SEASON_PASS,LEAGUE_ONLY ->
+            {
+                return new PassResponseDTO(pass);
+            }
+            case MULTI_PASS, RECHARGEABLE ->
+            {
+                if (pass.getUsesLeft() == 0){
+                    throw new BusinessException("Access denied: No uses left in the pass");
+                }
+                pass.setUsesLeft(pass.getUsesLeft() - 1);
+                return new PassResponseDTO(pass);
+            }
+            case PAY_AS_YOU_GO ->{
+                boolean alreadyPaid = pass.getPayments().stream()
+                        .anyMatch(p -> p.getPaymentDate().toLocalDate().equals(LocalDate.now()) && p.getPaymentState() == PaymentState.COMPLETED);
+                if (!alreadyPaid){
+                    throw new BusinessException("Access denied: there is no payment on today's date");
+                }
+                return new PassResponseDTO(pass);
+            }
+        }
+
+        throw new BusinessException("Something went wrong, please try again later");
+    }
+
+    public List<PassResponseDTO> getPasses() {
+        List<Pass> passes = passRepository.findAll();
+
+        return passes.stream().map(PassResponseDTO::new).toList();
+    }
+
+    public List<PassResponseDTO> getUserPasses(String uuid) {
+        List<Pass> passes = passRepository.findAllByUuid(UUID.fromString(uuid));
+
+        return passes.stream().map(PassResponseDTO::new).toList();
+    }
+
+    public PassResponseDTO getPass(String uuid) {
+        Pass pass = passRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such pass in the system"));
+
+        return new PassResponseDTO(pass);
+    }
+
+    @Transactional
+    public PassResponseDTO updatePass(String uuid, PassUpdateRequestDTO request) {
+        Pass pass = passRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such pass in the system"));
+
+        pass.setZone(request.getZone() != null ? request.getZone() : pass.getZone());
+        pass.setSeat(request.getSeat());
+        pass.setEndDate(request.getEndDate() != null ? request.getEndDate() : pass.getEndDate());
+        pass.setPassState(request.getPassState() != null ? request.getPassState() : pass.getPassState());
 
         return new PassResponseDTO(pass);
     }

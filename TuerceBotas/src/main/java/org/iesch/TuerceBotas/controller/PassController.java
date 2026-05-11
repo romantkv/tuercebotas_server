@@ -2,15 +2,18 @@ package org.iesch.TuerceBotas.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.BuyPassRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.ChargeNewUseRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.PassUpdateRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.RechargeRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PassResponseDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
 import org.iesch.TuerceBotas.service.PassService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("api/passes")
@@ -19,21 +22,56 @@ public class PassController {
 
     private final PassService passService;
 
-    @PostMapping("buyPass")
+    @PostMapping("buy")
     public ResponseEntity<PassResponseDTO> buyPass(@AuthenticationPrincipal String uuid, @RequestBody BuyPassRequestDTO request){
         PassResponseDTO response = passService.registerPass(uuid, request);
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
     @PostMapping("{cardNumber}/charge")
-    public ResponseEntity<PaymentResponseDTO> chargePass(@PathVariable String cardNumber, @RequestBody ChargeNewUseRequestDTO request){
-        PaymentResponseDTO response = passService.chargeNewUse(cardNumber, request);
+    public ResponseEntity<PaymentResponseDTO> chargePass(@PathVariable String cardNumber){
+        PaymentResponseDTO response = passService.chargeNewUse(cardNumber);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PatchMapping("{passUuid}/recharge")
     public ResponseEntity<PassResponseDTO> rechargePass(@PathVariable String passUuid, @RequestBody RechargeRequestDTO request){
         PassResponseDTO response = passService.rechargePass(passUuid, request);
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("{passUuid}/consume")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<PassResponseDTO> consumeAccess(@PathVariable String passUuid){
+        PassResponseDTO response = passService.consumeAccess(passUuid);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping()
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<PassResponseDTO>> getPasses(){
+        List<PassResponseDTO> response = passService.getPasses();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("get/{passUuid}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<PassResponseDTO> getPass(@PathVariable String passUuid){
+        PassResponseDTO response = passService.getPass(passUuid);
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("patch{passUuid}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<PassResponseDTO> patchPass(@PathVariable String passUuid, @RequestBody PassUpdateRequestDTO request){
+        PassResponseDTO response = passService.updatePass(passUuid, request);
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping("myPasses")
+    public ResponseEntity<List<PassResponseDTO>> getMyPasses(@AuthenticationPrincipal String uuid){
+        List<PassResponseDTO> response = passService.getUserPasses(uuid);
         return ResponseEntity.ok(response);
     }
 

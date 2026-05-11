@@ -136,8 +136,8 @@ public class MemberService {
         return new MemberResponseDTO(member);
     }
 
-    public MemberResponseDTO getMember(String dni) {
-        Member member = memberRepository.findByDNI(dni).orElseThrow(()->
+    public MemberResponseDTO getMember(String cardNumber) {
+        Member member = memberRepository.findByCard_CardNumber(cardNumber).orElseThrow(()->
                 new ResourceNotFoundException("Member not found"));
         return new MemberResponseDTO(member);
     }
