@@ -9,6 +9,7 @@ import org.iesch.TuerceBotas.model.Enums.PaymentState;
 import org.iesch.TuerceBotas.model.MemberEntities.Payment;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
@@ -21,7 +22,7 @@ public class PaymentResponseDTO {
     private String concept;
     private Double amount;
     private PaymentMethod paymentMethod;
-    private LocalDate paymentDate;
+    private LocalDateTime paymentDate;
     private PaymentState paymentState;
     private UUID passUuid;
 

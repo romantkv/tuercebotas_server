@@ -7,7 +7,7 @@ import org.iesch.TuerceBotas.model.MemberEntities.Payment;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface ObjectMapper {
+public interface AppMapper {
 
     Member toEntity(MemberRegistrationDTO dto);
 
