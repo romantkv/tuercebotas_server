@@ -8,7 +8,6 @@ import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.model.MemberEntities.Pass;
 import org.iesch.TuerceBotas.repository.CardRepository;
 import org.iesch.TuerceBotas.repository.PassRepository;
-import org.springframework.cglib.core.Local;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
