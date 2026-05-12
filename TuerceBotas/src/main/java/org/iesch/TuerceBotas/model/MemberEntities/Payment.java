@@ -43,6 +43,7 @@ public class Payment {
 
     private String paymentToken;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "pass_id")
     private Pass pass;

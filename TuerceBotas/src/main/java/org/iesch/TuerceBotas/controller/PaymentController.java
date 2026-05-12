@@ -16,6 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PaymentController {
 
+    /*
     private final PaymentService paymentService;
 
     @PostMapping("new")
@@ -30,6 +31,7 @@ public class PaymentController {
         List<PaymentResponseDTO> response = paymentService.getMyPayments(uuid);
         return ResponseEntity.ok(response);
     }
+    */
 
 
 }

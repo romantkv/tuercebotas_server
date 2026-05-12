@@ -37,6 +37,7 @@ public class Sponsor {
     private String sector;
     private String contact;
 
+    @Builder.Default
     @OneToMany(mappedBy = "sponsor", cascade = CascadeType.ALL)
     private List<Contract> contracts = new ArrayList<>();
 }

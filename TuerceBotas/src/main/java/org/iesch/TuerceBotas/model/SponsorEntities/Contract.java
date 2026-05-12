@@ -40,9 +40,11 @@ public class Contract {
 
     @Enumerated(EnumType.STRING)
     private SponsorshipType sponsorshipType;
-    @Enumerated(EnumType.STRING)
-    private List<BenefitType> benefits;
 
+    @Enumerated(EnumType.STRING)
+    private BenefitType benefit;
+
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "sponsor_id")
     private Sponsor sponsor;

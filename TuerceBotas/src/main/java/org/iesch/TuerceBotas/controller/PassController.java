@@ -1,5 +1,6 @@
 package org.iesch.TuerceBotas.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.BuyPassRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.PassUpdateRequestDTO;
@@ -23,7 +24,7 @@ public class PassController {
     private final PassService passService;
 
     @PostMapping("buy")
-    public ResponseEntity<PassResponseDTO> buyPass(@AuthenticationPrincipal String uuid, @RequestBody BuyPassRequestDTO request){
+    public ResponseEntity<PassResponseDTO> buyPass(@AuthenticationPrincipal String uuid, @RequestBody @Valid BuyPassRequestDTO request){
         PassResponseDTO response = passService.registerPass(uuid, request);
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
@@ -35,7 +36,7 @@ public class PassController {
     }
 
     @PatchMapping("{passUuid}/recharge")
-    public ResponseEntity<PassResponseDTO> rechargePass(@PathVariable String passUuid, @RequestBody RechargeRequestDTO request){
+    public ResponseEntity<PassResponseDTO> rechargePass(@PathVariable String passUuid, @RequestBody @Valid RechargeRequestDTO request){
         PassResponseDTO response = passService.rechargePass(passUuid, request);
         return ResponseEntity.ok(response);
     }
