@@ -3,7 +3,6 @@ package org.iesch.TuerceBotas.service;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.config.AppMapper;
 import org.iesch.TuerceBotas.dto.requests.NewSponsorRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.SponsorUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.SponsorResponseDTO;
@@ -21,7 +20,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class SponsorService {
 
-    private final AppMapper mapper;
     private final SponsorRepository sponsorRepository;
 
     @Transactional

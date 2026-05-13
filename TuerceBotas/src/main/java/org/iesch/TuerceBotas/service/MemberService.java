@@ -5,7 +5,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.config.JwtUtils;
-import org.iesch.TuerceBotas.config.AppMapper;
 import org.iesch.TuerceBotas.dto.requests.AdminMemberUpdateDTO;
 import org.iesch.TuerceBotas.dto.requests.ChangePasswdRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.MemberUpdateDTO;
@@ -32,7 +31,6 @@ public class MemberService {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder encoder;
-    private final AppMapper appMapper;
     private final JwtUtils jwtUtils;
 
     public AuthResponseDTO memberLogin(String dni, String passwd){
@@ -59,7 +57,16 @@ public class MemberService {
             throw new BusinessException("Registration failed, the passwords dont match");
         }
 
-        Member newMember = appMapper.toEntity(request);
+        Member newMember = Member.builder()
+                .DNI(request.getDni())
+                .name(request.getName())
+                .lastName(request.getLastName())
+                .birthDate(request.getBirthDate())
+                .address(request.getAddress())
+                .phoneNumber(request.getPhoneNumber())
+                .email(request.getEmail())
+                .memberType(request.getMemberType()).build();
+
         newMember.setPasswd(encoder.encode(request.getPasswd()));
 
         Card card = Card.builder().member(newMember).build();

@@ -1,7 +1,6 @@
 package org.iesch.TuerceBotas.service;
 
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.config.AppMapper;
 import org.iesch.TuerceBotas.dto.requests.NewPaymentRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
 import org.iesch.TuerceBotas.model.Enums.PaymentMethod;
@@ -17,11 +16,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PaymentService {
 
-    private final AppMapper appMapper;
     private final PaymentRepository paymentRepository;
 
     public PaymentResponseDTO newPayment(NewPaymentRequestDTO request) {
-        Payment payment = appMapper.toEntity(request);
+        Payment payment = Payment.builder()
+                .concept(request.getConcept())
+                .amount(request.getAmount())
+                .paymentMethod(request.getPaymentMethod())
+                .paymentToken(request.getPaymentToken()).build();
 
         boolean paid = request.getPaymentMethod() == PaymentMethod.CASH ||
                 (request.getPaymentToken() != null && !request.getPaymentToken().isBlank());
