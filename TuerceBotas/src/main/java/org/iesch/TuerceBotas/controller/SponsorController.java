@@ -3,8 +3,10 @@ package org.iesch.TuerceBotas.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.NewSponsorRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.SponsorUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.SponsorResponseDTO;
 import org.iesch.TuerceBotas.service.SponsorService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +24,7 @@ public class SponsorController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<SponsorResponseDTO> createSponsor(@RequestBody @Valid NewSponsorRequestDTO request){
         SponsorResponseDTO response = sponsorService.createSponsor(request);
-        return ResponseEntity.ok(response);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @GetMapping
@@ -36,6 +38,13 @@ public class SponsorController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<SponsorResponseDTO> getSponsor(@PathVariable String sponsorUuid){
         SponsorResponseDTO response = sponsorService.getOne(sponsorUuid);
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("{sponsorUuid}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<SponsorResponseDTO> updateSponsor(@PathVariable String sponsorUuid, @RequestBody SponsorUpdateDTO request){
+        SponsorResponseDTO response = sponsorService.updateSponsor(sponsorUuid,request);
         return ResponseEntity.ok(response);
     }
 

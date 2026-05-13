@@ -14,6 +14,4 @@ public interface AppMapper {
     Member toEntity(MemberRegistrationDTO dto);
 
     Payment toEntity(NewPaymentRequestDTO dto);
-
-    Sponsor toEntity(NewSponsorRequestDTO dto);
 }

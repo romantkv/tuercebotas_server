@@ -33,11 +33,14 @@ public class Contract {
     @NotNull
     private LocalDate endDate;
 
+    @NotNull
     private Double paymentAmount;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private ContractState contractState;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private SponsorshipType sponsorshipType;
 

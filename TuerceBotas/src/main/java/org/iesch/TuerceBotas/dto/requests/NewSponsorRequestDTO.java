@@ -27,5 +27,5 @@ public class NewSponsorRequestDTO {
     private String sector;
     private String contact;
 
-
+    private NewContractRequestDTO contractRequest;
 }
