@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -53,6 +54,20 @@ public class ContractController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ContractResponseDTO> updateContract(@PathVariable String contractUuid){
         ContractResponseDTO response = contractService.deactivateContract(contractUuid);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("totals")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Double> getTotalEarnings(){
+        Double response = contractService.getTotalEarnings();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("totals/{sponsorUuid}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Double> getTotalEarnings(@PathVariable String sponsorUuid){
+        Double response = contractService.getSponsorEarnings(sponsorUuid);
         return ResponseEntity.ok(response);
     }
 

@@ -48,5 +48,12 @@ public class SponsorController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("number")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Integer> getCountActiveSponsors(){
+        Integer response = sponsorService.getActiveSponsors();
+        return ResponseEntity.ok(response);
+    }
+
 
 }

@@ -148,4 +148,8 @@ public class MemberService {
                 new ResourceNotFoundException("Member not found"));
         return new MemberResponseDTO(member);
     }
+
+    public Integer countMembers() {
+        return memberRepository.countMembers();
+    }
 }

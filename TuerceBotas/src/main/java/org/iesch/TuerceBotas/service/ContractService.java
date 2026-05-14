@@ -76,4 +76,12 @@ public class ContractService {
 
         return new ContractResponseDTO(contract);
     }
+
+    public Double getTotalEarnings() {
+        return contractRepository.sumAllAmounts();
+    }
+
+    public Double getSponsorEarnings(String uuid) {
+        return contractRepository.sumSponsorAmount(UUID.fromString(uuid));
+    }
 }

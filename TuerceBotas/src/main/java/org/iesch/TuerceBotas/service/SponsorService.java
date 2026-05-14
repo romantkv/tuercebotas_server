@@ -73,4 +73,8 @@ public class SponsorService {
 
         return new SponsorResponseDTO(sponsor);
     }
+
+    public Integer getActiveSponsors() {
+        return sponsorRepository.findSumActiveSponsors();
+    }
 }

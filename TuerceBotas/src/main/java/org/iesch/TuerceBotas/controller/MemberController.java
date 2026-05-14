@@ -80,4 +80,12 @@ public class MemberController {
         MemberResponseDTO deactivatedMember = memberService.deactivateMember(uuid);
         return ResponseEntity.ok(deactivatedMember);
     }
+
+    @GetMapping("sum")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Integer> sumMembers(){
+        Integer deactivatedMember = memberService.countMembers();
+        return ResponseEntity.ok(deactivatedMember);
+    }
+
 }
