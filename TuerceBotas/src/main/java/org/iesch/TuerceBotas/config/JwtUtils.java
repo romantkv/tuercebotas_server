@@ -3,7 +3,9 @@ package org.iesch.TuerceBotas.config;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
@@ -13,18 +15,27 @@ import java.util.UUID;
 @Component
 public class JwtUtils {
 
-    private final String SECRET_KEY = "ClaveSecretaQueTieneQueSerMuyLargaYLuegoLaCambiareYSePondraEnApplication.Properties";
+    @Value("${jwt.secret.key}")
+    private String secretKey;
 
-    private final Key key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+    @Value("${jwt.expiration.time}")
+    private long expirationTime;
+
+    private final Key key = Keys.hmacShaKeyFor(secretKey.getBytes());
 
     public String generateToken(UUID uuid, String role){
         return Jwts.builder()
                 .setSubject(uuid.toString())
                 .claim("role",role)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
+                .setExpiration(new Date(System.currentTimeMillis() + expirationTime))
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
+    }
+
+    public Key getSignedKey(){
+        byte[] keyBytes = Decoders.BASE64.decode(secretKey);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
     public String extractUuid(String token){
