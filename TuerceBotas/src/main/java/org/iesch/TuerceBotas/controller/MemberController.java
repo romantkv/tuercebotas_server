@@ -42,14 +42,14 @@ public class MemberController {
     }
 
     @GetMapping("{cardNumber}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<MemberResponseDTO> getMemberByDni(@PathVariable String cardNumber){
         MemberResponseDTO response = memberService.getMember(cardNumber);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping()
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<List<MemberResponseDTO>> getAllMembers(){
         List<MemberResponseDTO> list = memberService.getAllMembers();
         return ResponseEntity.ok(list);
@@ -68,21 +68,21 @@ public class MemberController {
     }
 
     @PatchMapping("{uuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<MemberResponseDTO> updateMemberData(@RequestBody AdminMemberUpdateDTO request, @PathVariable String uuid){
         MemberResponseDTO updatedMember = memberService.updateMemberData(uuid,request);
         return ResponseEntity.ok(updatedMember);
     }
 
     @PatchMapping("{uuid}/deactivate")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<MemberResponseDTO> deactivateMember(@PathVariable String uuid){
         MemberResponseDTO deactivatedMember = memberService.deactivateMember(uuid);
         return ResponseEntity.ok(deactivatedMember);
     }
 
     @GetMapping("sum")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<Integer> sumMembers(){
         Integer deactivatedMember = memberService.countMembers();
         return ResponseEntity.ok(deactivatedMember);

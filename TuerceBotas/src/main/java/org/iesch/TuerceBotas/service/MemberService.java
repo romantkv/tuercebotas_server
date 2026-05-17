@@ -15,6 +15,7 @@ import org.iesch.TuerceBotas.exceptions.BusinessException;
 import org.iesch.TuerceBotas.exceptions.LoginFailedException;
 import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;
 import org.iesch.TuerceBotas.model.Enums.MemberState;
+import org.iesch.TuerceBotas.model.Enums.MemberType;
 import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.model.MemberEntities.Member;
 import org.iesch.TuerceBotas.repository.MemberRepository;
@@ -22,6 +23,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 
@@ -55,6 +57,12 @@ public class MemberService {
     public AuthResponseDTO memberRegistration(MemberRegistrationDTO request){
         if (!request.getPasswd().equals(request.getRepeatPasswd())){
             throw new BusinessException("Registration failed, the passwords dont match");
+        }
+
+        Optional<Member> dbMember = memberRepository.findByDNI(request.getDni());
+
+        if (dbMember.isPresent()){
+            throw new BusinessException("User with this Dni already exists");
         }
 
         Member newMember = Member.builder()

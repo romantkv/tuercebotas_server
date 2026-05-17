@@ -21,35 +21,35 @@ public class SponsorController {
     private final SponsorService sponsorService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<SponsorResponseDTO> createSponsor(@RequestBody @Valid NewSponsorRequestDTO request){
         SponsorResponseDTO response = sponsorService.createSponsor(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<List<SponsorResponseDTO>> getAllSponsors(){
         List<SponsorResponseDTO>  response = sponsorService.getAllSponsors();
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("{sponsorUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<SponsorResponseDTO> getSponsor(@PathVariable String sponsorUuid){
         SponsorResponseDTO response = sponsorService.getOne(sponsorUuid);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{sponsorUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<SponsorResponseDTO> updateSponsor(@PathVariable String sponsorUuid, @RequestBody SponsorUpdateDTO request){
         SponsorResponseDTO response = sponsorService.updateSponsor(sponsorUuid,request);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("number")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<Integer> getCountActiveSponsors(){
         Integer response = sponsorService.getActiveSponsors();
         return ResponseEntity.ok(response);

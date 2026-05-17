@@ -42,21 +42,21 @@ public class PassController {
     }
 
     @PatchMapping("{passUuid}/consume")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<PassResponseDTO> consumeAccess(@PathVariable String passUuid){
         PassResponseDTO response = passService.consumeAccess(passUuid);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("get/{passUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<PassResponseDTO> getPass(@PathVariable String passUuid){
         PassResponseDTO response = passService.getPass(passUuid);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("patch/{passUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<PassResponseDTO> patchPass(@PathVariable String passUuid, @RequestBody PassUpdateRequestDTO request){
         PassResponseDTO response = passService.updatePass(passUuid, request);
         return ResponseEntity.ok(response);
@@ -64,7 +64,7 @@ public class PassController {
 
 
     @GetMapping("user/{userUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<List<PassResponseDTO>> getUserPasses(@PathVariable String userUuid){
         List<PassResponseDTO> response = passService.getUserPasses(userUuid);
         return ResponseEntity.ok(response);

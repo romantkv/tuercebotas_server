@@ -22,14 +22,14 @@ public class ContractController {
     private final ContractService contractService;
 
     @PostMapping("sponsor/{sponsorUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<ContractResponseDTO> createNewContract(@PathVariable String sponsorUuid, @RequestBody @Valid NewContractRequestDTO request){
         ContractResponseDTO response = contractService.createNewContract(sponsorUuid,request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @GetMapping("sponsor/{sponsorUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<List<ContractResponseDTO>> getContracts(@PathVariable String sponsorUuid){
         List<ContractResponseDTO> response = contractService.getContracts(sponsorUuid);
         return ResponseEntity.ok(response);
@@ -37,35 +37,35 @@ public class ContractController {
 
 
     @GetMapping("{contractUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<ContractResponseDTO> getOneContract(@PathVariable String contractUuid){
         ContractResponseDTO response = contractService.getOneContract(contractUuid);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{contractUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<ContractResponseDTO> updateContract(@PathVariable String contractUuid, @RequestBody ContractUpdateDTO request){
         ContractResponseDTO response = contractService.updateContract(contractUuid, request);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{contractUuid}/deactivate")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<ContractResponseDTO> updateContract(@PathVariable String contractUuid){
         ContractResponseDTO response = contractService.deactivateContract(contractUuid);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("totals")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<Double> getTotalEarnings(){
         Double response = contractService.getTotalEarnings();
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("totals/{sponsorUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<Double> getTotalEarnings(@PathVariable String sponsorUuid){
         Double response = contractService.getSponsorEarnings(sponsorUuid);
         return ResponseEntity.ok(response);

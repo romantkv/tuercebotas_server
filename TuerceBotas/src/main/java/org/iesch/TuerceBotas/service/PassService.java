@@ -23,7 +23,6 @@ import org.iesch.TuerceBotas.repository.PassRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -125,7 +124,7 @@ public class PassService {
                 .orElseThrow(()-> new BusinessException("Member doesn't have Pay As You Go pass active"));
 
         boolean alreadyPaid = pass.getPayments().stream()
-                .anyMatch(p -> p.getPaymentDate().toLocalDate().equals(LocalDate.now()) && p.getPaymentState() == PaymentState.COMPLETED);
+                .anyMatch(p -> p.getPaymentDate().toLocalDate().equals(LocalDate.now()) && p.getPaymentState() == PaymentState.COMPLETED && p.getAmount() != 0);
 
         if (alreadyPaid){
             throw new BusinessException("Member already bought a pass today");
@@ -221,7 +220,7 @@ public class PassService {
     }
 
     public List<PassResponseDTO> getUserPasses(String uuid) {
-        List<Pass> passes = passRepository.findAllByUuid(UUID.fromString(uuid));
+        List<Pass> passes = passRepository.findAllByMemberUuid(UUID.fromString(uuid));
 
         return passes.stream().map(PassResponseDTO::new).toList();
     }

@@ -43,7 +43,7 @@ public class JwtUtils {
 
     public String extractRole(String token){
         return Jwts.parserBuilder().setSigningKey(getSignedKey()).build()
-                .parseClaimsJwt(token).getBody().get("role", String.class);
+                .parseClaimsJws(token).getBody().get("role", String.class);
     }
 
     public boolean validateToken(String token){

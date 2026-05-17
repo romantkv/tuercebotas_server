@@ -34,28 +34,28 @@ public class CardController {
     }
 
     @GetMapping("issues")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<List<CardResponseDTO>> getIssuedCards(){
         List<CardResponseDTO> response = cardService.getReportedCards();
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("user/{userUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<CardResponseDTO> getUsersCard(@PathVariable String userUuid){
         CardResponseDTO response = cardService.getUsersCard(userUuid);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{cardUuid}/renew")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<CardResponseDTO> renewCard(@PathVariable String cardUuid){
         CardResponseDTO response = cardService.renewCard(cardUuid);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{cardUuid}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<CardResponseDTO> patchCard(@PathVariable String cardUuid, @RequestBody CardUpdateDTO request){
         CardResponseDTO response = cardService.updateCard(cardUuid, request);
         return ResponseEntity.ok(response);

@@ -57,6 +57,7 @@ public class Member {
     private MemberState memberState = MemberState.ACTIVE;
 
     @Builder.Default
+    @Enumerated(EnumType.STRING)
     @NotNull
     private Role role = Role.MEMBER;
 

@@ -1,6 +1,7 @@
 package org.iesch.TuerceBotas.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.iesch.TuerceBotas.dto.requests.CompletePaymentRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.NewPaymentRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
 import org.iesch.TuerceBotas.service.PaymentService;
@@ -16,11 +17,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PaymentController {
 
-    /*
     private final PaymentService paymentService;
 
+    /*
     @PostMapping("new")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<PaymentResponseDTO> createPayment(@RequestBody NewPaymentRequestDTO request){
         PaymentResponseDTO response = paymentService.newPayment(request);
         return ResponseEntity.ok(response);
@@ -32,6 +33,12 @@ public class PaymentController {
         return ResponseEntity.ok(response);
     }
     */
+
+    @PatchMapping("{paymentUuid}/pay")
+    public ResponseEntity<PaymentResponseDTO> completePayment(@PathVariable String paymentUuid, @RequestBody CompletePaymentRequestDTO request){
+        PaymentResponseDTO response = paymentService.completePayment(paymentUuid,request);
+        return ResponseEntity.ok(response);
+    }
 
 
 }
