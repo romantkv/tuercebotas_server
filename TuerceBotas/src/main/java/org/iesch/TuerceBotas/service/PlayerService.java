@@ -1,0 +1,86 @@
+package org.iesch.TuerceBotas.service;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.iesch.TuerceBotas.dto.requests.NewPlayerRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.PlayerStatusUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.PlayerUpdateDTO;
+import org.iesch.TuerceBotas.dto.responses.PlayerResponse;
+import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;
+import org.iesch.TuerceBotas.model.GameEntities.Player;
+import org.iesch.TuerceBotas.repository.PlayerRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class PlayerService {
+
+    private final PlayerRepository playerRepository;
+
+
+    public PlayerResponse createPlayer(NewPlayerRequestDTO request) {
+        Player player = Player.builder()
+                .name(request.getName())
+                .lastName(request.getLastName())
+                .number(request.getNumber())
+                .playerPosition(request.getPlayerPosition())
+                .goodFoot(request.getGoodFoot())
+                .playerStatus(request.getPlayerStatus()).build();
+
+        return new PlayerResponse(playerRepository.save(player));
+    }
+
+    public PlayerResponse findOnePlayer(String uuid) {
+        Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such player in the system"));
+        return new PlayerResponse(player);
+    }
+
+    public List<PlayerResponse> findAll() {
+        List<Player> players = playerRepository.findAll();
+
+        return players.stream().map(PlayerResponse::new).toList();
+    }
+
+    @Transactional
+    public PlayerResponse updatePlayer(String uuid, PlayerUpdateDTO request) {
+        Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such player in the system"));
+
+        player.setName(request.getName() != null && !request.getName().isBlank()? request.getName() : player.getName());
+        player.setLastName(request.getLastName() != null && !request.getLastName().isBlank()? request.getLastName() : player.getLastName());
+        player.setNumber(request.getNumber() != null ? request.getNumber() : player.getNumber());
+        player.setPlayerPosition(request.getPlayerPosition() != null ? request.getPlayerPosition() : player.getPlayerPosition());
+        player.setGoodFoot(request.getGoodFoot() != null ? request.getGoodFoot() : player.getGoodFoot());
+        player.setPlayerStatus(request.getPlayerStatus() != null ? request.getPlayerStatus() : player.getPlayerStatus());
+        player.setGoals(request.getGoals() != null ? request.getGoals() : player.getGoals());
+        player.setAssists(request.getAssists() != null ? request.getAssists() : player.getAssists());
+        player.setYellowCards(request.getYellowCards() != null ? request.getYellowCards() : player.getYellowCards());
+        player.setRedCards(request.getRedCards() != null ? request.getRedCards() : player.getRedCards());
+
+        return new PlayerResponse(player);
+    }
+
+    public PlayerResponse updateStats(String uuid, PlayerStatusUpdateDTO request) {
+        Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such player in the system"));
+
+        switch (request.getStatToUpdate()){
+            case GOALS -> player.setGoals(player.getGoals()+1);
+            case ASSISTS -> player.setAssists(player.getAssists()+1);
+            case YELLOWS -> player.setYellowCards(player.getYellowCards()+1);
+            case REDS -> player.setRedCards(player.getRedCards()+1);
+        }
+
+        return new PlayerResponse(player);
+    }
+
+    public void deletePlayer(String uuid) {
+        Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such player in the system"));
+        playerRepository.delete(player);
+    }
+}

@@ -5,12 +5,14 @@ import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.model.Enums.CardState;
 import org.iesch.TuerceBotas.model.Enums.ContractState;
 import org.iesch.TuerceBotas.model.Enums.PassState;
+import org.iesch.TuerceBotas.model.GameEntities.Player;
 import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.model.MemberEntities.Pass;
 import org.iesch.TuerceBotas.model.SponsorEntities.Contract;
 import org.iesch.TuerceBotas.repository.CardRepository;
 import org.iesch.TuerceBotas.repository.ContractRepository;
 import org.iesch.TuerceBotas.repository.PassRepository;
+import org.iesch.TuerceBotas.repository.PlayerRepository;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -24,6 +26,7 @@ public class Scheduler {
     private final CardRepository cardRepository;
     private final PassRepository passRepository;
     private final ContractRepository contractRepository;
+    private final PlayerRepository playerRepository;
 
     @Scheduled(cron = "0 0 3 * * *")
     @Transactional
@@ -70,6 +73,19 @@ public class Scheduler {
 
         for (Contract contract : expiredContracts){
             contract.setContractState(ContractState.INACTIVE);
+        }
+    }
+
+    @Scheduled(cron = "0 0 3 1 7 *")
+    @Transactional
+    public void restartPlayersStats(){
+        List<Player> players = playerRepository.findAll();
+
+        for (Player p : players){
+            p.setGoals(0);
+            p.setAssists(0);
+            p.setYellowCards(0);
+            p.setRedCards(0);
         }
     }
 
