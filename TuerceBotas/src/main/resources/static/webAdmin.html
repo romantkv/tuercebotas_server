@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuerceBotas FC · Panel Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ─── TOKENS ─────────────────────────────────────────────── */
+        :root{
+            --g900:#0d2b0d;--g800:#1a4a1a;--g700:#1e5c1e;--g600:#2d7d2d;
+            --g500:#3d993d;--g400:#5cb85c;--g200:#c8e6c8;--g100:#eaf5ea;
+            --n900:#0f1117;--n800:#1c1f26;--n700:#252830;--n600:#31343d;
+            --n400:#5a5f6e;--n300:#8a8f9e;--n200:#c5c8d1;--n100:#f0f1f4;--n50:#f7f8fa;
+            --red:#e53935;--orange:#f57c00;--blue:#1976d2;--teal:#00897b;
+            --white:#ffffff;
+            --radius:10px;--radius-lg:16px;--radius-xl:22px;
+            --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.12);
+            --sidebar-w:240px;
+            --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+            --transition:.18s ease;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:var(--font);background:var(--n50);color:var(--n900);min-height:100vh;overflow-x:hidden}
+        button{font-family:var(--font);cursor:pointer}
+        input,select,textarea{font-family:var(--font)}
+        a{text-decoration:none;color:inherit}
+
+        /* ─── SCROLLBAR ──────────────────────────────────────────── */
+        ::-webkit-scrollbar{width:5px;height:5px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:var(--n200);border-radius:10px}
+
+        /* ─── LOGIN ──────────────────────────────────────────────── */
+        #login-page{
+            display:flex;align-items:center;justify-content:center;
+            min-height:100vh;
+            background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 50%,var(--g800) 100%);
+            position:relative;overflow:hidden;
+        }
+        #login-page::before{
+            content:'';position:absolute;inset:0;
+            background:radial-gradient(ellipse at 30% 70%,rgba(45,125,45,.25) 0%,transparent 60%),
+            radial-gradient(ellipse at 80% 20%,rgba(45,125,45,.15) 0%,transparent 50%);
+        }
+        .login-grid{
+            position:absolute;inset:0;
+            background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+            linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+            background-size:40px 40px;
+        }
+        .login-card{
+            position:relative;z-index:1;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.12);
+            backdrop-filter:blur(20px);
+            border-radius:var(--radius-xl);
+            padding:48px 44px;
+            width:420px;max-width:calc(100vw - 32px);
+            box-shadow:0 32px 80px rgba(0,0,0,.4);
+        }
+        .login-logo{
+            width:60px;height:60px;background:var(--g600);border-radius:16px;
+            display:flex;align-items:center;justify-content:center;
+            margin:0 auto 20px;font-size:28px;
+            box-shadow:0 8px 24px rgba(45,125,45,.4);
+        }
+        .login-title{color:#fff;font-size:24px;font-weight:700;text-align:center;margin-bottom:4px}
+        .login-sub{color:rgba(255,255,255,.5);font-size:13px;text-align:center;margin-bottom:32px}
+        .login-label{color:rgba(255,255,255,.7);font-size:12px;font-weight:500;margin-bottom:6px;display:block;letter-spacing:.3px}
+        .login-input{
+            width:100%;padding:12px 16px;background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);
+            color:#fff;font-size:14px;outline:none;transition:var(--transition);margin-bottom:16px;
+        }
+        .login-input::placeholder{color:rgba(255,255,255,.35)}
+        .login-input:focus{border-color:var(--g400);background:rgba(255,255,255,.12)}
+        .login-btn{
+            width:100%;padding:13px;background:var(--g600);border:none;border-radius:var(--radius);
+            color:#fff;font-size:15px;font-weight:600;transition:var(--transition);margin-top:4px;
+        }
+        .login-btn:hover{background:var(--g500);transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,125,45,.4)}
+        .login-btn:active{transform:translateY(0)}
+        .login-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+        .login-err{
+            background:rgba(229,57,53,.15);border:1px solid rgba(229,57,53,.3);
+            border-radius:var(--radius);padding:10px 14px;color:#ff7070;font-size:13px;
+            margin-bottom:14px;display:none;
+        }
+        .login-err.show{display:block}
+        .badge-admin{
+            display:inline-flex;align-items:center;gap:6px;
+            background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+            border-radius:20px;padding:5px 12px;color:rgba(255,255,255,.6);font-size:11px;
+            margin:0 auto 28px;width:fit-content;display:flex;
+        }
+        .badge-admin svg{opacity:.7}
+
+        /* ─── APP SHELL ──────────────────────────────────────────── */
+        #app{display:none;height:100vh;overflow:hidden}
+        #app.visible{display:flex}
+
+        /* ─── SIDEBAR ────────────────────────────────────────────── */
+        .sidebar{
+            width:var(--sidebar-w);flex-shrink:0;
+            background:var(--n900);
+            display:flex;flex-direction:column;
+            height:100vh;overflow-y:auto;
+            position:relative;z-index:10;
+        }
+        .sidebar-brand{
+            padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.07);
+            display:flex;align-items:center;gap:12px;
+        }
+        .sidebar-logo{
+            width:38px;height:38px;background:var(--g700);border-radius:10px;
+            display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+        }
+        .sidebar-brand-text .t1{color:#fff;font-size:14px;font-weight:700;line-height:1}
+        .sidebar-brand-text .t2{color:var(--n300);font-size:11px;margin-top:2px}
+        .sidebar-nav{flex:1;padding:12px 10px}
+        .nav-section{color:var(--n400);font-size:10px;font-weight:600;letter-spacing:.8px;
+            text-transform:uppercase;padding:14px 10px 6px}
+        .nav-item{
+            display:flex;align-items:center;gap:10px;
+            padding:9px 12px;border-radius:8px;
+            color:var(--n300);font-size:13.5px;font-weight:500;
+            cursor:pointer;transition:var(--transition);margin-bottom:1px;
+            position:relative;
+        }
+        .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+        .nav-item.active{background:var(--g700);color:#fff}
+        .nav-item.active .nav-icon{color:var(--g400)}
+        .nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.8}
+        .nav-badge{
+            margin-left:auto;background:var(--red);color:#fff;
+            font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;
+            min-width:18px;text-align:center;display:none;
+        }
+        .nav-badge.show{display:block}
+        .sidebar-footer{
+            padding:14px 10px;border-top:1px solid rgba(255,255,255,.07);
+        }
+        .sidebar-user{
+            display:flex;align-items:center;gap:10px;padding:8px 12px;
+            border-radius:8px;transition:var(--transition);
+        }
+        .sidebar-user:hover{background:rgba(255,255,255,.06)}
+        .user-avatar{
+            width:34px;height:34px;background:var(--g700);border-radius:50%;
+            display:flex;align-items:center;justify-content:center;
+            font-size:13px;font-weight:700;color:var(--g400);flex-shrink:0;
+        }
+        .user-name{color:#fff;font-size:13px;font-weight:600}
+        .user-role{color:var(--n400);font-size:11px}
+        .logout-btn{
+            width:100%;margin-top:8px;padding:9px;background:rgba(229,57,53,.1);
+            border:1px solid rgba(229,57,53,.2);border-radius:8px;
+            color:#ff7070;font-size:13px;font-weight:500;transition:var(--transition);
+            display:flex;align-items:center;justify-content:center;gap:8px;
+        }
+        .logout-btn:hover{background:rgba(229,57,53,.2)}
+
+        /* ─── MAIN ───────────────────────────────────────────────── */
+        .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+        .topbar{
+            background:var(--white);border-bottom:1px solid var(--n100);
+            padding:0 28px;height:60px;display:flex;align-items:center;
+            justify-content:space-between;flex-shrink:0;
+        }
+        .topbar-title{font-size:17px;font-weight:700;color:var(--n900)}
+        .topbar-right{display:flex;align-items:center;gap:12px}
+        .topbar-search{
+            display:flex;align-items:center;gap:8px;
+            background:var(--n50);border:1px solid var(--n100);
+            border-radius:8px;padding:7px 12px;min-width:200px;
+        }
+        .topbar-search input{
+            border:none;background:transparent;outline:none;
+            font-size:13px;color:var(--n900);width:100%;
+        }
+        .topbar-search input::placeholder{color:var(--n300)}
+
+        /* ─── CONTENT ────────────────────────────────────────────── */
+        .content{flex:1;overflow-y:auto;padding:28px}
+        .page{display:none}
+        .page.active{display:block}
+
+        /* ─── STATS GRID ─────────────────────────────────────────── */
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+        .stat-card{
+            background:var(--white);border-radius:var(--radius-lg);
+            padding:20px;border:1px solid var(--n100);
+            display:flex;align-items:flex-start;gap:14px;
+        }
+        .stat-icon{
+            width:44px;height:44px;border-radius:12px;
+            display:flex;align-items:center;justify-content:center;flex-shrink:0;
+        }
+        .stat-value{font-size:26px;font-weight:700;line-height:1;margin-bottom:3px}
+        .stat-label{font-size:12px;color:var(--n400);font-weight:500}
+        .stat-delta{font-size:11px;margin-top:4px;font-weight:500}
+        .delta-up{color:var(--g500)}.delta-dn{color:var(--red)}
+
+        /* ─── CARDS / PANELS ─────────────────────────────────────── */
+        .panel{
+            background:var(--white);border-radius:var(--radius-lg);
+            border:1px solid var(--n100);overflow:hidden;
+        }
+        .panel-head{
+            padding:16px 20px;border-bottom:1px solid var(--n100);
+            display:flex;align-items:center;justify-content:space-between;gap:12px;
+        }
+        .panel-title{font-size:14px;font-weight:700;color:var(--n900)}
+        .panel-sub{font-size:12px;color:var(--n400);margin-top:1px}
+        .panel-body{padding:20px}
+        .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+        @media(max-width:900px){.panel-grid{grid-template-columns:1fr}}
+
+        /* ─── TABLE ──────────────────────────────────────────────── */
+        .table-wrap{overflow-x:auto}
+        table{width:100%;border-collapse:collapse;font-size:13.5px}
+        thead th{
+            padding:10px 16px;text-align:left;
+            font-size:11px;font-weight:600;color:var(--n400);
+            letter-spacing:.4px;text-transform:uppercase;
+            background:var(--n50);border-bottom:1px solid var(--n100);
+        }
+        tbody tr{border-bottom:1px solid var(--n100);transition:background var(--transition)}
+        tbody tr:last-child{border-bottom:none}
+        tbody tr:hover{background:var(--n50)}
+        tbody td{padding:12px 16px;vertical-align:middle}
+
+        /* ─── BADGES ─────────────────────────────────────────────── */
+        .badge{
+            display:inline-flex;align-items:center;gap:4px;
+            padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;
+        }
+        .badge-green{background:var(--g100);color:var(--g600)}
+        .badge-red{background:#fde8e8;color:var(--red)}
+        .badge-orange{background:#fff3e0;color:var(--orange)}
+        .badge-blue{background:#e3f2fd;color:var(--blue)}
+        .badge-grey{background:var(--n100);color:var(--n400)}
+        .badge-teal{background:#e0f2f1;color:var(--teal)}
+
+        /* ─── BUTTONS ────────────────────────────────────────────── */
+        .btn{
+            display:inline-flex;align-items:center;gap:6px;
+            padding:8px 16px;border-radius:var(--radius);
+            font-size:13px;font-weight:600;border:none;
+            transition:var(--transition);cursor:pointer;
+        }
+        .btn-primary{background:var(--g600);color:#fff}
+        .btn-primary:hover{background:var(--g500)}
+        .btn-secondary{background:var(--n100);color:var(--n700)}
+        .btn-secondary:hover{background:var(--n200)}
+        .btn-danger{background:#fde8e8;color:var(--red);border:1px solid #fca5a5}
+        .btn-danger:hover{background:#fca5a5;color:#fff}
+        .btn-ghost{background:transparent;color:var(--n400);border:1px solid var(--n200)}
+        .btn-ghost:hover{background:var(--n100);color:var(--n700)}
+        .btn-sm{padding:5px 11px;font-size:12px}
+        .btn-icon{width:32px;height:32px;padding:0;justify-content:center}
+
+        /* ─── FORMS ──────────────────────────────────────────────── */
+        .form-group{margin-bottom:14px}
+        .form-label{display:block;font-size:12px;font-weight:600;color:var(--n700);margin-bottom:5px}
+        .form-input{
+            width:100%;padding:9px 12px;border:1px solid var(--n200);
+            border-radius:var(--radius);font-size:13.5px;color:var(--n900);
+            background:var(--white);outline:none;transition:var(--transition);
+        }
+        .form-input:focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(45,125,45,.1)}
+        .form-input::placeholder{color:var(--n300)}
+        .form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8f9e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        @media(max-width:600px){.form-row{grid-template-columns:1fr}}
+
+        /* ─── MODAL ──────────────────────────────────────────────── */
+        .modal-overlay{
+            position:fixed;inset:0;background:rgba(0,0,0,.45);
+            z-index:1000;display:none;align-items:center;justify-content:center;
+            padding:16px;
+        }
+        .modal-overlay.show{display:flex}
+        .modal{
+            background:var(--white);border-radius:var(--radius-xl);
+            width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+            box-shadow:var(--shadow-lg);animation:modalIn .2s ease;
+        }
+        @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+        .modal-head{
+            padding:20px 24px 16px;border-bottom:1px solid var(--n100);
+            display:flex;align-items:center;justify-content:space-between;
+            position:sticky;top:0;background:var(--white);z-index:1;
+        }
+        .modal-title{font-size:16px;font-weight:700}
+        .modal-close{
+            width:32px;height:32px;border-radius:50%;background:var(--n100);
+            border:none;color:var(--n400);font-size:18px;
+            display:flex;align-items:center;justify-content:center;cursor:pointer;
+            transition:var(--transition);
+        }
+        .modal-close:hover{background:var(--n200);color:var(--n900)}
+        .modal-body{padding:20px 24px}
+        .modal-footer{
+            padding:14px 24px;border-top:1px solid var(--n100);
+            display:flex;justify-content:flex-end;gap:10px;
+            position:sticky;bottom:0;background:var(--white);
+        }
+
+        /* ─── SEARCH / FILTER BAR ────────────────────────────────── */
+        .filter-bar{
+            display:flex;align-items:center;gap:10px;
+            padding:14px 20px;border-bottom:1px solid var(--n100);
+            flex-wrap:wrap;
+        }
+        .search-input{
+            display:flex;align-items:center;gap:8px;
+            background:var(--n50);border:1px solid var(--n100);
+            border-radius:8px;padding:7px 12px;min-width:220px;flex:1;max-width:340px;
+        }
+        .search-input input{border:none;background:transparent;outline:none;font-size:13px;color:var(--n900);width:100%}
+        .search-input input::placeholder{color:var(--n300)}
+        .filter-select{
+            padding:7px 32px 7px 12px;border:1px solid var(--n200);border-radius:8px;
+            font-size:13px;color:var(--n700);background:var(--white);
+            appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8f9e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat:no-repeat;background-position:right 10px center;cursor:pointer;outline:none;
+        }
+
+        /* ─── AVATAR ─────────────────────────────────────────────── */
+        .avatar{
+            width:34px;height:34px;border-radius:50%;
+            background:var(--g100);color:var(--g700);
+            font-size:13px;font-weight:700;
+            display:inline-flex;align-items:center;justify-content:center;
+            flex-shrink:0;
+        }
+
+        /* ─── EMPTY STATE ────────────────────────────────────────── */
+        .empty{padding:56px 20px;text-align:center;color:var(--n400)}
+        .empty svg{opacity:.3;margin-bottom:12px}
+        .empty p{font-size:14px;margin-top:4px}
+
+        /* ─── LOADING ────────────────────────────────────────────── */
+        .spinner{
+            width:32px;height:32px;border:3px solid var(--n200);
+            border-top-color:var(--g600);border-radius:50%;
+            animation:spin .7s linear infinite;margin:40px auto;
+        }
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .loading-row td{text-align:center;padding:40px;color:var(--n400)}
+
+        /* ─── TOAST ──────────────────────────────────────────────── */
+        #toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+        .toast{
+            padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:500;
+            box-shadow:var(--shadow-lg);animation:toastIn .25s ease;
+            display:flex;align-items:center;gap:10px;min-width:220px;max-width:360px;
+            color:#fff;
+        }
+        .toast.success{background:var(--g700)}
+        .toast.error{background:var(--red)}
+        .toast.info{background:var(--blue)}
+        @keyframes toastIn{from{opacity:0;transform:translateY(8px)}}
+
+        /* ─── DETAIL ROWS ────────────────────────────────────────── */
+        .detail-row{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--n100)}
+        .detail-row:last-child{border-bottom:none}
+        .detail-label{font-size:12px;color:var(--n400);font-weight:500;width:140px;flex-shrink:0}
+        .detail-value{font-size:13.5px;color:var(--n900);font-weight:500;word-break:break-all}
+
+        /* ─── TABS ───────────────────────────────────────────────── */
+        .tab-bar{display:flex;gap:2px;padding:4px;background:var(--n100);border-radius:10px;width:fit-content;margin-bottom:20px}
+        .tab-btn{
+            padding:7px 18px;border-radius:7px;font-size:13px;font-weight:500;
+            border:none;background:transparent;color:var(--n400);cursor:pointer;transition:var(--transition);
+        }
+        .tab-btn.active{background:var(--white);color:var(--n900);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
+        /* ─── CARD GRID ──────────────────────────────────────────── */
+        .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+        .card-item{
+            background:var(--white);border:1px solid var(--n100);border-radius:var(--radius-lg);
+            padding:18px;transition:var(--transition);
+        }
+        .card-item:hover{border-color:var(--n200);box-shadow:var(--shadow)}
+        .card-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+        .card-actions{display:flex;gap:6px}
+
+        /* ─── TOOLTIP ────────────────────────────────────────────── */
+        [data-tip]{position:relative}
+        [data-tip]:hover::after{
+            content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;
+            transform:translateX(-50%);background:var(--n900);color:#fff;
+            font-size:11px;padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:100;
+            pointer-events:none;
+        }
+
+        /* ─── SVG ICONS ──────────────────────────────────────────── */
+        .icon{display:inline-block;vertical-align:middle;fill:currentColor}
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════ LOGIN ══════ -->
+<div id="login-page">
+    <div class="login-grid"></div>
+    <div class="login-card">
+        <div class="login-logo">⚽</div>
+        <div class="login-title">TuerceBotas FC</div>
+        <div class="login-sub">Panel de Administración</div>
+        <div class="badge-admin">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Acceso exclusivo para administradores
+        </div>
+        <div class="login-err" id="login-err"></div>
+        <label class="login-label">DNI / Usuario</label>
+        <input class="login-input" id="login-dni" type="text" placeholder="Introduce tu DNI" autocomplete="username">
+        <label class="login-label">Contraseña</label>
+        <input class="login-input" id="login-pass" type="password" placeholder="Contraseña" autocomplete="current-password">
+        <button class="login-btn" id="login-btn" onclick="doLogin()">Entrar al panel</button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════ APP ════════ -->
+<div id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">⚽</div>
+            <div class="sidebar-brand-text">
+                <div class="t1">TuerceBotas FC</div>
+                <div class="t2">Admin Panel</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">Principal</div>
+            <div class="nav-item active" onclick="showPage('dashboard')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </div>
+            <div class="nav-section">Socios</div>
+            <div class="nav-item" onclick="showPage('socios')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Socios
+            </div>
+            <div class="nav-item" onclick="showPage('carnets')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Carnets
+                <span class="nav-badge" id="badge-carnets">0</span>
+            </div>
+            <div class="nav-item" onclick="showPage('abonos')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                Abonos / Pases
+            </div>
+            <div class="nav-section">Patrocinadores</div>
+            <div class="nav-item" onclick="showPage('patrocinadores')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+                Patrocinadores
+            </div>
+            <div class="nav-item" onclick="showPage('contratos')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+                Contratos
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="user-avatar">A</div>
+                <div>
+                    <div class="user-name" id="user-name">Admin</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="doLogout()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title" id="topbar-title">Dashboard</div>
+            <div class="topbar-right">
+                <div style="font-size:12px;color:var(--n400)" id="topbar-date"></div>
+            </div>
+        </div>
+        <div class="content">
+
+            <!-- ── DASHBOARD ── -->
+            <div class="page active" id="page-dashboard">
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:var(--g100)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--g600)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-socios">—</div>
+                            <div class="stat-label">Socios activos</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#e3f2fd">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-carnets-issues">—</div>
+                            <div class="stat-label">Carnets incidencias</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#fff3e0">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-sponsors">—</div>
+                            <div class="stat-label">Patrocinadores activos</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#e0f2f1">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-earnings">—</div>
+                            <div class="stat-label">Ingresos patrocinios</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-grid">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <div class="panel-title">Últimos socios registrados</div>
+                                <div class="panel-sub">Los 5 más recientes</div>
+                            </div>
+                            <button class="btn btn-sm btn-ghost" onclick="showPage('socios')">Ver todos</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Socio</th><th>Tipo</th><th>Estado</th></tr></thead>
+                                <tbody id="dash-socios-table"><tr class="loading-row"><td colspan="3"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div>
+                                <div class="panel-title">Carnets con incidencias</div>
+                                <div class="panel-sub">Requieren atención</div>
+                            </div>
+                            <button class="btn btn-sm btn-ghost" onclick="showPage('carnets')">Ver todos</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Nº Carnet</th><th>Estado</th><th></th></tr></thead>
+                                <tbody id="dash-carnets-table"><tr class="loading-row"><td colspan="3"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SOCIOS ── -->
+            <div class="page" id="page-socios">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">Gestión de Socios</div>
+                            <div class="panel-sub" id="socios-count">Cargando...</div>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Buscar por nombre, DNI o email…" id="socios-search" oninput="filterSocios()">
+                        </div>
+                        <select class="filter-select" id="socios-filter-type" onchange="filterSocios()">
+                            <option value="">Todos los tipos</option>
+                            <option value="JUNIOR">Junior</option>
+                            <option value="STANDARD">Estándar</option>
+                            <option value="SENIOR">Senior</option>
+                            <option value="LARGE_FAMILY">Familia Numerosa</option>
+                            <option value="DISABLED">Discapacidad</option>
+                        </select>
+                        <select class="filter-select" id="socios-filter-state" onchange="filterSocios()">
+                            <option value="">Todos los estados</option>
+                            <option value="ACTIVE">Activo</option>
+                            <option value="DEACTIVATED">Desactivado</option>
+                            <option value="SUSPENDED">Suspendido</option>
+                            <option value="TERMINATED">Terminado</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Socio</th><th>DNI</th><th>Email</th><th>Tipo</th><th>Estado</th><th>Registro</th><th>Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody id="socios-table">
+                            <tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── CARNETS ── -->
+            <div class="page" id="page-carnets">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">Carnets con Incidencias</div>
+                            <div class="panel-sub">Carnets reportados como perdidos o robados</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-buscar-carnet')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            Buscar carnet
+                        </button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr><th>Nº Carnet</th><th>Estado</th><th>Creación</th><th>Expiración</th><th>UUID Socio</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="carnets-table">
+                            <tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── ABONOS ── -->
+            <div class="page" id="page-abonos">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">Gestión de Abonos / Pases</div>
+                            <div class="panel-sub">Busca los pases de un socio por UUID</div>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input" style="max-width:420px">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="UUID del socio…" id="abonos-uuid-input">
+                        </div>
+                        <button class="btn btn-primary" onclick="buscarAbonos()">Buscar</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr><th>Tipo</th><th>Zona</th><th>Asiento</th><th>Usos</th><th>Precio</th><th>Estado</th><th>Válido hasta</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="abonos-table">
+                            <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--n400)">Introduce el UUID de un socio para ver sus abonos</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── PATROCINADORES ── -->
+            <div class="page" id="page-patrocinadores">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title">Patrocinadores</div>
+                            <div class="panel-sub" id="sponsors-count">Cargando...</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openModal('modal-nuevo-sponsor')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nuevo patrocinador
+                        </button>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Buscar patrocinador…" id="sponsors-search" oninput="filterSponsors()">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr><th>Empresa</th><th>NIF</th><th>Email</th><th>Teléfono</th><th>Sector</th><th>Contratos activos</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="sponsors-table">
+                            <tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── CONTRATOS ── -->
+            <div class="page" id="page-contratos">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <div class="panel-title" id="contratos-title">Contratos</div>
+                            <div class="panel-sub" id="contratos-sub"></div>
+                        </div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn btn-ghost" onclick="showPage('patrocinadores')">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+                                Volver
+                            </button>
+                            <button class="btn btn-primary" id="nuevo-contrato-btn" onclick="openModal('modal-nuevo-contrato')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nuevo contrato
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr><th>UUID</th><th>Tipo</th><th>Beneficio</th><th>Importe</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="contratos-table">
+                            <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--n400)">Selecciona un patrocinador</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══════════════════ MODALS ══════════════════════════ -->
+
+<!-- Editar socio -->
+<div class="modal-overlay" id="modal-editar-socio">
+    <div class="modal">
+        <div class="modal-head">
+            <div class="modal-title">Editar socio</div>
+            <button class="modal-close" onclick="closeModal('modal-editar-socio')">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="edit-socio-uuid">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Tipo de socio</label>
+                    <select class="form-input form-select" id="edit-socio-type">
+                        <option value="JUNIOR">Junior</option>
+                        <option value="STANDARD">Estándar</option>
+                        <option value="SENIOR">Senior</option>
+                        <option value="LARGE_FAMILY">Familia Numerosa</option>
+                        <option value="DISABLED">Discapacidad</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Estado</label>
+                    <select class="form-input form-select" id="edit-socio-state">
+                        <option value="ACTIVE">Activo</option>
+                        <option value="DEACTIVATED">Desactivado</option>
+                        <option value="SUSPENDED">Suspendido</option>
+                        <option value="TERMINATED">Terminado</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-socio')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarSocio()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
+<!-- Ver detalle socio -->
+<div class="modal-overlay" id="modal-detalle-socio">
+    <div class="modal" style="max-width:600px">
+        <div class="modal-head">
+            <div class="modal-title">Detalle del socio</div>
+            <button class="modal-close" onclick="closeModal('modal-detalle-socio')">×</button>
+        </div>
+        <div class="modal-body" id="detalle-socio-body"></div>
+    </div>
+</div>
+
+<!-- Buscar carnet por UUID de socio -->
+<div class="modal-overlay" id="modal-buscar-carnet">
+    <div class="modal" style="max-width:400px">
+        <div class="modal-head">
+            <div class="modal-title">Buscar carnet de socio</div>
+            <button class="modal-close" onclick="closeModal('modal-buscar-carnet')">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">UUID del socio</label>
+                <input class="form-input" id="buscar-carnet-uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-buscar-carnet')">Cancelar</button>
+            <button class="btn btn-primary" onclick="buscarCarnetPorUuid()">Buscar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Actualizar carnet -->
+<div class="modal-overlay" id="modal-actualizar-carnet">
+    <div class="modal" style="max-width:400px">
+        <div class="modal-head">
+            <div class="modal-title">Actualizar carnet</div>
+            <button class="modal-close" onclick="closeModal('modal-actualizar-carnet')">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="update-carnet-uuid">
+            <div class="form-group">
+                <label class="form-label">Estado del carnet</label>
+                <select class="form-input form-select" id="update-carnet-state">
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                    <option value="SUSPENDED">SUSPENDED</option>
+                    <option value="EXPIRED">EXPIRED</option>
+                    <option value="LOST">LOST</option>
+                    <option value="STOLEN">STOLEN</option>
+                    <option value="REMAKING">REMAKING</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Fecha de expiración</label>
+                <input class="form-input" type="date" id="update-carnet-exp">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-actualizar-carnet')">Cancelar</button>
+            <button class="btn btn-primary" onclick="actualizarCarnet()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nuevo patrocinador -->
+<div class="modal-overlay" id="modal-nuevo-sponsor">
+    <div class="modal">
+        <div class="modal-head">
+            <div class="modal-title">Nuevo patrocinador</div>
+            <button class="modal-close" onclick="closeModal('modal-nuevo-sponsor')">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">NIF *</label>
+                    <input class="form-input" id="new-sp-nif" placeholder="B12345678">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nombre empresa *</label>
+                    <input class="form-input" id="new-sp-name" placeholder="Empresa S.L.">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input class="form-input" type="email" id="new-sp-email" placeholder="contacto@empresa.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input class="form-input" type="tel" id="new-sp-phone" placeholder="+34 600 000 000">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Dirección</label>
+                <input class="form-input" id="new-sp-address" placeholder="Calle Mayor, 1">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Sector</label>
+                    <input class="form-input" id="new-sp-sector" placeholder="Tecnología, Alimentación…">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contacto</label>
+                    <input class="form-input" id="new-sp-contact" placeholder="Juan García">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-nuevo-sponsor')">Cancelar</button>
+            <button class="btn btn-primary" onclick="crearSponsor()">Crear patrocinador</button>
+        </div>
+    </div>
+</div>
+
+<!-- Editar patrocinador -->
+<div class="modal-overlay" id="modal-editar-sponsor">
+    <div class="modal">
+        <div class="modal-head">
+            <div class="modal-title">Editar patrocinador</div>
+            <button class="modal-close" onclick="closeModal('modal-editar-sponsor')">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="edit-sp-uuid">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Nombre empresa</label>
+                    <input class="form-input" id="edit-sp-name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input class="form-input" type="email" id="edit-sp-email">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input class="form-input" type="tel" id="edit-sp-phone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Sector</label>
+                    <input class="form-input" id="edit-sp-sector">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Dirección</label>
+                    <input class="form-input" id="edit-sp-address">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contacto</label>
+                    <input class="form-input" id="edit-sp-contact">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-sponsor')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarSponsor()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nuevo contrato -->
+<div class="modal-overlay" id="modal-nuevo-contrato">
+    <div class="modal">
+        <div class="modal-head">
+            <div class="modal-title">Nuevo contrato</div>
+            <button class="modal-close" onclick="closeModal('modal-nuevo-contrato')">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Fecha inicio *</label>
+                    <input class="form-input" type="date" id="new-ct-start">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fecha fin *</label>
+                    <input class="form-input" type="date" id="new-ct-end">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Importe (€) *</label>
+                    <input class="form-input" type="number" step="0.01" id="new-ct-amount" placeholder="5000.00">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tipo de patrocinio *</label>
+                    <select class="form-input form-select" id="new-ct-type">
+                        <option value="MAIN">MAIN</option>
+                        <option value="TECHNICAL">TECHNICAL</option>
+                        <option value="SLEEVE">SLEEVE</option>
+                        <option value="BACK">BACK</option>
+                        <option value="SHORT">SHORT</option>
+                        <option value="STADIUM_NAME">STADIUM_NAME</option>
+                        <option value="STADIUM_ADVERT">STADIUM_ADVERT</option>
+                        <option value="OFFICIAL">OFFICIAL</option>
+                        <option value="SUPPLIER">SUPPLIER</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Beneficio</label>
+                <select class="form-input form-select" id="new-ct-benefit">
+                    <option value="">Sin beneficio</option>
+                    <option value="SHIRT_LOGO">SHIRT_LOGO</option>
+                    <option value="STADIUM_ADVERTISING">STADIUM_ADVERTISING</option>
+                    <option value="SOCIAL_MEDIA_PROMOTION">SOCIAL_MEDIA_PROMOTION</option>
+                    <option value="VIP_TICKETS">VIP_TICKETS</option>
+                    <option value="EVENT_ACCESS">EVENT_ACCESS</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-nuevo-contrato')">Cancelar</button>
+            <button class="btn btn-primary" onclick="crearContrato()">Crear contrato</button>
+        </div>
+    </div>
+</div>
+
+<!-- Editar abono -->
+<div class="modal-overlay" id="modal-editar-abono">
+    <div class="modal" style="max-width:440px">
+        <div class="modal-head">
+            <div class="modal-title">Editar abono</div>
+            <button class="modal-close" onclick="closeModal('modal-editar-abono')">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="edit-ab-uuid">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Estado</label>
+                    <select class="form-input form-select" id="edit-ab-state">
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="CANCELLED">CANCELLED</option>
+                        <option value="EXPIRED">EXPIRED</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Zona</label>
+                    <select class="form-input form-select" id="edit-ab-zone">
+                        <option value="GENERAL">GENERAL</option>
+                        <option value="MEMBER">MEMBER</option>
+                        <option value="EXCLUSIVE">EXCLUSIVE</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Asiento</label>
+                <input class="form-input" id="edit-ab-seat" placeholder="Ej: A-14">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Fecha fin</label>
+                    <input class="form-input" type="date" id="edit-ab-end">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-abono')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarAbono()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script>
+    // ══════════════════════════════════════════════════════
+    //  CONFIG
+    // ══════════════════════════════════════════════════════
+    const API = 'http://localhost:8080/api';
+
+    // ══════════════════════════════════════════════════════
+    //  STATE
+    // ══════════════════════════════════════════════════════
+    let token = localStorage.getItem('tb_token') || null;
+    let currentUser = JSON.parse(localStorage.getItem('tb_user') || 'null');
+    let allSocios = [];
+    let allSponsors = [];
+    let currentSponsorUuid = null;
+    let currentSponsorName = '';
+
+    // ══════════════════════════════════════════════════════
+    //  BOOT
+    // ══════════════════════════════════════════════════════
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+        if (token && currentUser) {
+            enterApp();
+        }
+        document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+        document.getElementById('login-dni').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('login-pass').focus(); });
+    });
+
+    // ══════════════════════════════════════════════════════
+    //  AUTH
+    // ══════════════════════════════════════════════════════
+    async function doLogin() {
+        const dni = document.getElementById('login-dni').value.trim();
+        const passwd = document.getElementById('login-pass').value;
+        const btn = document.getElementById('login-btn');
+        const err = document.getElementById('login-err');
+
+        if (!dni || !passwd) { showErr('Rellena todos los campos'); return; }
+
+        btn.disabled = true; btn.textContent = 'Entrando…';
+        err.classList.remove('show');
+
+        try {
+            const res = await fetch(`${API}/members/login`, {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({dni, passwd})
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Credenciales incorrectas');
+            if (data.memberResponse.role !== 'ADMINISTRATOR') throw new Error('Acceso denegado: necesitas rol de Administrador');
+
+            token = data.token;
+            currentUser = data.memberResponse;
+            localStorage.setItem('tb_token', token);
+            localStorage.setItem('tb_user', JSON.stringify(currentUser));
+            enterApp();
+        } catch(e) {
+            showErr(e.message);
+        } finally {
+            btn.disabled = false; btn.textContent = 'Entrar al panel';
+        }
+    }
+
+    function showErr(msg) {
+        const el = document.getElementById('login-err');
+        el.textContent = msg; el.classList.add('show');
+    }
+
+    function enterApp() {
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('app').classList.add('visible');
+        const name = currentUser ? `${currentUser.name} ${currentUser.lastName}` : 'Admin';
+        document.getElementById('user-name').textContent = name;
+        document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+        loadDashboard();
+    }
+
+    function doLogout() {
+        token = null; currentUser = null;
+        localStorage.removeItem('tb_token'); localStorage.removeItem('tb_user');
+        location.reload();
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  API HELPER
+    // ══════════════════════════════════════════════════════
+    async function api(method, path, body) {
+        const opts = { method, headers: {'Content-Type':'application/json', 'Authorization':`Bearer ${token}`} };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(API + path, opts);
+        if (res.status === 401) { doLogout(); throw new Error('Sesión expirada'); }
+        let data;
+        try { data = await res.json(); } catch { data = null; }
+        if (!res.ok) throw new Error((data && data.message) || `Error ${res.status}`);
+        return data;
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  NAVIGATION
+    // ══════════════════════════════════════════════════════
+    const PAGE_TITLES = {
+        dashboard:'Dashboard', socios:'Socios', carnets:'Carnets',
+        abonos:'Abonos / Pases', patrocinadores:'Patrocinadores', contratos:'Contratos'
+    };
+
+    function showPage(name) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById('page-'+name).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => {
+            if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${name}'`)) n.classList.add('active');
+        });
+        document.getElementById('topbar-title').textContent = PAGE_TITLES[name] || name;
+        if (name==='socios') loadSocios();
+        if (name==='carnets') loadCarnets();
+        if (name==='patrocinadores') loadSponsors();
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  DASHBOARD
+    // ══════════════════════════════════════════════════════
+    async function loadDashboard() {
+        try {
+            const [sociosCount, issues, sponsorsCount, earnings] = await Promise.allSettled([
+                api('GET','/members/sum'),
+                api('GET','/card/issues'),
+                api('GET','/sponsors/number'),
+                api('GET','/contracts/totals')
+            ]);
+
+            document.getElementById('stat-socios').textContent = sociosCount.status==='fulfilled' ? sociosCount.value : '—';
+            document.getElementById('stat-carnets-issues').textContent = issues.status==='fulfilled' ? issues.value.length : '—';
+            document.getElementById('stat-sponsors').textContent = sponsorsCount.status==='fulfilled' ? sponsorsCount.value : '—';
+            document.getElementById('stat-earnings').textContent = earnings.status==='fulfilled' ? earnings.value.toFixed(2)+' €' : '—';
+
+            // Badge carnets
+            if (issues.status==='fulfilled' && issues.value.length > 0) {
+                const b = document.getElementById('badge-carnets');
+                b.textContent = issues.value.length; b.classList.add('show');
+            }
+
+            // Tabla socios recientes
+            const socios = await api('GET','/members');
+            allSocios = socios;
+            const tbody = document.getElementById('dash-socios-table');
+            tbody.innerHTML = socios.slice(0,5).map(s=>`
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <div class="avatar">${s.name.charAt(0)}</div>
+          <div><div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div><div style="font-size:11px;color:var(--n400)">${s.email}</div></div>
+        </div></td>
+        <td>${memberTypeBadge(s.memberType)}</td>
+        <td>${memberStateBadge(s.memberState)}</td>
+      </tr>`).join('');
+
+            // Tabla carnets incidencias
+            if (issues.status==='fulfilled') {
+                const tbody2 = document.getElementById('dash-carnets-table');
+                tbody2.innerHTML = issues.value.length===0
+                    ? '<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--n400)">Sin incidencias ✓</td></tr>'
+                    : issues.value.map(c=>`
+          <tr>
+            <td><span style="font-family:var(--mono);font-size:13px">${c.cardNumber}</span></td>
+            <td>${cardStateBadge(c.cardState)}</td>
+            <td><button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button></td>
+          </tr>`).join('');
+            }
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  SOCIOS
+    // ══════════════════════════════════════════════════════
+    async function loadSocios() {
+        document.getElementById('socios-table').innerHTML = '<tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>';
+        try {
+            const socios = await api('GET','/members');
+            allSocios = socios;
+            document.getElementById('socios-count').textContent = `${socios.length} socios registrados`;
+            renderSocios(socios);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function renderSocios(list) {
+        const tbody = document.getElementById('socios-table');
+        if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" class="empty"><p>No hay socios</p></td></tr>'; return; }
+        tbody.innerHTML = list.map(s=>`
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px">
+        <div class="avatar">${s.name.charAt(0)}</div>
+        <div><div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div></div>
+      </div></td>
+      <td><span style="font-family:var(--mono);font-size:12px">${s.dni}</span></td>
+      <td style="font-size:12px;color:var(--n400)">${s.email}</td>
+      <td>${memberTypeBadge(s.memberType)}</td>
+      <td>${memberStateBadge(s.memberState)}</td>
+      <td style="font-size:12px;color:var(--n400)">${s.registerDate||'—'}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-ghost" data-tip="Ver detalle" onclick="verDetalleSocio('${s.uuid}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="btn btn-sm btn-secondary" data-tip="Editar" onclick="abrirEditarSocio('${s.uuid}','${s.memberType}','${s.memberState}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          ${s.memberState==='ACTIVE'?`<button class="btn btn-sm btn-danger" data-tip="Desactivar" onclick="desactivarSocio('${s.uuid}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </button>`:''}
+        </div>
+      </td>
+    </tr>`).join('');
+    }
+
+    function filterSocios() {
+        const q = document.getElementById('socios-search').value.toLowerCase();
+        const t = document.getElementById('socios-filter-type').value;
+        const s = document.getElementById('socios-filter-state').value;
+        const filtered = allSocios.filter(x =>
+            (!q || `${x.name} ${x.lastName} ${x.dni} ${x.email}`.toLowerCase().includes(q)) &&
+            (!t || x.memberType===t) && (!s || x.memberState===s)
+        );
+        renderSocios(filtered);
+    }
+
+    function abrirEditarSocio(uuid, type, state) {
+        document.getElementById('edit-socio-uuid').value = uuid;
+        document.getElementById('edit-socio-type').value = type;
+        document.getElementById('edit-socio-state').value = state;
+        openModal('modal-editar-socio');
+    }
+
+    async function guardarSocio() {
+        const uuid = document.getElementById('edit-socio-uuid').value;
+        const memberType = document.getElementById('edit-socio-type').value;
+        const memberState = document.getElementById('edit-socio-state').value;
+        try {
+            await api('PATCH',`/members/${uuid}`,{memberType,memberState});
+            closeModal('modal-editar-socio'); toast('Socio actualizado','success');
+            loadSocios();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function desactivarSocio(uuid) {
+        if (!confirm('¿Desactivar este socio?')) return;
+        try {
+            await api('PATCH',`/members/${uuid}/deactivate`,{});
+            toast('Socio desactivado','success'); loadSocios();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function verDetalleSocio(uuid) {
+        const socio = allSocios.find(s=>s.uuid===uuid);
+        if (!socio) return;
+        const body = document.getElementById('detalle-socio-body');
+        body.innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div class="avatar" style="width:52px;height:52px;font-size:20px">${socio.name.charAt(0)}</div>
+      <div>
+        <div style="font-size:18px;font-weight:700">${socio.name} ${socio.lastName}</div>
+        <div style="font-size:13px;color:var(--n400)">${socio.email}</div>
+      </div>
+    </div>
+    ${dr('DNI',socio.dni)}${dr('UUID',`<span style="font-family:var(--mono);font-size:11px">${socio.uuid}</span>`)}
+    ${dr('Teléfono',socio.phoneNumber||'—')}${dr('Dirección',socio.address||'—')}
+    ${dr('Tipo',memberTypeBadge(socio.memberType))}${dr('Estado',memberStateBadge(socio.memberState))}
+    ${dr('Rol',socio.role)}${dr('Registro',socio.registerDate||'—')}
+    <div style="margin-top:14px;font-weight:600;font-size:13px;margin-bottom:8px">Abonos (${socio.passes?socio.passes.length:0})</div>
+    ${socio.passes&&socio.passes.length?socio.passes.map(p=>`<div style="background:var(--n50);border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:12px"><b>${p.passType||'?'}</b> · ${p.zone||'?'} · ${passStateBadge(p.passState)}</div>`).join(''):'<div style="font-size:13px;color:var(--n400)">Sin abonos</div>'}
+  `;
+        openModal('modal-detalle-socio');
+    }
+
+    function dr(label,val){return`<div class="detail-row"><div class="detail-label">${label}</div><div class="detail-value">${val}</div></div>`}
+
+    // ══════════════════════════════════════════════════════
+    //  CARNETS
+    // ══════════════════════════════════════════════════════
+    async function loadCarnets() {
+        document.getElementById('carnets-table').innerHTML = '<tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr>';
+        try {
+            const carnets = await api('GET','/card/issues');
+            const b = document.getElementById('badge-carnets');
+            if (carnets.length>0){b.textContent=carnets.length;b.classList.add('show')}else{b.classList.remove('show')}
+            renderCarnets(carnets);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function renderCarnets(list) {
+        const tbody = document.getElementById('carnets-table');
+        if (!list.length) { tbody.innerHTML='<tr><td colspan="6" class="empty"><p>Sin incidencias ✓</p></td></tr>'; return; }
+        tbody.innerHTML = list.map(c=>`
+    <tr>
+      <td><span style="font-family:var(--mono);font-weight:600">${c.cardNumber}</span></td>
+      <td>${cardStateBadge(c.cardState)}</td>
+      <td style="font-size:12px;color:var(--n400)">${c.creationDate||'—'}</td>
+      <td style="font-size:12px;color:var(--n400)">${c.expirationDate||'—'}</td>
+      <td><span style="font-family:var(--mono);font-size:11px;color:var(--n400)">${c.memberUuid}</span></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-secondary" onclick="abrirActualizarCarnet('${c.uuid}','${c.cardState}','${c.expirationDate||''}')">Actualizar</button>
+        <button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button>
+      </div></td>
+    </tr>`).join('');
+    }
+
+    function abrirActualizarCarnet(uuid, state, exp) {
+        document.getElementById('update-carnet-uuid').value = uuid;
+        document.getElementById('update-carnet-state').value = state;
+        document.getElementById('update-carnet-exp').value = exp;
+        openModal('modal-actualizar-carnet');
+    }
+
+    async function actualizarCarnet() {
+        const uuid = document.getElementById('update-carnet-uuid').value;
+        const cardState = document.getElementById('update-carnet-state').value;
+        const exp = document.getElementById('update-carnet-exp').value;
+        const body = {cardState};
+        if (exp) body.expirationDate = exp;
+        try {
+            await api('PATCH',`/card/${uuid}`,body);
+            closeModal('modal-actualizar-carnet'); toast('Carnet actualizado','success'); loadCarnets();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function openRenew(uuid, num) {
+        if (!confirm(`¿Renovar el carnet ${num}?`)) return;
+        try {
+            await api('PATCH',`/card/${uuid}/renew`,{});
+            toast('Carnet renovado','success'); loadCarnets();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function buscarCarnetPorUuid() {
+        const uuid = document.getElementById('buscar-carnet-uuid').value.trim();
+        if (!uuid) return;
+        try {
+            const c = await api('GET',`/card/user/${uuid}`);
+            closeModal('modal-buscar-carnet');
+            renderCarnets([c]);
+            toast('Carnet encontrado','success');
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  ABONOS
+    // ══════════════════════════════════════════════════════
+    async function buscarAbonos() {
+        const uuid = document.getElementById('abonos-uuid-input').value.trim();
+        if (!uuid) { toast('Introduce un UUID','info'); return; }
+        const tbody = document.getElementById('abonos-table');
+        tbody.innerHTML = '<tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr>';
+        try {
+            const passes = await api('GET',`/passes/user/${uuid}`);
+            if (!passes.length) { tbody.innerHTML='<tr><td colspan="8" class="empty"><p>Este socio no tiene abonos</p></td></tr>'; return; }
+            tbody.innerHTML = passes.map(p=>`
+      <tr>
+        <td><span style="font-size:12px;font-weight:600">${p.passType||'—'}</span></td>
+        <td>${p.zone||'—'}</td>
+        <td>${p.seat||'—'}</td>
+        <td><b>${p.usesLeft!=null?p.usesLeft:'—'}</b></td>
+        <td>${p.price!=null?p.price.toFixed(2)+' €':'—'}</td>
+        <td>${passStateBadge(p.passState)}</td>
+        <td style="font-size:12px;color:var(--n400)">${p.endDate||'—'}</td>
+        <td><div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-secondary" onclick="abrirEditarAbono('${p.uuid}','${p.passState||''}','${p.zone||''}','${p.seat||''}','${p.endDate||''}')">Editar</button>
+          ${p.passState==='ACTIVE'?`<button class="btn btn-sm btn-primary" onclick="consumirAcceso('${p.uuid}')">Consumir</button>`:''}
+        </div></td>
+      </tr>`).join('');
+        } catch(e) { toast(e.message,'error'); tbody.innerHTML='<tr><td colspan="8" class="empty"><p>Error al buscar</p></td></tr>'; }
+    }
+
+    function abrirEditarAbono(uuid, state, zone, seat, endDate) {
+        document.getElementById('edit-ab-uuid').value = uuid;
+        document.getElementById('edit-ab-state').value = state;
+        document.getElementById('edit-ab-zone').value = zone;
+        document.getElementById('edit-ab-seat').value = seat;
+        document.getElementById('edit-ab-end').value = endDate;
+        openModal('modal-editar-abono');
+    }
+
+    async function guardarAbono() {
+        const uuid = document.getElementById('edit-ab-uuid').value;
+        const body = {};
+        const s = document.getElementById('edit-ab-state').value; if(s) body.passState=s;
+        const z = document.getElementById('edit-ab-zone').value; if(z) body.zone=z;
+        const seat = document.getElementById('edit-ab-seat').value; if(seat) body.seat=seat;
+        const end = document.getElementById('edit-ab-end').value; if(end) body.endDate=end;
+        try {
+            await api('PATCH',`/passes/patch/${uuid}`,body);
+            closeModal('modal-editar-abono'); toast('Abono actualizado','success');
+            buscarAbonos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function consumirAcceso(uuid) {
+        if (!confirm('¿Registrar consumo de este acceso?')) return;
+        try {
+            await api('PATCH',`/passes/${uuid}/consume`,{});
+            toast('Acceso consumido','success'); buscarAbonos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  PATROCINADORES
+    // ══════════════════════════════════════════════════════
+    async function loadSponsors() {
+        document.getElementById('sponsors-table').innerHTML = '<tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>';
+        try {
+            const sponsors = await api('GET','/sponsors');
+            allSponsors = sponsors;
+            document.getElementById('sponsors-count').textContent = `${sponsors.length} patrocinadores`;
+            renderSponsors(sponsors);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function renderSponsors(list) {
+        const tbody = document.getElementById('sponsors-table');
+        if (!list.length) { tbody.innerHTML='<tr><td colspan="7" class="empty"><p>No hay patrocinadores</p></td></tr>'; return; }
+        tbody.innerHTML = list.map(s=>{
+            const active = s.contracts ? s.contracts.filter(c=>c.contractState==='ACTIVE').length : 0;
+            return`<tr>
+      <td><div style="display:flex;align-items:center;gap:10px">
+        <div class="avatar" style="background:var(--n100);color:var(--n600)">${s.name.charAt(0)}</div>
+        <div><div style="font-weight:600;font-size:13px">${s.name}</div>${s.sector?`<div style="font-size:11px;color:var(--n400)">${s.sector}</div>`:''}</div>
+      </div></td>
+      <td><span style="font-family:var(--mono);font-size:12px">${s.nif}</span></td>
+      <td style="font-size:12px">${s.email}</td>
+      <td style="font-size:12px;color:var(--n400)">${s.phoneNumber||'—'}</td>
+      <td style="font-size:12px;color:var(--n400)">${s.sector||'—'}</td>
+      <td><span class="badge ${active>0?'badge-green':'badge-grey'}">${active} activo${active!==1?'s':''}</span></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-ghost" onclick="verContratos('${s.uuid}','${escHtml(s.name)}')">Contratos</button>
+        <button class="btn btn-sm btn-secondary" onclick="abrirEditarSponsor('${s.uuid}','${escHtml(s.name)}','${s.email}','${s.phoneNumber||''}','${s.sector||''}','${escHtml(s.address||'')}','${escHtml(s.contact||'')}')">Editar</button>
+      </div></td>
+    </tr>`;
+        }).join('');
+    }
+
+    function filterSponsors() {
+        const q = document.getElementById('sponsors-search').value.toLowerCase();
+        renderSponsors(allSponsors.filter(s=>`${s.name} ${s.nif} ${s.email}`.toLowerCase().includes(q)));
+    }
+
+    async function crearSponsor() {
+        const nif=v('new-sp-nif'),name=v('new-sp-name'),email=v('new-sp-email');
+        if(!nif||!name||!email){toast('NIF, nombre y email son obligatorios','error');return;}
+        const body={nif,name,email};
+        const p=v('new-sp-phone');if(p)body.phoneNumber=p;
+        const a=v('new-sp-address');if(a)body.address=a;
+        const s=v('new-sp-sector');if(s)body.sector=s;
+        const c=v('new-sp-contact');if(c)body.contact=c;
+        try {
+            await api('POST','/sponsors',body);
+            closeModal('modal-nuevo-sponsor');
+            ['new-sp-nif','new-sp-name','new-sp-email','new-sp-phone','new-sp-address','new-sp-sector','new-sp-contact'].forEach(id=>document.getElementById(id).value='');
+            toast('Patrocinador creado','success'); loadSponsors();
+        } catch(e){toast(e.message,'error');}
+    }
+
+    function abrirEditarSponsor(uuid,name,email,phone,sector,address,contact){
+        document.getElementById('edit-sp-uuid').value=uuid;
+        document.getElementById('edit-sp-name').value=name;
+        document.getElementById('edit-sp-email').value=email;
+        document.getElementById('edit-sp-phone').value=phone;
+        document.getElementById('edit-sp-sector').value=sector;
+        document.getElementById('edit-sp-address').value=address;
+        document.getElementById('edit-sp-contact').value=contact;
+        openModal('modal-editar-sponsor');
+    }
+
+    async function guardarSponsor(){
+        const uuid=document.getElementById('edit-sp-uuid').value;
+        const body={name:v('edit-sp-name'),email:v('edit-sp-email')};
+        const p=v('edit-sp-phone');if(p)body.phoneNumber=p;
+        const s=v('edit-sp-sector');if(s)body.sector=s;
+        const a=v('edit-sp-address');if(a)body.address=a;
+        const c=v('edit-sp-contact');if(c)body.contact=c;
+        try{
+            await api('PATCH',`/sponsors/${uuid}`,body);
+            closeModal('modal-editar-sponsor');toast('Patrocinador actualizado','success');loadSponsors();
+        }catch(e){toast(e.message,'error');}
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  CONTRATOS
+    // ══════════════════════════════════════════════════════
+    async function verContratos(uuid, name) {
+        currentSponsorUuid = uuid;
+        currentSponsorName = name;
+        document.getElementById('contratos-title').textContent = `Contratos · ${name}`;
+        document.getElementById('contratos-sub').textContent = '';
+        showPage('contratos');
+        await loadContratos();
+    }
+
+    async function loadContratos(){
+        if(!currentSponsorUuid) return;
+        document.getElementById('contratos-table').innerHTML='<tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr>';
+        try{
+            const list = await api('GET',`/contracts/sponsor/${currentSponsorUuid}`);
+            document.getElementById('contratos-sub').textContent=`${list.length} contratos`;
+            const tbody=document.getElementById('contratos-table');
+            if(!list.length){tbody.innerHTML='<tr><td colspan="8" class="empty"><p>Sin contratos</p></td></tr>';return;}
+            tbody.innerHTML=list.map(c=>`<tr>
+      <td><span style="font-family:var(--mono);font-size:11px;color:var(--n400)">${c.uuid.split('-')[0]}…</span></td>
+      <td><span class="badge badge-blue" style="font-size:10px">${c.sponsorshipType||'—'}</span></td>
+      <td style="font-size:12px">${c.benefit||'—'}</td>
+      <td><b style="color:var(--g600)">${c.paymentAmount!=null?c.paymentAmount.toFixed(2)+' €':'—'}</b></td>
+      <td style="font-size:12px;color:var(--n400)">${c.startDate||'—'}</td>
+      <td style="font-size:12px;color:var(--n400)">${c.endDate||'—'}</td>
+      <td>${c.contractState==='ACTIVE'?'<span class="badge badge-green">ACTIVE</span>':'<span class="badge badge-grey">INACTIVE</span>'}</td>
+      <td>${c.contractState==='ACTIVE'?`<button class="btn btn-sm btn-danger" onclick="desactivarContrato('${c.uuid}')">Desactivar</button>`:'—'}</td>
+    </tr>`).join('');
+        }catch(e){toast(e.message,'error');}
+    }
+
+    async function crearContrato(){
+        const start=v('new-ct-start'),end=v('new-ct-end'),amount=v('new-ct-amount'),type=v('new-ct-type');
+        if(!start||!end||!amount||!type){toast('Rellena los campos obligatorios','error');return;}
+        const body={startDate:start,endDate:end,paymentAmount:parseFloat(amount),sponsorshipType:type};
+        const b=v('new-ct-benefit');if(b)body.benefit=b;
+        try{
+            await api('POST',`/contracts/sponsor/${currentSponsorUuid}`,body);
+            closeModal('modal-nuevo-contrato');toast('Contrato creado','success');loadContratos();
+        }catch(e){toast(e.message,'error');}
+    }
+
+    async function desactivarContrato(uuid){
+        if(!confirm('¿Desactivar este contrato?')) return;
+        try{
+            await api('PATCH',`/contracts/${uuid}/deactivate`,{});
+            toast('Contrato desactivado','success');loadContratos();
+        }catch(e){toast(e.message,'error');}
+    }
+
+    // ══════════════════════════════════════════════════════
+    //  UTILS
+    // ══════════════════════════════════════════════════════
+    function v(id){return document.getElementById(id).value.trim();}
+    function escHtml(s){return s.replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
+
+    function memberTypeBadge(t){
+        const map={JUNIOR:'badge-blue',STANDARD:'badge-teal',SENIOR:'badge-orange',LARGE_FAMILY:'badge-green',DISABLED:'badge-grey'};
+        const labels={JUNIOR:'Junior',STANDARD:'Estándar',SENIOR:'Senior',LARGE_FAMILY:'Fam. Numerosa',DISABLED:'Discapacidad'};
+        return`<span class="badge ${map[t]||'badge-grey'}">${labels[t]||t}</span>`;
+    }
+    function memberStateBadge(s){
+        const map={ACTIVE:'badge-green',DEACTIVATED:'badge-grey',SUSPENDED:'badge-orange',TERMINATED:'badge-red'};
+        const labels={ACTIVE:'Activo',DEACTIVATED:'Inactivo',SUSPENDED:'Suspendido',TERMINATED:'Terminado'};
+        return`<span class="badge ${map[s]||'badge-grey'}">${labels[s]||s}</span>`;
+    }
+    function cardStateBadge(s){
+        const map={ACTIVE:'badge-green',INACTIVE:'badge-grey',SUSPENDED:'badge-orange',EXPIRED:'badge-grey',LOST:'badge-orange',STOLEN:'badge-red',REMAKING:'badge-blue'};
+        return`<span class="badge ${map[s]||'badge-grey'}">${s}</span>`;
+    }
+    function passStateBadge(s){
+        const map={ACTIVE:'badge-green',PENDING:'badge-orange',CANCELLED:'badge-red',EXPIRED:'badge-grey'};
+        return`<span class="badge ${map[s]||'badge-grey'}">${s||'—'}</span>`;
+    }
+
+    function openModal(id){document.getElementById(id).classList.add('show')}
+    function closeModal(id){document.getElementById(id).classList.remove('show')}
+    document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
+
+    function toast(msg, type='success'){
+        const el=document.createElement('div');
+        el.className=`toast ${type}`;
+        el.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">${type==='success'?'<polyline points="20,6 9,17 4,12"/>':type==='error'?'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}</svg> ${msg}`;
+        document.getElementById('toast-container').appendChild(el);
+        setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300)},3200);
+    }
+</script>
+</body>
+</html>
