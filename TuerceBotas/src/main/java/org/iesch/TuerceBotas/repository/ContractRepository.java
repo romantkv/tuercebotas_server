@@ -14,7 +14,7 @@ import java.util.UUID;
 @Repository
 public interface ContractRepository extends JpaRepository<Contract,Long> {
 
-    List<Contract> findAllBySponsorUuid(UUID uuid);
+    List<Contract> findAllBySponsor_Uuid(UUID uuid);
 
     Optional<Contract> findByUuid(UUID uuid);
 

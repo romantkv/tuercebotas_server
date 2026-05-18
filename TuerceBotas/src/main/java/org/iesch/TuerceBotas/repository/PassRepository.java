@@ -15,7 +15,7 @@ public interface PassRepository extends JpaRepository<Pass,Long> {
 
     Optional<Pass> findByUuid(UUID uuid);
 
-    List<Pass> findAllByMemberUuid(UUID uuid);
+    List<Pass> findAllByMember_Uuid(UUID uuid);
 
     List<Pass> findByPassStateAndEndDateBefore(PassState passState, LocalDate endDateBefore);
 }

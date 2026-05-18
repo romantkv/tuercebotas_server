@@ -43,7 +43,7 @@ public class ContractService {
     }
 
     public List<ContractResponseDTO> getContracts(String sponsorUuid) {
-        List<Contract> contracts = contractRepository.findAllBySponsorUuid(UUID.fromString(sponsorUuid));
+        List<Contract> contracts = contractRepository.findAllBySponsor_Uuid(UUID.fromString(sponsorUuid));
 
         return contracts.stream().map(ContractResponseDTO::new).toList();
     }

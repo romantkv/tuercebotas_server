@@ -20,7 +20,7 @@ public interface CardRepository extends JpaRepository<Card,Long> {
 
     Optional<Card> findByCardNumber(String cardNumber);
 
-    Optional<Card> findByMemberUuid(UUID uuid);
+    Optional<Card> findByMember_Uuid(UUID uuid);
 
     List<Card> findAllByCardStateIn(Collection<CardState> cardStates);
 
