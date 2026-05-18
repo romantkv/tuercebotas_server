@@ -35,7 +35,8 @@ public class ContractService {
                 .paymentAmount(request.getPaymentAmount())
                 .sponsorshipType(request.getSponsorshipType())
                 .benefit(request.getBenefit())
-                .sponsor(sponsor).build();
+                .sponsor(sponsor)
+                .contractState(ContractState.ACTIVE).build();
 
         sponsor.getContracts().add(contract);
 
