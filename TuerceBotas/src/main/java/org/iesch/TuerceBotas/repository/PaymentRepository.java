@@ -9,9 +9,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface PaymentRepository extends JpaRepository<Payment,Long> {
-
-    List<Payment> findAllByMemberUuid(UUID uuid);
+public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
     Optional<Payment> findByUuid(UUID uuid);
+
+    List<Payment> findAllByPass_Member_Uuid(UUID memberUuid);
 }

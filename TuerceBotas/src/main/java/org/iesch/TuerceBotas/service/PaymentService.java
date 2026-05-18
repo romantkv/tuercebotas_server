@@ -11,7 +11,6 @@ import org.iesch.TuerceBotas.model.Enums.PaymentMethod;
 import org.iesch.TuerceBotas.model.Enums.PaymentState;
 import org.iesch.TuerceBotas.model.MemberEntities.Payment;
 import org.iesch.TuerceBotas.repository.PaymentRepository;
-import org.springframework.context.PayloadApplicationEvent;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -39,22 +38,22 @@ public class PaymentService {
     }
 
     public List<PaymentResponseDTO> getMyPayments(String uuid) {
-        List<Payment> payments = paymentRepository.findAllByMemberUuid(UUID.fromString(uuid));
+        List<Payment> payments = paymentRepository.findAllByPass_Member_Uuid(UUID.fromString(uuid));
         return payments.stream().map(PaymentResponseDTO::new).toList();
     }
 
     @Transactional
     public PaymentResponseDTO completePayment(String uuid, CompletePaymentRequestDTO request) {
-        Payment payment = paymentRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+        Payment payment = paymentRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(() ->
                 new ResourceNotFoundException("No such payment in the system"));
 
-        if (payment.getPaymentState() == PaymentState.COMPLETED){
+        if (payment.getPaymentState() == PaymentState.COMPLETED) {
             throw new BusinessException("Payment already completed");
         }
 
-        if (request.getPaymentToken() == null || request.getPaymentToken().isBlank()){
+        if (request.getPaymentToken() == null || request.getPaymentToken().isBlank()) {
             payment.setPaymentState(PaymentState.FAILED);
-        }else{
+        } else {
             payment.setPaymentState(PaymentState.COMPLETED);
         }
 
