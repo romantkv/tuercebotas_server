@@ -33,16 +33,18 @@ public class SponsorService {
                 .sector(request.getSector())
                 .contact(request.getContact()).build();
 
-        Contract contract = Contract.builder()
-                .startDate(request.getContractRequest().getStartDate())
-                .endDate(request.getContractRequest().getEndDate())
-                .paymentAmount(request.getContractRequest().getPaymentAmount())
-                .contractState(ContractState.ACTIVE)
-                .sponsorshipType(request.getContractRequest().getSponsorshipType())
-                .benefit(request.getContractRequest().getBenefit())
-                .sponsor(sponsor).build();
+        if (request.getContractRequest() != null) {
+            Contract contract = Contract.builder()
+                    .startDate(request.getContractRequest().getStartDate())
+                    .endDate(request.getContractRequest().getEndDate())
+                    .paymentAmount(request.getContractRequest().getPaymentAmount())
+                    .contractState(ContractState.ACTIVE)
+                    .sponsorshipType(request.getContractRequest().getSponsorshipType())
+                    .benefit(request.getContractRequest().getBenefit())
+                    .sponsor(sponsor).build();
 
-        sponsor.getContracts().add(contract);
+            sponsor.getContracts().add(contract);
+        }
 
         return new SponsorResponseDTO(sponsorRepository.save(sponsor));
     }

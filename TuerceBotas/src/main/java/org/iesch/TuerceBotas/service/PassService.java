@@ -220,7 +220,7 @@ public class PassService {
     }
 
     public List<PassResponseDTO> getUserPasses(String uuid) {
-        List<Pass> passes = passRepository.findAllByMemberUuid(UUID.fromString(uuid));
+        List<Pass> passes = passRepository.findAllByMember_Uuid(UUID.fromString(uuid));
 
         return passes.stream().map(PassResponseDTO::new).toList();
     }

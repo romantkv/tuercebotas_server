@@ -24,14 +24,14 @@ public class CardService {
     private final CardRepository cardRepository;
 
     public CardResponseDTO getMyCard(String uuid){
-        Card card = cardRepository.findByMemberUuid(UUID.fromString(uuid)).orElseThrow(() ->
+        Card card = cardRepository.findByMember_Uuid(UUID.fromString(uuid)).orElseThrow(() ->
                 new ResourceNotFoundException("Couldn't find member associated with card"));
         return new CardResponseDTO(card);
     }
 
     @Transactional
     public CardResponseDTO patchCardState(String uuid, @Valid CardReportRequestDTO request) {
-        Card card = cardRepository.findByMemberUuid(UUID.fromString(uuid)).orElseThrow(() ->
+        Card card = cardRepository.findByMember_Uuid(UUID.fromString(uuid)).orElseThrow(() ->
                 new ResourceNotFoundException("Couldn't find member associated with card"));
 
         card.setCardState(CardState.valueOf(request.getCardState()));
@@ -66,7 +66,7 @@ public class CardService {
     }
 
     public CardResponseDTO getUsersCard(String uuid) {
-        Card card = cardRepository.findByMemberUuid(UUID.fromString(uuid)).orElseThrow(() ->
+        Card card = cardRepository.findByMember_Uuid(UUID.fromString(uuid)).orElseThrow(() ->
                 new ResourceNotFoundException("Couldn't find member associated with card"));
 
         return new CardResponseDTO(card);
