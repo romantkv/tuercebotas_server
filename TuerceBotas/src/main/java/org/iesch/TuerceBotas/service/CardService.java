@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
@@ -40,11 +41,10 @@ public class CardService {
     }
 
     public List<CardResponseDTO> getReportedCards() {
-        List<CardState> states = new ArrayList<>();
-        states.add(CardState.LOST);
-        states.add(CardState.STOLEN);
-        List<Card> cards = cardRepository.findAllByCardStateIn(states);
-        return cards.stream().map(CardResponseDTO::new).toList();
+        List<CardState> nonActiveStates = Arrays.stream(CardState.values()).filter(v-> v != CardState.ACTIVE)
+                .toList();
+
+        return cardRepository.findAllByCardStateIn(nonActiveStates).stream().map(CardResponseDTO::new).toList();
     }
 
     @Transactional
@@ -52,6 +52,7 @@ public class CardService {
         Card card = cardRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(() ->
                 new ResourceNotFoundException("Couldn't find member associated with card"));
         card.setExpirationDate(LocalDate.now().plusYears(1));
+        card.setCardState(CardState.ACTIVE);
         return new CardResponseDTO(card);
     }
 

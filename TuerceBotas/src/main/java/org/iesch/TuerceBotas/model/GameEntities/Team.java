@@ -24,9 +24,11 @@ public class Team {
     private UUID uuid = UUID.randomUUID();
 
     @NotBlank
+    @Column(unique = true, nullable = false)
     private String name;
 
     @NotBlank
+    @Column(unique = true, nullable = false)
     private String abbreviation;
 
     @NotBlank
