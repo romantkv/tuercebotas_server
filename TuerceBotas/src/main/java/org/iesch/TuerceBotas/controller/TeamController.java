@@ -1,6 +1,7 @@
 package org.iesch.TuerceBotas.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.iesch.TuerceBotas.dto.responses.TeamResponseDTO;
 import org.iesch.TuerceBotas.model.GameEntities.Team;
 import org.iesch.TuerceBotas.service.TeamService;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class TeamController {
 
     @GetMapping()
     private ResponseEntity<List<TeamResponseDTO>> getClassification(){
-        ResponseEntity<List<TeamResponseDTO>> response = teamService.getClassification();
-        return ResponseEntity.of(response);
+        List<TeamResponseDTO> response = teamService.getClassification();
+        return ResponseEntity.ok(response);
     }
 }

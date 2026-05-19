@@ -64,6 +64,7 @@ public class PlayerService {
         return new PlayerResponse(player);
     }
 
+    @Transactional
     public PlayerResponse updateStats(String uuid, PlayerStatusUpdateDTO request) {
         Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
                 new ResourceNotFoundException("No such player in the system"));

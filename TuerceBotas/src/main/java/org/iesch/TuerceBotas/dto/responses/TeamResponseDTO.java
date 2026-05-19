@@ -4,10 +4,38 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.iesch.TuerceBotas.model.GameEntities.Team;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class TeamResponseDTO {
+    private String name;
+    private String abbreviation;
+    private String stadium;
+    private String imageUrl;
+
+    private Integer playedMatches;
+    private Integer matchesWon;
+    private Integer matchesDrawn;
+    private Integer matchesLost;
+
+    private Integer goalsScored;
+    private Integer goalsReceived;
+    private Integer points;
+
+    public TeamResponseDTO(Team team) {
+        this.name = team.getName();
+        this.abbreviation = team.getAbbreviation();
+        this.stadium = team.getStadium();
+        this.imageUrl = team.getImageUrl();
+        this.playedMatches = team.getPlayedMatches();
+        this.matchesWon = team.getMatchesWon();
+        this.matchesDrawn = team.getMatchesDrawn();
+        this.matchesLost = team.getMatchesLost();
+        this.goalsScored = team.getGoalsScored();
+        this.goalsReceived = team.getGoalsReceived();
+        this.points = team.getPoints();
+    }
 }
