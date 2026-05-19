@@ -35,7 +35,7 @@ public class TeamController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("{teamName}")
+    @GetMapping("name/{teamName}")
     private ResponseEntity<TeamResponseDTO> getByTeamName(@PathVariable String teamName){
         TeamResponseDTO response = teamService.getByTeamName(teamName);
         return ResponseEntity.ok(response);

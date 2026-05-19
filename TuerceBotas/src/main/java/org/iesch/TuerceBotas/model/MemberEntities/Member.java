@@ -29,7 +29,7 @@ public class Member {
     @Column(updatable = false, nullable = false, unique = true)
     private UUID uuid = UUID.randomUUID();
 
-    @NotBlank(message = "El dni no puede estar vacio")
+    @NotBlank(message = "dni cannot be empty")
     @Column(nullable = false, unique = true)
     private String DNI;
 
@@ -40,7 +40,7 @@ public class Member {
     @NotNull
     private LocalDate birthDate;
     private String address;
-    @NotBlank(message = "El email no puede estar vacio")
+    @NotBlank(message = "email cannot be empty")
     @Column(nullable = false,unique = true)
     private String email;
     private String phoneNumber;

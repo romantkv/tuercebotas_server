@@ -18,7 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MatchController {
 
-    private static MatchService matchService;
+    private final MatchService matchService;
 
     @PostMapping
     @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
