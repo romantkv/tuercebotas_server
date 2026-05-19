@@ -28,14 +28,12 @@ public class PlayerController {
     }
 
     @GetMapping("{playerUuid}")
-    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<PlayerResponse> getOnePlayer(@PathVariable String playerUuid){
         PlayerResponse response = playerService.findOnePlayer(playerUuid);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
     public ResponseEntity<List<PlayerResponse>> getAllPlayers(){
         List<PlayerResponse> response = playerService.findAll();
         return ResponseEntity.ok(response);
