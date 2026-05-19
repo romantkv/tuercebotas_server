@@ -9,13 +9,10 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class TeamUpdateDTO {
+public class TeamDetailsUpdateDTO {
 
-    private Integer playedMatches;
-    private Integer matchesWon;
-    private Integer matchesDrawn;
-    private Integer matchesLost;
+    private String stadium;
+
     private Integer goalsScored;
     private Integer goalsReceived;
-    private Integer points;
 }

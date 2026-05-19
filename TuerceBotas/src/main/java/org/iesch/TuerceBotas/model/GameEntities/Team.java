@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -64,4 +66,13 @@ public class Team {
     @NotNull
     @Builder.Default
     private Integer points = 0;
+
+    //TODO: Añadir constraints directamente en la base de datos sql para que solo pueda haber solo 1 con isMyTeam true
+    @NotNull
+    @Builder.Default
+    private Boolean isMyTeam = false;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "team", cascade = CascadeType.ALL)
+    private List<Match> matches = new ArrayList<>();
 }

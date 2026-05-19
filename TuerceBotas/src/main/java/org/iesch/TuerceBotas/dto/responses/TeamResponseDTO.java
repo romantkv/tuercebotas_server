@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.GameEntities.Team;
 
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -25,6 +27,10 @@ public class TeamResponseDTO {
     private Integer goalsReceived;
     private Integer points;
 
+    private Boolean isMyTeam;
+
+    private List<MatchResponseDTO> matches;
+
     public TeamResponseDTO(Team team) {
         this.name = team.getName();
         this.abbreviation = team.getAbbreviation();
@@ -37,5 +43,9 @@ public class TeamResponseDTO {
         this.goalsScored = team.getGoalsScored();
         this.goalsReceived = team.getGoalsReceived();
         this.points = team.getPoints();
+
+        this.isMyTeam = team.getIsMyTeam();
+
+        this.matches = team.getMatches().stream().map(MatchResponseDTO::new).toList();
     }
 }
