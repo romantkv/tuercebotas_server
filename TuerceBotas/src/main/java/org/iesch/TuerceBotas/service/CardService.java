@@ -3,6 +3,7 @@ package org.iesch.TuerceBotas.service;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.iesch.TuerceBotas.config.CardNumberGenerator;
 import org.iesch.TuerceBotas.dto.requests.CardReportRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.CardUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.CardResponseDTO;
@@ -51,6 +52,9 @@ public class CardService {
     public CardResponseDTO renewCard(String uuid) {
         Card card = cardRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(() ->
                 new ResourceNotFoundException("Couldn't find member associated with card"));
+        if (card.getCardState() == CardState.STOLEN || card.getCardState() == CardState.LOST){
+            card.setCardNumber(CardNumberGenerator.generateCardNumber());
+        }
         card.setExpirationDate(LocalDate.now().plusYears(1));
         card.setCardState(CardState.ACTIVE);
         return new CardResponseDTO(card);
