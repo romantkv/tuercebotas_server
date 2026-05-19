@@ -1,5 +1,6 @@
 package org.iesch.TuerceBotas.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.NewTeamRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.TeamResponseDTO;
@@ -35,7 +36,7 @@ public class TeamController {
     }
 
     @PostMapping
-    private ResponseEntity<TeamResponseDTO> addOne(@RequestBody NewTeamRequestDTO request){
+    private ResponseEntity<TeamResponseDTO> addOne(@Valid @RequestBody NewTeamRequestDTO request){
         TeamResponseDTO response = teamService.addNewTeam(request);
         return ResponseEntity.ok(response);
     }

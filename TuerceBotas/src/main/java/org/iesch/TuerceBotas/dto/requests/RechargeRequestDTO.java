@@ -1,5 +1,6 @@
 package org.iesch.TuerceBotas.dto.requests;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -14,10 +15,10 @@ import org.iesch.TuerceBotas.model.Enums.PaymentMethod;
 @NoArgsConstructor
 public class RechargeRequestDTO {
 
-    @NotBlank
+    @Min(value = 1, message = "In order to recharge, you need to request minimum 1 use")
     private int numberUses;
 
-    @NotBlank
+    @NotNull
     private PaymentMethod paymentMethod;
 
     private String paymentToken;
