@@ -1,7 +1,5 @@
 package org.iesch.TuerceBotas.dto.responses;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,7 +15,7 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class PlayerResponse {
+public class PlayerResponseDTO {
 
     private UUID uuid;
 
@@ -38,7 +36,7 @@ public class PlayerResponse {
     private Integer goals;
     private Integer assists;
 
-    public PlayerResponse(Player player){
+    public PlayerResponseDTO(Player player){
         this.uuid = player.getUuid();
         this.name = player.getName();
         this.lastName = player.getLastName();

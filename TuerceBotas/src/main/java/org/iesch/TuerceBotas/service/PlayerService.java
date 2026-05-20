@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.iesch.TuerceBotas.dto.requests.playerDTOs.NewPlayerRequestDTO;
 import org.iesch.TuerceBotas.dto.requests.playerDTOs.PlayerStatusUpdateDTO;
 import org.iesch.TuerceBotas.dto.requests.playerDTOs.PlayerUpdateDTO;
-import org.iesch.TuerceBotas.dto.responses.PlayerResponse;
+import org.iesch.TuerceBotas.dto.responses.PlayerResponseDTO;
 import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;
 import org.iesch.TuerceBotas.model.GameEntities.Player;
 import org.iesch.TuerceBotas.repository.PlayerRepository;
@@ -21,7 +21,7 @@ public class PlayerService {
     private final PlayerRepository playerRepository;
 
 
-    public PlayerResponse createPlayer(NewPlayerRequestDTO request) {
+    public PlayerResponseDTO createPlayer(NewPlayerRequestDTO request) {
         Player player = Player.builder()
                 .name(request.getName())
                 .lastName(request.getLastName())
@@ -30,23 +30,23 @@ public class PlayerService {
                 .goodFoot(request.getGoodFoot())
                 .playerStatus(request.getPlayerStatus()).build();
 
-        return new PlayerResponse(playerRepository.save(player));
+        return new PlayerResponseDTO(playerRepository.save(player));
     }
 
-    public PlayerResponse findOnePlayer(String uuid) {
+    public PlayerResponseDTO findOnePlayer(String uuid) {
         Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
                 new ResourceNotFoundException("No such player in the system"));
-        return new PlayerResponse(player);
+        return new PlayerResponseDTO(player);
     }
 
-    public List<PlayerResponse> findAll() {
+    public List<PlayerResponseDTO> findAll() {
         List<Player> players = playerRepository.findAll();
 
-        return players.stream().map(PlayerResponse::new).toList();
+        return players.stream().map(PlayerResponseDTO::new).toList();
     }
 
     @Transactional
-    public PlayerResponse updatePlayer(String uuid, PlayerUpdateDTO request) {
+    public PlayerResponseDTO updatePlayer(String uuid, PlayerUpdateDTO request) {
         Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
                 new ResourceNotFoundException("No such player in the system"));
 
@@ -61,11 +61,11 @@ public class PlayerService {
         player.setYellowCards(request.getYellowCards() != null ? request.getYellowCards() : player.getYellowCards());
         player.setRedCards(request.getRedCards() != null ? request.getRedCards() : player.getRedCards());
 
-        return new PlayerResponse(player);
+        return new PlayerResponseDTO(player);
     }
 
     @Transactional
-    public PlayerResponse updateStats(String uuid, PlayerStatusUpdateDTO request) {
+    public PlayerResponseDTO updateStats(String uuid, PlayerStatusUpdateDTO request) {
         Player player = playerRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
                 new ResourceNotFoundException("No such player in the system"));
 
@@ -76,7 +76,7 @@ public class PlayerService {
             case REDS -> player.setRedCards(player.getRedCards()+1);
         }
 
-        return new PlayerResponse(player);
+        return new PlayerResponseDTO(player);
     }
 
     public void deletePlayer(String uuid) {

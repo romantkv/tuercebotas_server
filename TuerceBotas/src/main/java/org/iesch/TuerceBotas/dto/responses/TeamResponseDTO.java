@@ -7,12 +7,16 @@ import lombok.NoArgsConstructor;
 import org.iesch.TuerceBotas.model.GameEntities.Team;
 
 import java.util.List;
+import java.util.UUID;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class TeamResponseDTO {
+
+    private UUID uuid;
+
     private String name;
     private String abbreviation;
     private String stadium;
@@ -32,6 +36,7 @@ public class TeamResponseDTO {
     private List<MatchResponseDTO> matches;
 
     public TeamResponseDTO(Team team) {
+        this.uuid = team.getUuid();
         this.name = team.getName();
         this.abbreviation = team.getAbbreviation();
         this.stadium = team.getStadium();

@@ -73,6 +73,6 @@ public class Team {
     private Boolean isMyTeam = false;
 
     @Builder.Default
-    @OneToMany(mappedBy = "team", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "otherTeam", cascade = CascadeType.ALL)
     private List<Match> matches = new ArrayList<>();
 }

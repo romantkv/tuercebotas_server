@@ -43,6 +43,6 @@ public class Match {
     private MatchStatus matchStatus;
 
     @ManyToOne
-    @JoinColumn(name = "team_id")
+    @JoinColumn(name = "other_team_id")
     private Team otherTeam;
 }
