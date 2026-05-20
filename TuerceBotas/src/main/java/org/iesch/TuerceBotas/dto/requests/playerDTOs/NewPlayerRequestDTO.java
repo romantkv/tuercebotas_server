@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.playerDTOs;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.memberDTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,14 +9,11 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class SponsorUpdateDTO {
+public class MemberUpdateDTO {
 
     private String name;
-
-    private String phoneNumber;
+    private String lastname;
     private String address;
     private String email;
-
-    private String sector;
-    private String contact;
+    private String phoneNumber;
 }

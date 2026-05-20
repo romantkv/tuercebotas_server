@@ -2,8 +2,8 @@ package org.iesch.TuerceBotas.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.ContractUpdateDTO;
-import org.iesch.TuerceBotas.dto.requests.NewContractRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.contractDTOs.ContractUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.contractDTOs.NewContractRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.ContractResponseDTO;
 import org.iesch.TuerceBotas.service.ContractService;
 import org.springframework.http.HttpStatus;
@@ -11,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController

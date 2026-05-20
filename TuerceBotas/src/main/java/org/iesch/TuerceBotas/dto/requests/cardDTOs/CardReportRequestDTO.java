@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.cardDTOs;
 
 import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;

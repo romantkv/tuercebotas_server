@@ -2,9 +2,9 @@ package org.iesch.TuerceBotas.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.BuyPassRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.PassUpdateRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.RechargeRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.passDTOs.BuyPassRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.passDTOs.PassUpdateRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.passDTOs.RechargeRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PassResponseDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
 import org.iesch.TuerceBotas.exceptions.BusinessException;

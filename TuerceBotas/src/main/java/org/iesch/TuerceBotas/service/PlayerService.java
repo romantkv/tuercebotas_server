@@ -2,9 +2,9 @@ package org.iesch.TuerceBotas.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.NewPlayerRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.PlayerStatusUpdateDTO;
-import org.iesch.TuerceBotas.dto.requests.PlayerUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.playerDTOs.NewPlayerRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.playerDTOs.PlayerStatusUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.playerDTOs.PlayerUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.PlayerResponse;
 import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;
 import org.iesch.TuerceBotas.model.GameEntities.Player;

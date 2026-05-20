@@ -2,10 +2,9 @@ package org.iesch.TuerceBotas.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.CardReportRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.CardUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.cardDTOs.CardReportRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.cardDTOs.CardUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.CardResponseDTO;
-import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.service.CardService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

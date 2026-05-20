@@ -2,7 +2,7 @@ package org.iesch.TuerceBotas.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.*;
+import org.iesch.TuerceBotas.dto.requests.memberDTOs.*;
 import org.iesch.TuerceBotas.dto.responses.AuthResponseDTO;
 import org.iesch.TuerceBotas.dto.responses.MemberResponseDTO;
 import org.iesch.TuerceBotas.service.MemberService;

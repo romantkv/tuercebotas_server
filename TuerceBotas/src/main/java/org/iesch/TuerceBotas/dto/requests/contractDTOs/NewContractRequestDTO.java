@@ -1,7 +1,5 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.contractDTOs;
 
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

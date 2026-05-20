@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.contractDTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

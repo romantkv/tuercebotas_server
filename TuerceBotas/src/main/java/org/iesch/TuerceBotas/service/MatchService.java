@@ -3,8 +3,9 @@ package org.iesch.TuerceBotas.service;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.NewMatchRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.StandingsUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.matchDTOs.MatchUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.matchDTOs.NewMatchRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.teamDTOs.StandingsUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.MatchResponseDTO;
 
 import org.iesch.TuerceBotas.exceptions.BusinessException;
@@ -131,6 +132,18 @@ public class MatchService {
         teamService.updateTeamStandings(ourTeam.getUuid(), ourUpdate);
         StandingsUpdateDTO opponentUpdate = new StandingsUpdateDTO(opponentPoints,opponentGoals,ourGoals);
         teamService.updateTeamStandings(opponentTeam.getUuid(), opponentUpdate);
+
+        return new MatchResponseDTO(match);
+    }
+
+    @Transactional
+    public MatchResponseDTO updateMatch(String uuid, MatchUpdateDTO request) {
+        Match match = matchRepository.findByUuid(UUID.fromString(uuid)).orElseThrow(()->
+                new ResourceNotFoundException("No such match in the system"));
+
+        match.setMatchDate(request.getMatchDate() != null ? request.getMatchDate() : match.getMatchDate());
+        match.setMatchTime(request.getMatchTime() != null ? request.getMatchTime() : match.getMatchTime());
+        match.setMatchStatus(request.getMatchStatus() != null ? request.getMatchStatus() : match.getMatchStatus());
 
         return new MatchResponseDTO(match);
     }

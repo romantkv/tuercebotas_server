@@ -2,8 +2,8 @@ package org.iesch.TuerceBotas.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.NewSponsorRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.SponsorUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.sponsorDTOs.NewSponsorRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.sponsorDTOs.SponsorUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.SponsorResponseDTO;
 import org.iesch.TuerceBotas.service.SponsorService;
 import org.springframework.http.HttpStatus;

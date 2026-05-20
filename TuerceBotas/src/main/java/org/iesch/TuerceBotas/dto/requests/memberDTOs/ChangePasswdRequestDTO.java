@@ -1,4 +1,4 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.memberDTOs;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -10,14 +10,14 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class NewTeamRequestDTO {
+public class ChangePasswdRequestDTO {
 
     @NotBlank
-    private String name;
+    private String currentPasswd;
 
     @NotBlank
-    private String abbreviation;
+    private String newPasswd;
 
     @NotBlank
-    private String stadium;
+    private String repeatNewPasswd;
 }

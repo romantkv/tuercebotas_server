@@ -2,10 +2,10 @@ package org.iesch.TuerceBotas.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.NewTeamRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.StandingsUpdateDTO;
-import org.iesch.TuerceBotas.dto.requests.TeamDetailsUpdateDTO;
-import org.iesch.TuerceBotas.dto.requests.TeamStatsUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.teamDTOs.NewTeamRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.teamDTOs.StandingsUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.teamDTOs.TeamDetailsUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.teamDTOs.TeamStatsUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.TeamResponseDTO;
 import org.iesch.TuerceBotas.service.TeamService;
 import org.springframework.http.HttpStatus;

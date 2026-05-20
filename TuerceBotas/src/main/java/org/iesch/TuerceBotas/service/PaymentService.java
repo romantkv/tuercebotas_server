@@ -2,8 +2,8 @@ package org.iesch.TuerceBotas.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.CompletePaymentRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.NewPaymentRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.paymentDTOs.CompletePaymentRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.paymentDTOs.NewPaymentRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
 import org.iesch.TuerceBotas.exceptions.BusinessException;
 import org.iesch.TuerceBotas.exceptions.ResourceNotFoundException;

@@ -1,16 +1,11 @@
 package org.iesch.TuerceBotas.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.CompletePaymentRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.NewPaymentRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.paymentDTOs.CompletePaymentRequestDTO;
 import org.iesch.TuerceBotas.dto.responses.PaymentResponseDTO;
 import org.iesch.TuerceBotas.service.PaymentService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("api/payments")

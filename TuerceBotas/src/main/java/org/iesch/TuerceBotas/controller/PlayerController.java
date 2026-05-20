@@ -1,9 +1,9 @@
 package org.iesch.TuerceBotas.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.iesch.TuerceBotas.dto.requests.NewPlayerRequestDTO;
-import org.iesch.TuerceBotas.dto.requests.PlayerStatusUpdateDTO;
-import org.iesch.TuerceBotas.dto.requests.PlayerUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.playerDTOs.NewPlayerRequestDTO;
+import org.iesch.TuerceBotas.dto.requests.playerDTOs.PlayerStatusUpdateDTO;
+import org.iesch.TuerceBotas.dto.requests.playerDTOs.PlayerUpdateDTO;
 import org.iesch.TuerceBotas.dto.responses.PlayerResponse;
 import org.iesch.TuerceBotas.service.PlayerService;
 import org.springframework.http.HttpStatus;

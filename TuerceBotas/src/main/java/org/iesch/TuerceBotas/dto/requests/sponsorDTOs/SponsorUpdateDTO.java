@@ -1,7 +1,5 @@
-package org.iesch.TuerceBotas.dto.requests;
+package org.iesch.TuerceBotas.dto.requests.sponsorDTOs;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,22 +9,14 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class NewSponsorRequestDTO {
+public class SponsorUpdateDTO {
 
-    @NotBlank
-    private String nif;
-
-    @NotBlank
     private String name;
 
     private String phoneNumber;
     private String address;
-
-    @NotBlank
     private String email;
 
     private String sector;
     private String contact;
-
-    private NewContractRequestDTO contractRequest;
 }
