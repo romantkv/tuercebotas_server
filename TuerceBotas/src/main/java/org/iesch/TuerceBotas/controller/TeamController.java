@@ -24,54 +24,54 @@ public class TeamController {
     private final TeamService teamService;
 
     @GetMapping()
-    private ResponseEntity<List<TeamResponseDTO>> getClassification(){
+    public ResponseEntity<List<TeamResponseDTO>> getClassification(){
         List<TeamResponseDTO> response = teamService.getClassification();
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("{teamUuid}")
-    private ResponseEntity<TeamResponseDTO> getByUuid(@PathVariable String teamUuid){
+    public ResponseEntity<TeamResponseDTO> getByUuid(@PathVariable String teamUuid){
         TeamResponseDTO response = teamService.getByUuid(teamUuid);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("name/{teamName}")
-    private ResponseEntity<TeamResponseDTO> getByTeamName(@PathVariable String teamName){
+    public ResponseEntity<TeamResponseDTO> getByTeamName(@PathVariable String teamName){
         TeamResponseDTO response = teamService.getByTeamName(teamName);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
-    private ResponseEntity<TeamResponseDTO> addOne(@Valid @RequestBody NewTeamRequestDTO request){
+    public ResponseEntity<TeamResponseDTO> addOne(@Valid @RequestBody NewTeamRequestDTO request){
         TeamResponseDTO response = teamService.addNewTeam(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PatchMapping("{teamUuid}/stats")
     @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
-    private ResponseEntity<TeamResponseDTO> updateTeam(@Valid @RequestBody TeamStatsUpdateDTO request, @PathVariable String teamUuid){
+    public ResponseEntity<TeamResponseDTO> updateTeam(@Valid @RequestBody TeamStatsUpdateDTO request, @PathVariable String teamUuid){
         TeamResponseDTO response = teamService.updateTeamStats(teamUuid, request);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{teamUuid}/details")
     @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
-    private ResponseEntity<TeamResponseDTO> updateTeam(@Valid @RequestBody TeamDetailsUpdateDTO request, @PathVariable String teamUuid){
+    public ResponseEntity<TeamResponseDTO> updateTeam(@Valid @RequestBody TeamDetailsUpdateDTO request, @PathVariable String teamUuid){
         TeamResponseDTO response = teamService.updateTeamDetails(teamUuid, request);
         return ResponseEntity.ok(response);
     }
 
     @PatchMapping("{teamUuid}/standings")
     @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
-    private ResponseEntity<TeamResponseDTO> updateTeamStats(@Valid @RequestBody StandingsUpdateDTO request, @PathVariable String teamUuid){
+    public ResponseEntity<TeamResponseDTO> updateTeamStats(@Valid @RequestBody StandingsUpdateDTO request, @PathVariable String teamUuid){
         TeamResponseDTO response = teamService.updateTeamStandings(UUID.fromString(teamUuid), request);
         return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("{teamUuid}")
     @PreAuthorize("hasRole('ROLE_ADMINISTRATOR')")
-    private ResponseEntity<TeamResponseDTO> deleteTeam(@PathVariable String teamUuid){
+    public ResponseEntity<TeamResponseDTO> deleteTeam(@PathVariable String teamUuid){
         teamService.deleteTeam(teamUuid);
         return ResponseEntity.noContent().build();
     }
