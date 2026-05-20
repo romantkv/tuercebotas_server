@@ -6,13 +6,11 @@ import org.iesch.TuerceBotas.model.Enums.CardState;
 import org.iesch.TuerceBotas.model.Enums.ContractState;
 import org.iesch.TuerceBotas.model.Enums.PassState;
 import org.iesch.TuerceBotas.model.GameEntities.Player;
+import org.iesch.TuerceBotas.model.GameEntities.Team;
 import org.iesch.TuerceBotas.model.MemberEntities.Card;
 import org.iesch.TuerceBotas.model.MemberEntities.Pass;
 import org.iesch.TuerceBotas.model.SponsorEntities.Contract;
-import org.iesch.TuerceBotas.repository.CardRepository;
-import org.iesch.TuerceBotas.repository.ContractRepository;
-import org.iesch.TuerceBotas.repository.PassRepository;
-import org.iesch.TuerceBotas.repository.PlayerRepository;
+import org.iesch.TuerceBotas.repository.*;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -27,6 +25,7 @@ public class Scheduler {
     private final PassRepository passRepository;
     private final ContractRepository contractRepository;
     private final PlayerRepository playerRepository;
+    private final TeamRepository teamRepository;
 
     @Scheduled(cron = "0 0 3 * * *")
     @Transactional
@@ -80,12 +79,23 @@ public class Scheduler {
     @Transactional
     public void restartPlayersStats(){
         List<Player> players = playerRepository.findAll();
+        List<Team> teams = teamRepository.findAll();
 
         for (Player p : players){
             p.setGoals(0);
             p.setAssists(0);
             p.setYellowCards(0);
             p.setRedCards(0);
+        }
+
+        for (Team t : teams){
+            t.setPoints(0);
+            t.setGoalsScored(0);
+            t.setGoalsReceived(0);
+            t.setPlayedMatches(0);
+            t.setMatchesWon(0);
+            t.setMatchesDrawn(0);
+            t.setMatchesLost(0);
         }
     }
 
