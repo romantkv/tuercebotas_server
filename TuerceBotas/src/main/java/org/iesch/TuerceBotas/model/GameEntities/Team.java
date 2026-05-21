@@ -36,8 +36,7 @@ public class Team {
     @NotBlank
     private String stadium;
 
-    @NotBlank
-    private String imageUrl;
+    private String imageName;
 
     @NotNull
     @Builder.Default

@@ -48,8 +48,7 @@ public class TeamService {
         Team newTeam = Team.builder()
                 .name(request.getName())
                 .abbreviation(request.getAbbreviation().trim())
-                .stadium(request.getStadium())
-                .imageUrl("/images/"+request.getAbbreviation().trim().toLowerCase()+".png").build();
+                .stadium(request.getStadium()).build();
 
         return new TeamResponseDTO(teamRepository.save(newTeam));
     }
