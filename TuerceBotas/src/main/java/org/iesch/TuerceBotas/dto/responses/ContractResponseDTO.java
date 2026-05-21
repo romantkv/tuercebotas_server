@@ -24,7 +24,7 @@ import java.util.UUID;
 @NoArgsConstructor
 public class ContractResponseDTO {
 
-    private UUID uuid = UUID.randomUUID();
+    private UUID uuid;
 
     private LocalDate startDate;
     private LocalDate endDate;

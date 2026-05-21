@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  tuercebotas_backend:
+    build: .
+    container_name: tuercebotas_api
+    ports:
+      - "8080:8080" #Linkea el puerto 8080 del pc con el puerto 8080 del contenedor
+    volumes:
+      - ./uploads:/app/uploads #Para linkear la capreta uploads del proyecto con la del docker
+    restart: unless-stopped
