@@ -13,7 +13,7 @@ public class ImageController {
 
     private final ImageService imageService;
 
-    @PostMapping("{teamUuid}")
+    @PatchMapping("{teamUuid}")
     public ResponseEntity<String> uploadImages(@RequestParam("file") MultipartFile file, @PathVariable String teamUuid){
         String response = imageService.uploadImage(file, teamUuid);
         return ResponseEntity.ok(response);

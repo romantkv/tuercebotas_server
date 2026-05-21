@@ -40,7 +40,7 @@ public class TeamResponseDTO {
         this.name = team.getName();
         this.abbreviation = team.getAbbreviation();
         this.stadium = team.getStadium();
-        this.imageUrl = team.getImageUrl();
+        this.imageUrl = team.getImageName();
         this.playedMatches = team.getPlayedMatches();
         this.matchesWon = team.getMatchesWon();
         this.matchesDrawn = team.getMatchesDrawn();
