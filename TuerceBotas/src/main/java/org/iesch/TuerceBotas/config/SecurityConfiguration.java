@@ -53,6 +53,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/members/login", "/api/members/register").permitAll()
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers("verify/**").permitAll()
                         .requestMatchers("/img/**").permitAll()
                         .requestMatchers("/*.html", "/*.css", "/*.js", "/", "/favicon.ico").permitAll()
                         .anyRequest().authenticated()
