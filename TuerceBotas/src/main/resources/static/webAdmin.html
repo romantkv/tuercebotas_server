@@ -7,13 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        /* ─── TOKENS ─────────────────────────────────────────────── */
         :root{
             --g900:#0d2b0d;--g800:#1a4a1a;--g700:#1e5c1e;--g600:#2d7d2d;
             --g500:#3d993d;--g400:#5cb85c;--g200:#c8e6c8;--g100:#eaf5ea;
             --n900:#0f1117;--n800:#1c1f26;--n700:#252830;--n600:#31343d;
             --n400:#5a5f6e;--n300:#8a8f9e;--n200:#c5c8d1;--n100:#f0f1f4;--n50:#f7f8fa;
-            --red:#e53935;--orange:#f57c00;--blue:#1976d2;--teal:#00897b;
+            --red:#e53935;--orange:#f57c00;--blue:#1976d2;--teal:#00897b;--purple:#7b1fa2;
             --white:#ffffff;
             --radius:10px;--radius-lg:16px;--radius-xl:22px;
             --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.12);
@@ -26,231 +25,122 @@
         button{font-family:var(--font);cursor:pointer}
         input,select,textarea{font-family:var(--font)}
         a{text-decoration:none;color:inherit}
-
-        /* ─── SCROLLBAR ──────────────────────────────────────────── */
         ::-webkit-scrollbar{width:5px;height:5px}
         ::-webkit-scrollbar-track{background:transparent}
         ::-webkit-scrollbar-thumb{background:var(--n200);border-radius:10px}
 
-        /* ─── LOGIN ──────────────────────────────────────────────── */
-        #login-page{
-            display:flex;align-items:center;justify-content:center;
-            min-height:100vh;
-            background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 50%,var(--g800) 100%);
-            position:relative;overflow:hidden;
-        }
-        #login-page::before{
-            content:'';position:absolute;inset:0;
+        /* LOGIN */
+        #login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;
+            background:linear-gradient(135deg,var(--g900) 0%,var(--g700) 50%,var(--g800) 100%);position:relative;overflow:hidden}
+        #login-page::before{content:'';position:absolute;inset:0;
             background:radial-gradient(ellipse at 30% 70%,rgba(45,125,45,.25) 0%,transparent 60%),
-            radial-gradient(ellipse at 80% 20%,rgba(45,125,45,.15) 0%,transparent 50%);
-        }
-        .login-grid{
-            position:absolute;inset:0;
+            radial-gradient(ellipse at 80% 20%,rgba(45,125,45,.15) 0%,transparent 50%)}
+        .login-grid{position:absolute;inset:0;
             background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-            linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-            background-size:40px 40px;
-        }
-        .login-card{
-            position:relative;z-index:1;
-            background:rgba(255,255,255,.05);
-            border:1px solid rgba(255,255,255,.12);
-            backdrop-filter:blur(20px);
-            border-radius:var(--radius-xl);
-            padding:48px 44px;
-            width:420px;max-width:calc(100vw - 32px);
-            box-shadow:0 32px 80px rgba(0,0,0,.4);
-        }
-        .login-logo{
-            width:60px;height:60px;background:var(--g600);border-radius:16px;
-            display:flex;align-items:center;justify-content:center;
-            margin:0 auto 20px;font-size:28px;
-            box-shadow:0 8px 24px rgba(45,125,45,.4);
-        }
+            linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px}
+        .login-card{position:relative;z-index:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+            backdrop-filter:blur(20px);border-radius:var(--radius-xl);padding:48px 44px;
+            width:420px;max-width:calc(100vw - 32px);box-shadow:0 32px 80px rgba(0,0,0,.4)}
+        .login-logo{width:60px;height:60px;background:var(--g600);border-radius:16px;display:flex;align-items:center;justify-content:center;
+            margin:0 auto 20px;font-size:28px;box-shadow:0 8px 24px rgba(45,125,45,.4)}
         .login-title{color:#fff;font-size:24px;font-weight:700;text-align:center;margin-bottom:4px}
         .login-sub{color:rgba(255,255,255,.5);font-size:13px;text-align:center;margin-bottom:32px}
         .login-label{color:rgba(255,255,255,.7);font-size:12px;font-weight:500;margin-bottom:6px;display:block;letter-spacing:.3px}
-        .login-input{
-            width:100%;padding:12px 16px;background:rgba(255,255,255,.08);
-            border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);
-            color:#fff;font-size:14px;outline:none;transition:var(--transition);margin-bottom:16px;
-        }
+        .login-input{width:100%;padding:12px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+            border-radius:var(--radius);color:#fff;font-size:14px;outline:none;transition:var(--transition);margin-bottom:16px}
         .login-input::placeholder{color:rgba(255,255,255,.35)}
         .login-input:focus{border-color:var(--g400);background:rgba(255,255,255,.12)}
-        .login-btn{
-            width:100%;padding:13px;background:var(--g600);border:none;border-radius:var(--radius);
-            color:#fff;font-size:15px;font-weight:600;transition:var(--transition);margin-top:4px;
-        }
+        .login-btn{width:100%;padding:13px;background:var(--g600);border:none;border-radius:var(--radius);
+            color:#fff;font-size:15px;font-weight:600;transition:var(--transition);margin-top:4px}
         .login-btn:hover{background:var(--g500);transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,125,45,.4)}
-        .login-btn:active{transform:translateY(0)}
         .login-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-        .login-err{
-            background:rgba(229,57,53,.15);border:1px solid rgba(229,57,53,.3);
-            border-radius:var(--radius);padding:10px 14px;color:#ff7070;font-size:13px;
-            margin-bottom:14px;display:none;
-        }
+        .login-err{background:rgba(229,57,53,.15);border:1px solid rgba(229,57,53,.3);border-radius:var(--radius);
+            padding:10px 14px;color:#ff7070;font-size:13px;margin-bottom:14px;display:none}
         .login-err.show{display:block}
-        .badge-admin{
-            display:inline-flex;align-items:center;gap:6px;
-            background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
-            border-radius:20px;padding:5px 12px;color:rgba(255,255,255,.6);font-size:11px;
-            margin:0 auto 28px;width:fit-content;display:flex;
-        }
-        .badge-admin svg{opacity:.7}
+        .badge-admin{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+            border-radius:20px;padding:5px 12px;color:rgba(255,255,255,.6);font-size:11px;margin:0 auto 28px;width:fit-content;display:flex}
 
-        /* ─── APP SHELL ──────────────────────────────────────────── */
+        /* APP SHELL */
         #app{display:none;height:100vh;overflow:hidden}
         #app.visible{display:flex}
 
-        /* ─── SIDEBAR ────────────────────────────────────────────── */
-        .sidebar{
-            width:var(--sidebar-w);flex-shrink:0;
-            background:var(--n900);
-            display:flex;flex-direction:column;
-            height:100vh;overflow-y:auto;
-            position:relative;z-index:10;
-        }
-        .sidebar-brand{
-            padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.07);
-            display:flex;align-items:center;gap:12px;
-        }
-        .sidebar-logo{
-            width:38px;height:38px;background:var(--g700);border-radius:10px;
-            display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
-        }
+        /* SIDEBAR */
+        .sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--n900);display:flex;flex-direction:column;height:100vh;overflow-y:auto;position:relative;z-index:10}
+        .sidebar-brand{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:12px}
+        .sidebar-logo{width:38px;height:38px;background:var(--g700);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
         .sidebar-brand-text .t1{color:#fff;font-size:14px;font-weight:700;line-height:1}
         .sidebar-brand-text .t2{color:var(--n300);font-size:11px;margin-top:2px}
         .sidebar-nav{flex:1;padding:12px 10px}
-        .nav-section{color:var(--n400);font-size:10px;font-weight:600;letter-spacing:.8px;
-            text-transform:uppercase;padding:14px 10px 6px}
-        .nav-item{
-            display:flex;align-items:center;gap:10px;
-            padding:9px 12px;border-radius:8px;
-            color:var(--n300);font-size:13.5px;font-weight:500;
-            cursor:pointer;transition:var(--transition);margin-bottom:1px;
-            position:relative;
-        }
+        .nav-section{color:var(--n400);font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:14px 10px 6px}
+        .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+            color:var(--n300);font-size:13.5px;font-weight:500;cursor:pointer;transition:var(--transition);margin-bottom:1px;position:relative}
         .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
         .nav-item.active{background:var(--g700);color:#fff}
         .nav-item.active .nav-icon{color:var(--g400)}
         .nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.8}
-        .nav-badge{
-            margin-left:auto;background:var(--red);color:#fff;
-            font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;
-            min-width:18px;text-align:center;display:none;
-        }
+        .nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;
+            padding:1px 6px;border-radius:10px;min-width:18px;text-align:center;display:none}
         .nav-badge.show{display:block}
-        .sidebar-footer{
-            padding:14px 10px;border-top:1px solid rgba(255,255,255,.07);
-        }
-        .sidebar-user{
-            display:flex;align-items:center;gap:10px;padding:8px 12px;
-            border-radius:8px;transition:var(--transition);
-        }
+        .sidebar-footer{padding:14px 10px;border-top:1px solid rgba(255,255,255,.07)}
+        .sidebar-user{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;transition:var(--transition)}
         .sidebar-user:hover{background:rgba(255,255,255,.06)}
-        .user-avatar{
-            width:34px;height:34px;background:var(--g700);border-radius:50%;
-            display:flex;align-items:center;justify-content:center;
-            font-size:13px;font-weight:700;color:var(--g400);flex-shrink:0;
-        }
+        .user-avatar{width:34px;height:34px;background:var(--g700);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--g400);flex-shrink:0}
         .user-name{color:#fff;font-size:13px;font-weight:600}
         .user-role{color:var(--n400);font-size:11px}
-        .logout-btn{
-            width:100%;margin-top:8px;padding:9px;background:rgba(229,57,53,.1);
-            border:1px solid rgba(229,57,53,.2);border-radius:8px;
-            color:#ff7070;font-size:13px;font-weight:500;transition:var(--transition);
-            display:flex;align-items:center;justify-content:center;gap:8px;
-        }
+        .logout-btn{width:100%;margin-top:8px;padding:9px;background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.2);
+            border-radius:8px;color:#ff7070;font-size:13px;font-weight:500;transition:var(--transition);
+            display:flex;align-items:center;justify-content:center;gap:8px}
         .logout-btn:hover{background:rgba(229,57,53,.2)}
 
-        /* ─── MAIN ───────────────────────────────────────────────── */
+        /* MAIN */
         .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-        .topbar{
-            background:var(--white);border-bottom:1px solid var(--n100);
-            padding:0 28px;height:60px;display:flex;align-items:center;
-            justify-content:space-between;flex-shrink:0;
-        }
+        .topbar{background:var(--white);border-bottom:1px solid var(--n100);padding:0 28px;height:60px;
+            display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
         .topbar-title{font-size:17px;font-weight:700;color:var(--n900)}
         .topbar-right{display:flex;align-items:center;gap:12px}
-        .topbar-search{
-            display:flex;align-items:center;gap:8px;
-            background:var(--n50);border:1px solid var(--n100);
-            border-radius:8px;padding:7px 12px;min-width:200px;
-        }
-        .topbar-search input{
-            border:none;background:transparent;outline:none;
-            font-size:13px;color:var(--n900);width:100%;
-        }
-        .topbar-search input::placeholder{color:var(--n300)}
-
-        /* ─── CONTENT ────────────────────────────────────────────── */
         .content{flex:1;overflow-y:auto;padding:28px}
         .page{display:none}
         .page.active{display:block}
 
-        /* ─── STATS GRID ─────────────────────────────────────────── */
+        /* STATS GRID */
         .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
-        .stat-card{
-            background:var(--white);border-radius:var(--radius-lg);
-            padding:20px;border:1px solid var(--n100);
-            display:flex;align-items:flex-start;gap:14px;
-        }
-        .stat-icon{
-            width:44px;height:44px;border-radius:12px;
-            display:flex;align-items:center;justify-content:center;flex-shrink:0;
-        }
+        .stat-card{background:var(--white);border-radius:var(--radius-lg);padding:20px;border:1px solid var(--n100);display:flex;align-items:flex-start;gap:14px}
+        .stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .stat-value{font-size:26px;font-weight:700;line-height:1;margin-bottom:3px}
         .stat-label{font-size:12px;color:var(--n400);font-weight:500}
-        .stat-delta{font-size:11px;margin-top:4px;font-weight:500}
-        .delta-up{color:var(--g500)}.delta-dn{color:var(--red)}
 
-        /* ─── CARDS / PANELS ─────────────────────────────────────── */
-        .panel{
-            background:var(--white);border-radius:var(--radius-lg);
-            border:1px solid var(--n100);overflow:hidden;
-        }
-        .panel-head{
-            padding:16px 20px;border-bottom:1px solid var(--n100);
-            display:flex;align-items:center;justify-content:space-between;gap:12px;
-        }
+        /* PANELS */
+        .panel{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--n100);overflow:hidden}
+        .panel-head{padding:16px 20px;border-bottom:1px solid var(--n100);display:flex;align-items:center;justify-content:space-between;gap:12px}
         .panel-title{font-size:14px;font-weight:700;color:var(--n900)}
         .panel-sub{font-size:12px;color:var(--n400);margin-top:1px}
         .panel-body{padding:20px}
         .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
         @media(max-width:900px){.panel-grid{grid-template-columns:1fr}}
 
-        /* ─── TABLE ──────────────────────────────────────────────── */
+        /* TABLE */
         .table-wrap{overflow-x:auto}
         table{width:100%;border-collapse:collapse;font-size:13.5px}
-        thead th{
-            padding:10px 16px;text-align:left;
-            font-size:11px;font-weight:600;color:var(--n400);
-            letter-spacing:.4px;text-transform:uppercase;
-            background:var(--n50);border-bottom:1px solid var(--n100);
-        }
+        thead th{padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);
+            letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)}
         tbody tr{border-bottom:1px solid var(--n100);transition:background var(--transition)}
         tbody tr:last-child{border-bottom:none}
         tbody tr:hover{background:var(--n50)}
         tbody td{padding:12px 16px;vertical-align:middle}
 
-        /* ─── BADGES ─────────────────────────────────────────────── */
-        .badge{
-            display:inline-flex;align-items:center;gap:4px;
-            padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;
-        }
+        /* BADGES */
+        .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
         .badge-green{background:var(--g100);color:var(--g600)}
         .badge-red{background:#fde8e8;color:var(--red)}
         .badge-orange{background:#fff3e0;color:var(--orange)}
         .badge-blue{background:#e3f2fd;color:var(--blue)}
         .badge-grey{background:var(--n100);color:var(--n400)}
         .badge-teal{background:#e0f2f1;color:var(--teal)}
+        .badge-purple{background:#f3e5f5;color:var(--purple)}
 
-        /* ─── BUTTONS ────────────────────────────────────────────── */
-        .btn{
-            display:inline-flex;align-items:center;gap:6px;
-            padding:8px 16px;border-radius:var(--radius);
-            font-size:13px;font-weight:600;border:none;
-            transition:var(--transition);cursor:pointer;
-        }
+        /* BUTTONS */
+        .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);
+            font-size:13px;font-weight:600;border:none;transition:var(--transition);cursor:pointer}
         .btn-primary{background:var(--g600);color:#fff}
         .btn-primary:hover{background:var(--g500)}
         .btn-secondary{background:var(--n100);color:var(--n700)}
@@ -262,149 +152,104 @@
         .btn-sm{padding:5px 11px;font-size:12px}
         .btn-icon{width:32px;height:32px;padding:0;justify-content:center}
 
-        /* ─── FORMS ──────────────────────────────────────────────── */
+        /* FORMS */
         .form-group{margin-bottom:14px}
         .form-label{display:block;font-size:12px;font-weight:600;color:var(--n700);margin-bottom:5px}
-        .form-input{
-            width:100%;padding:9px 12px;border:1px solid var(--n200);
-            border-radius:var(--radius);font-size:13.5px;color:var(--n900);
-            background:var(--white);outline:none;transition:var(--transition);
-        }
+        .form-input{width:100%;padding:9px 12px;border:1px solid var(--n200);border-radius:var(--radius);
+            font-size:13.5px;color:var(--n900);background:var(--white);outline:none;transition:var(--transition)}
         .form-input:focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(45,125,45,.1)}
         .form-input::placeholder{color:var(--n300)}
         .form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8f9e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
         .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        @media(max-width:600px){.form-row{grid-template-columns:1fr}}
+        .form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+        @media(max-width:600px){.form-row,.form-row-3{grid-template-columns:1fr}}
 
-        /* ─── MODAL ──────────────────────────────────────────────── */
-        .modal-overlay{
-            position:fixed;inset:0;background:rgba(0,0,0,.45);
-            z-index:1000;display:none;align-items:center;justify-content:center;
-            padding:16px;
-        }
+        /* MODAL */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
         .modal-overlay.show{display:flex}
-        .modal{
-            background:var(--white);border-radius:var(--radius-xl);
-            width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
-            box-shadow:var(--shadow-lg);animation:modalIn .2s ease;
-        }
+        .modal{background:var(--white);border-radius:var(--radius-xl);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .2s ease}
         @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
-        .modal-head{
-            padding:20px 24px 16px;border-bottom:1px solid var(--n100);
-            display:flex;align-items:center;justify-content:space-between;
-            position:sticky;top:0;background:var(--white);z-index:1;
-        }
+        .modal-head{padding:20px 24px 16px;border-bottom:1px solid var(--n100);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:1}
         .modal-title{font-size:16px;font-weight:700}
-        .modal-close{
-            width:32px;height:32px;border-radius:50%;background:var(--n100);
-            border:none;color:var(--n400);font-size:18px;
-            display:flex;align-items:center;justify-content:center;cursor:pointer;
-            transition:var(--transition);
-        }
+        .modal-close{width:32px;height:32px;border-radius:50%;background:var(--n100);border:none;color:var(--n400);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
         .modal-close:hover{background:var(--n200);color:var(--n900)}
         .modal-body{padding:20px 24px}
-        .modal-footer{
-            padding:14px 24px;border-top:1px solid var(--n100);
-            display:flex;justify-content:flex-end;gap:10px;
-            position:sticky;bottom:0;background:var(--white);
-        }
+        .modal-footer{padding:14px 24px;border-top:1px solid var(--n100);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:var(--white)}
 
-        /* ─── SEARCH / FILTER BAR ────────────────────────────────── */
-        .filter-bar{
-            display:flex;align-items:center;gap:10px;
-            padding:14px 20px;border-bottom:1px solid var(--n100);
-            flex-wrap:wrap;
-        }
-        .search-input{
-            display:flex;align-items:center;gap:8px;
-            background:var(--n50);border:1px solid var(--n100);
-            border-radius:8px;padding:7px 12px;min-width:220px;flex:1;max-width:340px;
-        }
+        /* FILTER BAR */
+        .filter-bar{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--n100);flex-wrap:wrap}
+        .search-input{display:flex;align-items:center;gap:8px;background:var(--n50);border:1px solid var(--n100);border-radius:8px;padding:7px 12px;min-width:220px;flex:1;max-width:340px}
         .search-input input{border:none;background:transparent;outline:none;font-size:13px;color:var(--n900);width:100%}
         .search-input input::placeholder{color:var(--n300)}
-        .filter-select{
-            padding:7px 32px 7px 12px;border:1px solid var(--n200);border-radius:8px;
-            font-size:13px;color:var(--n700);background:var(--white);
+        .filter-select{padding:7px 32px 7px 12px;border:1px solid var(--n200);border-radius:8px;font-size:13px;color:var(--n700);background:var(--white);
             appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8f9e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-            background-repeat:no-repeat;background-position:right 10px center;cursor:pointer;outline:none;
-        }
+            background-repeat:no-repeat;background-position:right 10px center;cursor:pointer;outline:none}
 
-        /* ─── AVATAR ─────────────────────────────────────────────── */
-        .avatar{
-            width:34px;height:34px;border-radius:50%;
-            background:var(--g100);color:var(--g700);
-            font-size:13px;font-weight:700;
-            display:inline-flex;align-items:center;justify-content:center;
-            flex-shrink:0;
-        }
+        /* AVATAR */
+        .avatar{width:34px;height:34px;border-radius:50%;background:var(--g100);color:var(--g700);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 
-        /* ─── EMPTY STATE ────────────────────────────────────────── */
+        /* EMPTY / LOADING */
         .empty{padding:56px 20px;text-align:center;color:var(--n400)}
-        .empty svg{opacity:.3;margin-bottom:12px}
         .empty p{font-size:14px;margin-top:4px}
-
-        /* ─── LOADING ────────────────────────────────────────────── */
-        .spinner{
-            width:32px;height:32px;border:3px solid var(--n200);
-            border-top-color:var(--g600);border-radius:50%;
-            animation:spin .7s linear infinite;margin:40px auto;
-        }
+        .spinner{width:32px;height:32px;border:3px solid var(--n200);border-top-color:var(--g600);border-radius:50%;animation:spin .7s linear infinite;margin:40px auto}
         @keyframes spin{to{transform:rotate(360deg)}}
         .loading-row td{text-align:center;padding:40px;color:var(--n400)}
 
-        /* ─── TOAST ──────────────────────────────────────────────── */
+        /* TOAST */
         #toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
-        .toast{
-            padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:500;
-            box-shadow:var(--shadow-lg);animation:toastIn .25s ease;
-            display:flex;align-items:center;gap:10px;min-width:220px;max-width:360px;
-            color:#fff;
-        }
+        .toast{padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);animation:toastIn .25s ease;display:flex;align-items:center;gap:10px;min-width:220px;max-width:360px;color:#fff}
         .toast.success{background:var(--g700)}
         .toast.error{background:var(--red)}
         .toast.info{background:var(--blue)}
         @keyframes toastIn{from{opacity:0;transform:translateY(8px)}}
 
-        /* ─── DETAIL ROWS ────────────────────────────────────────── */
+        /* DETAIL ROWS */
         .detail-row{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--n100)}
         .detail-row:last-child{border-bottom:none}
         .detail-label{font-size:12px;color:var(--n400);font-weight:500;width:140px;flex-shrink:0}
         .detail-value{font-size:13.5px;color:var(--n900);font-weight:500;word-break:break-all}
 
-        /* ─── TABS ───────────────────────────────────────────────── */
+        /* TABS */
         .tab-bar{display:flex;gap:2px;padding:4px;background:var(--n100);border-radius:10px;width:fit-content;margin-bottom:20px}
-        .tab-btn{
-            padding:7px 18px;border-radius:7px;font-size:13px;font-weight:500;
-            border:none;background:transparent;color:var(--n400);cursor:pointer;transition:var(--transition);
-        }
+        .tab-btn{padding:7px 18px;border-radius:7px;font-size:13px;font-weight:500;border:none;background:transparent;color:var(--n400);cursor:pointer;transition:var(--transition)}
         .tab-btn.active{background:var(--white);color:var(--n900);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 
-        /* ─── CARD GRID ──────────────────────────────────────────── */
-        .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-        .card-item{
-            background:var(--white);border:1px solid var(--n100);border-radius:var(--radius-lg);
-            padding:18px;transition:var(--transition);
-        }
-        .card-item:hover{border-color:var(--n200);box-shadow:var(--shadow)}
-        .card-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
-        .card-actions{display:flex;gap:6px}
+        /* MATCH LIVE CONTROL */
+        .match-control{background:linear-gradient(135deg,var(--g900),var(--g700));border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;color:#fff}
+        .match-score{font-size:48px;font-weight:700;text-align:center;letter-spacing:4px;font-family:var(--mono)}
+        .match-teams{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-bottom:8px}
+        .match-btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+        .btn-match{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:var(--transition)}
+        .btn-start{background:var(--g400);color:var(--g900)}
+        .btn-start:hover{background:#7ed47e}
+        .btn-goal{background:#fff;color:var(--g900)}
+        .btn-goal:hover{background:var(--n100)}
+        .btn-end{background:rgba(229,57,53,.7);color:#fff}
+        .btn-end:hover{background:var(--red)}
 
-        /* ─── TOOLTIP ────────────────────────────────────────────── */
+        /* PLAYER CARD */
+        .player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;width:100%}
+        .player-card{background:var(--white);border:1px solid var(--n100);border-radius:var(--radius-lg);padding:16px;transition:var(--transition);cursor:default}
+        .player-card:hover{border-color:var(--n200);box-shadow:var(--shadow)}
+        .player-num{font-size:32px;font-weight:700;color:var(--n200);font-family:var(--mono);line-height:1}
+        .player-name{font-size:14px;font-weight:700;margin-top:4px}
+        .player-pos{font-size:11px;color:var(--n400);margin-top:2px}
+        .player-stats{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--n100)}
+        .player-stat{text-align:center}
+        .player-stat-val{font-size:16px;font-weight:700;color:var(--n900)}
+        .player-stat-lbl{font-size:10px;color:var(--n400)}
+
         [data-tip]{position:relative}
-        [data-tip]:hover::after{
-            content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;
-            transform:translateX(-50%);background:var(--n900);color:#fff;
-            font-size:11px;padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:100;
-            pointer-events:none;
-        }
-
-        /* ─── SVG ICONS ──────────────────────────────────────────── */
+        [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--n900);color:#fff;font-size:11px;padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:100;pointer-events:none}
         .icon{display:inline-block;vertical-align:middle;fill:currentColor}
+        .mb-16{margin-bottom:16px}
+        .mb-24{margin-bottom:24px}
+        .section-divider{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--n400);margin:16px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--n100)}
     </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════ LOGIN ══════ -->
+<!-- LOGIN -->
 <div id="login-page">
     <div class="login-grid"></div>
     <div class="login-card">
@@ -424,10 +269,8 @@
     </div>
 </div>
 
-<!-- ══════════════════════════════════════ APP ════════ -->
+<!-- APP -->
 <div id="app">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="sidebar-brand">
             <div class="sidebar-logo">⚽</div>
@@ -453,16 +296,29 @@
                 <span class="nav-badge" id="badge-carnets">0</span>
             </div>
             <div class="nav-item" onclick="showPage('abonos')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>
                 Abonos / Pases
+            </div>
+            <div class="nav-section">Equipo</div>
+            <div class="nav-item" onclick="showPage('jugadores')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+                Jugadores
+            </div>
+            <div class="nav-item" onclick="showPage('equipos')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                Equipos
+            </div>
+            <div class="nav-item" onclick="showPage('partidos')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Partidos
             </div>
             <div class="nav-section">Patrocinadores</div>
             <div class="nav-item" onclick="showPage('patrocinadores')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                 Patrocinadores
             </div>
             <div class="nav-item" onclick="showPage('contratos')">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
                 Contratos
             </div>
         </nav>
@@ -481,7 +337,6 @@
         </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="main">
         <div class="topbar">
             <div class="topbar-title" id="topbar-title">Dashboard</div>
@@ -491,53 +346,50 @@
         </div>
         <div class="content">
 
-            <!-- ── DASHBOARD ── -->
+            <!-- DASHBOARD -->
             <div class="page active" id="page-dashboard">
                 <div class="stats-grid" id="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon" style="background:var(--g100)">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--g600)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--g600)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                         </div>
-                        <div>
-                            <div class="stat-value" id="stat-socios">—</div>
-                            <div class="stat-label">Socios activos</div>
-                        </div>
+                        <div><div class="stat-value" id="stat-socios">—</div><div class="stat-label">Socios activos</div></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon" style="background:#e3f2fd">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                         </div>
-                        <div>
-                            <div class="stat-value" id="stat-carnets-issues">—</div>
-                            <div class="stat-label">Carnets incidencias</div>
-                        </div>
+                        <div><div class="stat-value" id="stat-carnets-issues">—</div><div class="stat-label">Carnets incidencias</div></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon" style="background:#fff3e0">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                         </div>
-                        <div>
-                            <div class="stat-value" id="stat-sponsors">—</div>
-                            <div class="stat-label">Patrocinadores activos</div>
-                        </div>
+                        <div><div class="stat-value" id="stat-sponsors">—</div><div class="stat-label">Patrocinadores activos</div></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon" style="background:#e0f2f1">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                         </div>
-                        <div>
-                            <div class="stat-value" id="stat-earnings">—</div>
-                            <div class="stat-label">Ingresos patrocinios</div>
+                        <div><div class="stat-value" id="stat-earnings">—</div><div class="stat-label">Ingresos patrocinios</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#f3e5f5">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
                         </div>
+                        <div><div class="stat-value" id="stat-players">—</div><div class="stat-label">Jugadores</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#fce4ec">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div><div class="stat-value" id="stat-matches">—</div><div class="stat-label">Partidos totales</div></div>
                     </div>
                 </div>
                 <div class="panel-grid">
                     <div class="panel">
                         <div class="panel-head">
-                            <div>
-                                <div class="panel-title">Últimos socios registrados</div>
-                                <div class="panel-sub">Los 5 más recientes</div>
-                            </div>
+                            <div><div class="panel-title">Últimos socios registrados</div><div class="panel-sub">Los 5 más recientes</div></div>
                             <button class="btn btn-sm btn-ghost" onclick="showPage('socios')">Ver todos</button>
                         </div>
                         <div class="table-wrap">
@@ -549,10 +401,7 @@
                     </div>
                     <div class="panel">
                         <div class="panel-head">
-                            <div>
-                                <div class="panel-title">Carnets con incidencias</div>
-                                <div class="panel-sub">Requieren atención</div>
-                            </div>
+                            <div><div class="panel-title">Carnets con incidencias</div><div class="panel-sub">Requieren atención</div></div>
                             <button class="btn btn-sm btn-ghost" onclick="showPage('carnets')">Ver todos</button>
                         </div>
                         <div class="table-wrap">
@@ -563,16 +412,43 @@
                         </div>
                     </div>
                 </div>
+                <div class="panel-grid">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><div class="panel-title">Próximos partidos</div><div class="panel-sub">Programados</div></div>
+                            <button class="btn btn-sm btn-ghost" onclick="showPage('partidos')">Ver todos</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Fecha</th><th>Tipo</th><th>Estado</th></tr></thead>
+                                <tbody id="dash-matches-table"><tr class="loading-row"><td colspan="3"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><div class="panel-title">Top clasificación</div><div class="panel-sub">Los 5 primeros equipos</div></div>
+                            <button class="btn btn-sm btn-ghost" onclick="showPage('equipos')">Ver tabla</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>Pts</th></tr></thead>
+                                <tbody id="dash-teams-table"><tr class="loading-row"><td colspan="4"><div class="spinner"></div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- ── SOCIOS ── -->
+            <!-- SOCIOS -->
             <div class="page" id="page-socios">
                 <div class="panel">
                     <div class="panel-head">
-                        <div>
-                            <div class="panel-title">Gestión de Socios</div>
-                            <div class="panel-sub" id="socios-count">Cargando...</div>
-                        </div>
+                        <div><div class="panel-title">Gestión de Socios</div><div class="panel-sub" id="socios-count">Cargando...</div></div>
+                        <button class="btn btn-primary" onclick="openModal('modal-nuevo-socio')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nuevo socio
+                        </button>
                     </div>
                     <div class="filter-bar">
                         <div class="search-input">
@@ -581,43 +457,30 @@
                         </div>
                         <select class="filter-select" id="socios-filter-type" onchange="filterSocios()">
                             <option value="">Todos los tipos</option>
-                            <option value="JUNIOR">Junior</option>
-                            <option value="STANDARD">Estándar</option>
-                            <option value="SENIOR">Senior</option>
-                            <option value="LARGE_FAMILY">Familia Numerosa</option>
+                            <option value="JUNIOR">Junior</option><option value="STANDARD">Estándar</option>
+                            <option value="SENIOR">Senior</option><option value="LARGE_FAMILY">Familia Numerosa</option>
                             <option value="DISABLED">Discapacidad</option>
                         </select>
                         <select class="filter-select" id="socios-filter-state" onchange="filterSocios()">
                             <option value="">Todos los estados</option>
-                            <option value="ACTIVE">Activo</option>
-                            <option value="DEACTIVATED">Desactivado</option>
-                            <option value="SUSPENDED">Suspendido</option>
-                            <option value="TERMINATED">Terminado</option>
+                            <option value="ACTIVE">Activo</option><option value="DEACTIVATED">Desactivado</option>
+                            <option value="SUSPENDED">Suspendido</option><option value="TERMINATED">Terminado</option>
                         </select>
                     </div>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                            <tr>
-                                <th>Socio</th><th>DNI</th><th>Email</th><th>Tipo</th><th>Estado</th><th>Registro</th><th>Acciones</th>
-                            </tr>
-                            </thead>
-                            <tbody id="socios-table">
-                            <tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>
-                            </tbody>
+                            <thead><tr><th>Socio</th><th>DNI</th><th>Email</th><th>Tipo</th><th>Estado</th><th>Registro</th><th>Acciones</th></tr></thead>
+                            <tbody id="socios-table"><tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- ── CARNETS ── -->
+            <!-- CARNETS -->
             <div class="page" id="page-carnets">
                 <div class="panel">
                     <div class="panel-head">
-                        <div>
-                            <div class="panel-title">Carnets con Incidencias</div>
-                            <div class="panel-sub">Carnets reportados como perdidos o robados</div>
-                        </div>
+                        <div><div class="panel-title">Carnets con Incidencias</div><div class="panel-sub">Carnets reportados como perdidos o robados</div></div>
                         <button class="btn btn-primary" onclick="openModal('modal-buscar-carnet')">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                             Buscar carnet
@@ -625,54 +488,188 @@
                     </div>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                            <tr><th>Nº Carnet</th><th>Estado</th><th>Creación</th><th>Expiración</th><th>UUID Socio</th><th>Acciones</th></tr>
-                            </thead>
-                            <tbody id="carnets-table">
-                            <tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr>
-                            </tbody>
+                            <thead><tr><th>Nº Carnet</th><th>Estado</th><th>Creación</th><th>Expiración</th><th>UUID Socio</th><th>Acciones</th></tr></thead>
+                            <tbody id="carnets-table"><tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- ── ABONOS ── -->
+            <!-- ABONOS -->
             <div class="page" id="page-abonos">
-                <div class="panel">
+                <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;height:calc(100vh - 120px)">
+                    <!-- Panel izquierdo: lista de socios -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div><div class="panel-title">Socios</div><div class="panel-sub" id="abonos-socios-count">Cargando...</div></div>
+                        </div>
+                        <div style="padding:10px 12px;border-bottom:1px solid var(--n100);flex-shrink:0">
+                            <div class="search-input" style="max-width:100%">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" placeholder="Buscar socio…" id="abonos-search-socio" oninput="filterAbonosSocios()">
+                            </div>
+                        </div>
+                        <div id="abonos-socios-list" style="overflow-y:auto;flex:1;padding:6px"></div>
+                    </div>
+                    <!-- Panel derecho: abonos del socio seleccionado -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div>
+                                <div class="panel-title" id="abonos-panel-title">Selecciona un socio</div>
+                                <div class="panel-sub" id="abonos-panel-sub">Haz clic en un socio de la lista para ver sus abonos</div>
+                            </div>
+                        </div>
+                        <div style="overflow-y:auto;flex:1">
+                            <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+                                <thead><tr>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Tipo</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Zona</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Asiento</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Usos</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Precio</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Estado</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Válido hasta</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Acciones</th>
+                                </tr></thead>
+                                <tbody id="abonos-table">
+                                <tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">← Selecciona un socio</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUGADORES -->
+            <div class="page" id="page-jugadores">
+                <div class="panel mb-24">
                     <div class="panel-head">
-                        <div>
-                            <div class="panel-title">Gestión de Abonos / Pases</div>
-                            <div class="panel-sub">Busca los pases de un socio por UUID</div>
+                        <div><div class="panel-title">Plantilla de Jugadores</div><div class="panel-sub" id="jugadores-count">Cargando...</div></div>
+                        <div style="display:flex;gap:8px">
+                            <div class="tab-bar" id="jugadores-view-tabs" style="margin:0">
+                                <button class="tab-btn active" onclick="setJugadoresView('cards')">Tarjetas</button>
+                                <button class="tab-btn" onclick="setJugadoresView('table')">Tabla</button>
+                            </div>
+                            <button class="btn btn-primary" onclick="openModal('modal-nuevo-jugador')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nuevo jugador
+                            </button>
                         </div>
                     </div>
                     <div class="filter-bar">
-                        <div class="search-input" style="max-width:420px">
+                        <div class="search-input">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                            <input type="text" placeholder="UUID del socio…" id="abonos-uuid-input">
+                            <input type="text" placeholder="Buscar jugador…" id="jugadores-search" oninput="filterJugadores()">
                         </div>
-                        <button class="btn btn-primary" onclick="buscarAbonos()">Buscar</button>
+                        <select class="filter-select" id="jugadores-filter-pos" onchange="filterJugadores()">
+                            <option value="">Todas las posiciones</option>
+                            <option value="GK">GK - Portero</option>
+                            <option value="CB">CB</option><option value="RB">RB</option><option value="LB">LB</option>
+                            <option value="RWB">RWB</option><option value="LWB">LWB</option>
+                            <option value="CDM">CDM</option><option value="CM">CM</option><option value="CAM">CAM</option>
+                            <option value="RM">RM</option><option value="LM">LM</option>
+                            <option value="RW">RW</option><option value="LW">LW</option><option value="CF">CF</option><option value="ST">ST</option>
+                        </select>
+                        <select class="filter-select" id="jugadores-filter-status" onchange="filterJugadores()">
+                            <option value="">Todos los estados</option>
+                            <option value="ACTIVE">Activo</option><option value="INJURED">Lesionado</option><option value="SANCTIONED">Sancionado</option>
+                        </select>
+                    </div>
+                    <div id="jugadores-cards-view" class="panel-body">
+                        <div id="jugadores-cards" class="player-grid"><div class="spinner"></div></div>
+                    </div>
+                    <div id="jugadores-table-view" style="display:none">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>#</th><th>Jugador</th><th>Posición</th><th>Pie</th><th>Estado</th><th>Goles</th><th>Asist.</th><th>TA</th><th>TR</th><th>Acciones</th></tr></thead>
+                                <tbody id="jugadores-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EQUIPOS -->
+            <div class="page" id="page-equipos">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Equipos · Clasificación</div><div class="panel-sub" id="equipos-count">Cargando...</div></div>
+                        <button class="btn btn-primary" onclick="openModal('modal-nuevo-equipo')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nuevo equipo
+                        </button>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Buscar equipo…" id="equipos-search" oninput="filterEquipos()">
+                        </div>
                     </div>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                            <tr><th>Tipo</th><th>Zona</th><th>Asiento</th><th>Usos</th><th>Precio</th><th>Estado</th><th>Válido hasta</th><th>Acciones</th></tr>
-                            </thead>
-                            <tbody id="abonos-table">
-                            <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--n400)">Introduce el UUID de un socio para ver sus abonos</td></tr>
-                            </tbody>
+                            <thead><tr><th>#</th><th>Equipo</th><th>Estadio</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th><th>Acciones</th></tr></thead>
+                            <tbody id="equipos-table"><tr class="loading-row"><td colspan="11"><div class="spinner"></div></td></tr></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- ── PATROCINADORES ── -->
+            <!-- PARTIDOS -->
+            <div class="page" id="page-partidos">
+                <div id="partido-live-control" style="display:none" class="mb-24">
+                    <div class="match-control">
+                        <div class="match-teams">
+                            <span id="live-home">Local</span>
+                            <span id="live-away">Visitante</span>
+                        </div>
+                        <div class="match-score"><span id="live-home-goals">0</span> — <span id="live-away-goals">0</span></div>
+                        <div style="text-align:center;margin-top:8px;opacity:.7;font-size:12px" id="live-status">EN JUEGO</div>
+                        <div class="match-btns">
+                            <button class="btn-match btn-goal" onclick="marcarGol('home')">⚽ Gol Local</button>
+                            <button class="btn-match btn-goal" onclick="marcarGol('away')">⚽ Gol Visitante</button>
+                            <button class="btn-match btn-end" onclick="terminarPartido()">🏁 Finalizar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Partidos</div><div class="panel-sub" id="partidos-count">Cargando...</div></div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn btn-secondary" id="btn-iniciar-partido" onclick="iniciarPartido()" style="display:none">
+                                ▶ Iniciar siguiente partido
+                            </button>
+                            <button class="btn btn-primary" onclick="openModal('modal-nuevo-partido')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nuevo partido
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <select class="filter-select" id="partidos-filter-status" onchange="filterPartidos()">
+                            <option value="">Todos los estados</option>
+                            <option value="SCHEDULED">Programado</option><option value="IN_PLAY">En juego</option>
+                            <option value="FINISHED">Finalizado</option><option value="POSTPONED">Aplazado</option>
+                            <option value="CANCELLED">Cancelado</option>
+                        </select>
+                        <select class="filter-select" id="partidos-filter-type" onchange="filterPartidos()">
+                            <option value="">Todos los tipos</option>
+                            <option value="LEAGUE">Liga</option><option value="CUP">Copa</option><option value="FRIENDLY">Amistoso</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Local/Visitante</th><th>Rival</th><th>Marcador</th><th>Estado</th><th>Acciones</th></tr></thead>
+                            <tbody id="partidos-table"><tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PATROCINADORES -->
             <div class="page" id="page-patrocinadores">
                 <div class="panel">
                     <div class="panel-head">
-                        <div>
-                            <div class="panel-title">Patrocinadores</div>
-                            <div class="panel-sub" id="sponsors-count">Cargando...</div>
-                        </div>
+                        <div><div class="panel-title">Patrocinadores</div><div class="panel-sub" id="sponsors-count">Cargando...</div></div>
                         <button class="btn btn-primary" onclick="openModal('modal-nuevo-sponsor')">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                             Nuevo patrocinador
@@ -686,85 +683,129 @@
                     </div>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                            <tr><th>Empresa</th><th>NIF</th><th>Email</th><th>Teléfono</th><th>Sector</th><th>Contratos activos</th><th>Acciones</th></tr>
-                            </thead>
-                            <tbody id="sponsors-table">
-                            <tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>
-                            </tbody>
+                            <thead><tr><th>Empresa</th><th>NIF</th><th>Email</th><th>Teléfono</th><th>Sector</th><th>Contratos activos</th><th>Acciones</th></tr></thead>
+                            <tbody id="sponsors-table"><tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- ── CONTRATOS ── -->
+            <!-- CONTRATOS -->
             <div class="page" id="page-contratos">
-                <div class="panel">
-                    <div class="panel-head">
-                        <div>
-                            <div class="panel-title" id="contratos-title">Contratos</div>
-                            <div class="panel-sub" id="contratos-sub"></div>
+                <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;height:calc(100vh - 120px)">
+                    <!-- Panel izquierdo: lista de patrocinadores -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div><div class="panel-title">Patrocinadores</div><div class="panel-sub" id="contratos-sponsors-count">Cargando...</div></div>
                         </div>
-                        <div style="display:flex;gap:8px">
-                            <button class="btn btn-ghost" onclick="showPage('patrocinadores')">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
-                                Volver
-                            </button>
-                            <button class="btn btn-primary" id="nuevo-contrato-btn" onclick="openModal('modal-nuevo-contrato')">
+                        <div style="padding:10px 12px;border-bottom:1px solid var(--n100);flex-shrink:0">
+                            <div class="search-input" style="max-width:100%">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" placeholder="Buscar patrocinador…" id="contratos-search-sponsor" oninput="filterContratosSponsor()">
+                            </div>
+                        </div>
+                        <div id="contratos-sponsors-list" style="overflow-y:auto;flex:1;padding:6px"></div>
+                    </div>
+                    <!-- Panel derecho: contratos del patrocinador seleccionado -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div>
+                                <div class="panel-title" id="contratos-title">Selecciona un patrocinador</div>
+                                <div class="panel-sub" id="contratos-sub">Haz clic en un patrocinador para ver sus contratos</div>
+                            </div>
+                            <button class="btn btn-primary" id="nuevo-contrato-btn" onclick="openModal('modal-nuevo-contrato')" style="display:none">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                 Nuevo contrato
                             </button>
                         </div>
-                    </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                            <tr><th>UUID</th><th>Tipo</th><th>Beneficio</th><th>Importe</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr>
-                            </thead>
-                            <tbody id="contratos-table">
-                            <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--n400)">Selecciona un patrocinador</td></tr>
-                            </tbody>
-                        </table>
+                        <div style="overflow-y:auto;flex:1">
+                            <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+                                <thead><tr>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">UUID</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Tipo</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Beneficio</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Importe</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Inicio</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Fin</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Estado</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Acciones</th>
+                                </tr></thead>
+                                <tbody id="contratos-table">
+                                <tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">← Selecciona un patrocinador</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
 
-        </div><!-- /content -->
-    </div><!-- /main -->
-</div><!-- /app -->
+        </div>
+    </div>
+</div>
 
-<!-- ══════════════════ MODALS ══════════════════════════ -->
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- Nuevo socio -->
+<div class="modal-overlay" id="modal-nuevo-socio">
+    <div class="modal">
+        <div class="modal-head"><div class="modal-title">Nuevo socio</div><button class="modal-close" onclick="closeModal('modal-nuevo-socio')">×</button></div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">DNI *</label><input class="form-input" id="ns-dni" placeholder="12345678A"></div>
+                <div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="ns-name" placeholder="Juan"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Apellido *</label><input class="form-input" id="ns-lastname" placeholder="García"></div>
+                <div class="form-group"><label class="form-label">Email *</label><input class="form-input" type="email" id="ns-email" placeholder="juan@mail.com"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Fecha nacimiento *</label><input class="form-input" type="date" id="ns-birth"></div>
+                <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="ns-phone" placeholder="+34 600 000 000"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" id="ns-address" placeholder="Calle Mayor, 1"></div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Tipo de socio *</label>
+                    <select class="form-input form-select" id="ns-type">
+                        <option value="STANDARD">Estándar</option><option value="JUNIOR">Junior</option>
+                        <option value="SENIOR">Senior</option><option value="LARGE_FAMILY">Familia Numerosa</option><option value="DISABLED">Discapacidad</option>
+                    </select>
+                </div>
+            </div>
+            <div class="section-divider">Contraseña</div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Contraseña *</label><input class="form-input" type="password" id="ns-passwd" placeholder="••••••••"></div>
+                <div class="form-group"><label class="form-label">Repetir contraseña *</label><input class="form-input" type="password" id="ns-passwd2" placeholder="••••••••"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-nuevo-socio')">Cancelar</button>
+            <button class="btn btn-primary" onclick="crearSocio()">Crear socio</button>
+        </div>
+    </div>
+</div>
 
 <!-- Editar socio -->
 <div class="modal-overlay" id="modal-editar-socio">
     <div class="modal">
-        <div class="modal-head">
-            <div class="modal-title">Editar socio</div>
-            <button class="modal-close" onclick="closeModal('modal-editar-socio')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Editar socio</div><button class="modal-close" onclick="closeModal('modal-editar-socio')">×</button></div>
         <div class="modal-body">
             <input type="hidden" id="edit-socio-uuid">
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Tipo de socio</label>
+                <div class="form-group"><label class="form-label">Tipo de socio</label>
                     <select class="form-input form-select" id="edit-socio-type">
-                        <option value="JUNIOR">Junior</option>
-                        <option value="STANDARD">Estándar</option>
-                        <option value="SENIOR">Senior</option>
-                        <option value="LARGE_FAMILY">Familia Numerosa</option>
-                        <option value="DISABLED">Discapacidad</option>
+                        <option value="JUNIOR">Junior</option><option value="STANDARD">Estándar</option>
+                        <option value="SENIOR">Senior</option><option value="LARGE_FAMILY">Familia Numerosa</option><option value="DISABLED">Discapacidad</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Estado</label>
+                <div class="form-group"><label class="form-label">Estado</label>
                     <select class="form-input form-select" id="edit-socio-state">
-                        <option value="ACTIVE">Activo</option>
-                        <option value="DEACTIVATED">Desactivado</option>
-                        <option value="SUSPENDED">Suspendido</option>
-                        <option value="TERMINATED">Terminado</option>
+                        <option value="ACTIVE">Activo</option><option value="DEACTIVATED">Desactivado</option>
+                        <option value="SUSPENDED">Suspendido</option><option value="TERMINATED">Terminado</option>
                     </select>
                 </div>
             </div>
+            <div class="form-group"><label class="form-label">DNI</label><input class="form-input" id="edit-socio-dni"></div>
+            <div class="form-group"><label class="form-label">Fecha de nacimiento</label><input class="form-input" type="date" id="edit-socio-birth"></div>
         </div>
         <div class="modal-footer">
             <button class="btn btn-ghost" onclick="closeModal('modal-editar-socio')">Cancelar</button>
@@ -773,29 +814,20 @@
     </div>
 </div>
 
-<!-- Ver detalle socio -->
+<!-- Detalle socio -->
 <div class="modal-overlay" id="modal-detalle-socio">
     <div class="modal" style="max-width:600px">
-        <div class="modal-head">
-            <div class="modal-title">Detalle del socio</div>
-            <button class="modal-close" onclick="closeModal('modal-detalle-socio')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Detalle del socio</div><button class="modal-close" onclick="closeModal('modal-detalle-socio')">×</button></div>
         <div class="modal-body" id="detalle-socio-body"></div>
     </div>
 </div>
 
-<!-- Buscar carnet por UUID de socio -->
+<!-- Buscar carnet -->
 <div class="modal-overlay" id="modal-buscar-carnet">
     <div class="modal" style="max-width:400px">
-        <div class="modal-head">
-            <div class="modal-title">Buscar carnet de socio</div>
-            <button class="modal-close" onclick="closeModal('modal-buscar-carnet')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Buscar carnet de socio</div><button class="modal-close" onclick="closeModal('modal-buscar-carnet')">×</button></div>
         <div class="modal-body">
-            <div class="form-group">
-                <label class="form-label">UUID del socio</label>
-                <input class="form-input" id="buscar-carnet-uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
-            </div>
+            <div class="form-group"><label class="form-label">UUID del socio</label><input class="form-input" id="buscar-carnet-uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div>
         </div>
         <div class="modal-footer">
             <button class="btn btn-ghost" onclick="closeModal('modal-buscar-carnet')">Cancelar</button>
@@ -807,28 +839,17 @@
 <!-- Actualizar carnet -->
 <div class="modal-overlay" id="modal-actualizar-carnet">
     <div class="modal" style="max-width:400px">
-        <div class="modal-head">
-            <div class="modal-title">Actualizar carnet</div>
-            <button class="modal-close" onclick="closeModal('modal-actualizar-carnet')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Actualizar carnet</div><button class="modal-close" onclick="closeModal('modal-actualizar-carnet')">×</button></div>
         <div class="modal-body">
             <input type="hidden" id="update-carnet-uuid">
-            <div class="form-group">
-                <label class="form-label">Estado del carnet</label>
+            <div class="form-group"><label class="form-label">Estado del carnet</label>
                 <select class="form-input form-select" id="update-carnet-state">
-                    <option value="ACTIVE">ACTIVE</option>
-                    <option value="INACTIVE">INACTIVE</option>
-                    <option value="SUSPENDED">SUSPENDED</option>
-                    <option value="EXPIRED">EXPIRED</option>
-                    <option value="LOST">LOST</option>
-                    <option value="STOLEN">STOLEN</option>
-                    <option value="REMAKING">REMAKING</option>
+                    <option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option>
+                    <option value="SUSPENDED">SUSPENDED</option><option value="EXPIRED">EXPIRED</option>
+                    <option value="LOST">LOST</option><option value="STOLEN">STOLEN</option><option value="REMAKING">REMAKING</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label class="form-label">Fecha de expiración</label>
-                <input class="form-input" type="date" id="update-carnet-exp">
-            </div>
+            <div class="form-group"><label class="form-label">Fecha de expiración</label><input class="form-input" type="date" id="update-carnet-exp"></div>
         </div>
         <div class="modal-footer">
             <button class="btn btn-ghost" onclick="closeModal('modal-actualizar-carnet')">Cancelar</button>
@@ -837,47 +858,309 @@
     </div>
 </div>
 
+<!-- Editar abono -->
+<div class="modal-overlay" id="modal-editar-abono">
+    <div class="modal" style="max-width:440px">
+        <div class="modal-head"><div class="modal-title">Editar abono</div><button class="modal-close" onclick="closeModal('modal-editar-abono')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="edit-ab-uuid">
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Estado</label>
+                    <select class="form-input form-select" id="edit-ab-state">
+                        <option value="ACTIVE">ACTIVE</option><option value="PENDING">PENDING</option>
+                        <option value="CANCELLED">CANCELLED</option><option value="EXPIRED">EXPIRED</option>
+                    </select>
+                </div>
+                <div class="form-group"><label class="form-label">Zona</label>
+                    <select class="form-input form-select" id="edit-ab-zone">
+                        <option value="GENERAL">GENERAL</option><option value="MEMBER">MEMBER</option>
+                        <option value="EXCLUSIVE">EXCLUSIVE</option><option value="VIP">VIP</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Asiento</label><input class="form-input" id="edit-ab-seat" placeholder="Ej: A-14"></div>
+                <div class="form-group"><label class="form-label">Fecha fin</label><input class="form-input" type="date" id="edit-ab-end"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-abono')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarAbono()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nuevo jugador -->
+<div class="modal-overlay" id="modal-nuevo-jugador">
+    <div class="modal">
+        <div class="modal-head"><div class="modal-title">Nuevo jugador</div><button class="modal-close" onclick="closeModal('modal-nuevo-jugador')">×</button></div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="nj-name" placeholder="Carlos"></div>
+                <div class="form-group"><label class="form-label">Apellido *</label><input class="form-input" id="nj-lastname" placeholder="Rodríguez"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Dorsal *</label><input class="form-input" type="number" id="nj-number" placeholder="9" min="1" max="99"></div>
+                <div class="form-group"><label class="form-label">Posición *</label>
+                    <select class="form-input form-select" id="nj-position">
+                        <option value="GK">GK - Portero</option>
+                        <option value="CB">CB - Central</option><option value="RB">RB</option><option value="LB">LB</option>
+                        <option value="RWB">RWB</option><option value="LWB">LWB</option>
+                        <option value="CDM">CDM</option><option value="CM">CM</option><option value="CAM">CAM</option>
+                        <option value="RM">RM</option><option value="LM">LM</option>
+                        <option value="RW">RW</option><option value="LW">LW</option><option value="CF">CF</option><option value="ST">ST - Delantero</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Pie bueno *</label>
+                    <select class="form-input form-select" id="nj-foot">
+                        <option value="RIGHT">Derecho</option><option value="LEFT">Izquierdo</option><option value="BOTH">Ambos</option>
+                    </select>
+                </div>
+                <div class="form-group"><label class="form-label">Estado *</label>
+                    <select class="form-input form-select" id="nj-status">
+                        <option value="ACTIVE">Activo</option><option value="INJURED">Lesionado</option><option value="SANCTIONED">Sancionado</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-nuevo-jugador')">Cancelar</button>
+            <button class="btn btn-primary" onclick="crearJugador()">Crear jugador</button>
+        </div>
+    </div>
+</div>
+
+<!-- Editar jugador -->
+<div class="modal-overlay" id="modal-editar-jugador">
+    <div class="modal">
+        <div class="modal-head"><div class="modal-title">Editar jugador</div><button class="modal-close" onclick="closeModal('modal-editar-jugador')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="ej-uuid">
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="ej-name"></div>
+                <div class="form-group"><label class="form-label">Apellido</label><input class="form-input" id="ej-lastname"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Dorsal</label><input class="form-input" type="number" id="ej-number" min="1" max="99"></div>
+                <div class="form-group"><label class="form-label">Posición</label>
+                    <select class="form-input form-select" id="ej-position">
+                        <option value="GK">GK</option><option value="CB">CB</option><option value="RB">RB</option><option value="LB">LB</option>
+                        <option value="RWB">RWB</option><option value="LWB">LWB</option><option value="CDM">CDM</option><option value="CM">CM</option>
+                        <option value="CAM">CAM</option><option value="RM">RM</option><option value="LM">LM</option>
+                        <option value="RW">RW</option><option value="LW">LW</option><option value="CF">CF</option><option value="ST">ST</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Pie bueno</label>
+                    <select class="form-input form-select" id="ej-foot">
+                        <option value="RIGHT">Derecho</option><option value="LEFT">Izquierdo</option><option value="BOTH">Ambos</option>
+                    </select>
+                </div>
+                <div class="form-group"><label class="form-label">Estado</label>
+                    <select class="form-input form-select" id="ej-status">
+                        <option value="ACTIVE">Activo</option><option value="INJURED">Lesionado</option><option value="SANCTIONED">Sancionado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="section-divider">Estadísticas</div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Goles</label><input class="form-input" type="number" id="ej-goals" min="0"></div>
+                <div class="form-group"><label class="form-label">Asistencias</label><input class="form-input" type="number" id="ej-assists" min="0"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Tarjetas amarillas</label><input class="form-input" type="number" id="ej-yellow" min="0"></div>
+                <div class="form-group"><label class="form-label">Tarjetas rojas</label><input class="form-input" type="number" id="ej-red" min="0"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-jugador')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarJugador()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
+<!-- Actualizar stats jugador -->
+<div class="modal-overlay" id="modal-stats-jugador">
+    <div class="modal" style="max-width:460px">
+        <div class="modal-head">
+            <div>
+                <div class="modal-title" id="stats-jugador-title">Estadísticas</div>
+                <div style="font-size:12px;color:var(--n400);margin-top:2px" id="stats-jugador-sub"></div>
+            </div>
+            <button class="modal-close" onclick="closeModal('modal-stats-jugador')">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="stats-jug-uuid">
+            <!-- Current stats display -->
+            <div id="stats-current-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px"></div>
+            <!-- Quick +1 buttons -->
+            <div class="section-divider">Sumar +1</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px">
+                <button onclick="quickStat('GOALS')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--n200);border-radius:10px;background:var(--white);cursor:pointer;transition:.15s;font-family:var(--font)" onmouseover="this.style.borderColor='var(--g600)';this.style.background='var(--g100)'" onmouseout="this.style.borderColor='var(--n200)';this.style.background='var(--white)'">
+                    <span style="font-size:22px">⚽</span>
+                    <div style="text-align:left"><div style="font-size:13px;font-weight:700;color:var(--n900)">Gol</div><div style="font-size:11px;color:var(--n400)">+1 gol</div></div>
+                </button>
+                <button onclick="quickStat('ASSISTS')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--n200);border-radius:10px;background:var(--white);cursor:pointer;transition:.15s;font-family:var(--font)" onmouseover="this.style.borderColor='var(--blue)';this.style.background='#e3f2fd'" onmouseout="this.style.borderColor='var(--n200)';this.style.background='var(--white)'">
+                    <span style="font-size:22px">🎯</span>
+                    <div style="text-align:left"><div style="font-size:13px;font-weight:700;color:var(--n900)">Asistencia</div><div style="font-size:11px;color:var(--n400)">+1 asistencia</div></div>
+                </button>
+                <button onclick="quickStat('YELLOWS')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--n200);border-radius:10px;background:var(--white);cursor:pointer;transition:.15s;font-family:var(--font)" onmouseover="this.style.borderColor='var(--orange)';this.style.background='#fff3e0'" onmouseout="this.style.borderColor='var(--n200)';this.style.background='var(--white)'">
+                    <span style="font-size:22px">🟨</span>
+                    <div style="text-align:left"><div style="font-size:13px;font-weight:700;color:var(--n900)">Tarjeta amarilla</div><div style="font-size:11px;color:var(--n400)">+1 amarilla</div></div>
+                </button>
+                <button onclick="quickStat('REDS')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--n200);border-radius:10px;background:var(--white);cursor:pointer;transition:.15s;font-family:var(--font)" onmouseover="this.style.borderColor='var(--red)';this.style.background='#fde8e8'" onmouseout="this.style.borderColor='var(--n200)';this.style.background='var(--white)'">
+                    <span style="font-size:22px">🟥</span>
+                    <div style="text-align:left"><div style="font-size:13px;font-weight:700;color:var(--n900)">Tarjeta roja</div><div style="font-size:11px;color:var(--n400)">+1 roja</div></div>
+                </button>
+            </div>
+        </div>
+        <div class="modal-footer" style="justify-content:flex-start">
+            <span style="font-size:12px;color:var(--n400)">Los cambios se aplican inmediatamente al pulsar cada botón.</span>
+            <button class="btn btn-ghost" style="margin-left:auto" onclick="closeModal('modal-stats-jugador')">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nuevo equipo -->
+<div class="modal-overlay" id="modal-nuevo-equipo">
+    <div class="modal" style="max-width:440px">
+        <div class="modal-head"><div class="modal-title">Nuevo equipo</div><button class="modal-close" onclick="closeModal('modal-nuevo-equipo')">×</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="ne-name" placeholder="Real Madrid"></div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Abreviatura *</label><input class="form-input" id="ne-abbr" placeholder="RMA" maxlength="5"></div>
+                <div class="form-group"><label class="form-label">Estadio *</label><input class="form-input" id="ne-stadium" placeholder="Santiago Bernabéu"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-nuevo-equipo')">Cancelar</button>
+            <button class="btn btn-primary" onclick="crearEquipo()">Crear equipo</button>
+        </div>
+    </div>
+</div>
+
+<!-- Editar equipo detalles -->
+<div class="modal-overlay" id="modal-editar-equipo">
+    <div class="modal">
+        <div class="modal-head"><div class="modal-title">Editar equipo</div><button class="modal-close" onclick="closeModal('modal-editar-equipo')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="ee-uuid">
+            <div class="tab-bar" id="equipo-edit-tabs">
+                <button class="tab-btn active" onclick="switchEquipoTab('details')">Detalles</button>
+                <button class="tab-btn" onclick="switchEquipoTab('stats')">Estadísticas</button>
+                <button class="tab-btn" onclick="switchEquipoTab('standings')">Clasificación</button>
+            </div>
+            <div id="equipo-tab-details">
+                <div class="form-group"><label class="form-label">Estadio</label><input class="form-input" id="ee-stadium"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Goles marcados</label><input class="form-input" type="number" id="ee-gscored" min="0"></div>
+                    <div class="form-group"><label class="form-label">Goles recibidos</label><input class="form-input" type="number" id="ee-greceived" min="0"></div>
+                </div>
+            </div>
+            <div id="equipo-tab-stats" style="display:none">
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Partidos jugados *</label><input class="form-input" type="number" id="ee-played" min="0"></div>
+                    <div class="form-group"><label class="form-label">Ganados *</label><input class="form-input" type="number" id="ee-won" min="0"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Empates *</label><input class="form-input" type="number" id="ee-drawn" min="0"></div>
+                    <div class="form-group"><label class="form-label">Perdidos *</label><input class="form-input" type="number" id="ee-lost" min="0"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Puntos *</label><input class="form-input" type="number" id="ee-points" min="0"></div>
+            </div>
+            <div id="equipo-tab-standings" style="display:none">
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Puntos a añadir *</label><input class="form-input" type="number" id="ee-pts-add"></div>
+                    <div class="form-group"><label class="form-label">Goles marcados a añadir *</label><input class="form-input" type="number" id="ee-gf-add"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Goles recibidos a añadir *</label><input class="form-input" type="number" id="ee-gc-add"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-equipo')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarEquipo()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
+<!-- Nuevo partido -->
+<div class="modal-overlay" id="modal-nuevo-partido">
+    <div class="modal">
+        <div class="modal-head"><div class="modal-title">Nuevo partido</div><button class="modal-close" onclick="closeModal('modal-nuevo-partido')">×</button></div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Fecha</label><input class="form-input" type="date" id="np-date"></div>
+                <div class="form-group"><label class="form-label">Hora</label><input class="form-input" type="time" id="np-time"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Tipo *</label>
+                    <select class="form-input form-select" id="np-type">
+                        <option value="LEAGUE">Liga</option><option value="CUP">Copa</option><option value="FRIENDLY">Amistoso</option>
+                    </select>
+                </div>
+                <div class="form-group"><label class="form-label">¿Partido en casa? *</label>
+                    <select class="form-input form-select" id="np-local">
+                        <option value="true">Sí (local)</option><option value="false">No (visitante)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><label class="form-label">Equipo rival (UUID)</label>
+                <select class="form-input form-select" id="np-rival">
+                    <option value="">— Sin rival asignado —</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-nuevo-partido')">Cancelar</button>
+            <button class="btn btn-primary" onclick="crearPartido()">Crear partido</button>
+        </div>
+    </div>
+</div>
+
+<!-- Editar partido -->
+<div class="modal-overlay" id="modal-editar-partido">
+    <div class="modal" style="max-width:440px">
+        <div class="modal-head"><div class="modal-title">Editar partido</div><button class="modal-close" onclick="closeModal('modal-editar-partido')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="ep-uuid">
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Fecha</label><input class="form-input" type="date" id="ep-date"></div>
+                <div class="form-group"><label class="form-label">Hora</label><input class="form-input" type="time" id="ep-time"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Estado</label>
+                <select class="form-input form-select" id="ep-status">
+                    <option value="SCHEDULED">Programado</option><option value="IN_PLAY">En juego</option>
+                    <option value="FINISHED">Finalizado</option><option value="POSTPONED">Aplazado</option><option value="CANCELLED">Cancelado</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-partido')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarPartido()">Guardar cambios</button>
+        </div>
+    </div>
+</div>
+
 <!-- Nuevo patrocinador -->
 <div class="modal-overlay" id="modal-nuevo-sponsor">
     <div class="modal">
-        <div class="modal-head">
-            <div class="modal-title">Nuevo patrocinador</div>
-            <button class="modal-close" onclick="closeModal('modal-nuevo-sponsor')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Nuevo patrocinador</div><button class="modal-close" onclick="closeModal('modal-nuevo-sponsor')">×</button></div>
         <div class="modal-body">
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">NIF *</label>
-                    <input class="form-input" id="new-sp-nif" placeholder="B12345678">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Nombre empresa *</label>
-                    <input class="form-input" id="new-sp-name" placeholder="Empresa S.L.">
-                </div>
+                <div class="form-group"><label class="form-label">NIF *</label><input class="form-input" id="new-sp-nif" placeholder="B12345678"></div>
+                <div class="form-group"><label class="form-label">Nombre empresa *</label><input class="form-input" id="new-sp-name" placeholder="Empresa S.L."></div>
             </div>
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Email *</label>
-                    <input class="form-input" type="email" id="new-sp-email" placeholder="contacto@empresa.com">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Teléfono</label>
-                    <input class="form-input" type="tel" id="new-sp-phone" placeholder="+34 600 000 000">
-                </div>
+                <div class="form-group"><label class="form-label">Email *</label><input class="form-input" type="email" id="new-sp-email" placeholder="contacto@empresa.com"></div>
+                <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" id="new-sp-phone" placeholder="+34 600 000 000"></div>
             </div>
-            <div class="form-group">
-                <label class="form-label">Dirección</label>
-                <input class="form-input" id="new-sp-address" placeholder="Calle Mayor, 1">
-            </div>
+            <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" id="new-sp-address" placeholder="Calle Mayor, 1"></div>
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Sector</label>
-                    <input class="form-input" id="new-sp-sector" placeholder="Tecnología, Alimentación…">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Contacto</label>
-                    <input class="form-input" id="new-sp-contact" placeholder="Juan García">
-                </div>
+                <div class="form-group"><label class="form-label">Sector</label><input class="form-input" id="new-sp-sector" placeholder="Tecnología…"></div>
+                <div class="form-group"><label class="form-label">Contacto</label><input class="form-input" id="new-sp-contact" placeholder="Juan García"></div>
             </div>
         </div>
         <div class="modal-footer">
@@ -890,41 +1173,20 @@
 <!-- Editar patrocinador -->
 <div class="modal-overlay" id="modal-editar-sponsor">
     <div class="modal">
-        <div class="modal-head">
-            <div class="modal-title">Editar patrocinador</div>
-            <button class="modal-close" onclick="closeModal('modal-editar-sponsor')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Editar patrocinador</div><button class="modal-close" onclick="closeModal('modal-editar-sponsor')">×</button></div>
         <div class="modal-body">
             <input type="hidden" id="edit-sp-uuid">
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Nombre empresa</label>
-                    <input class="form-input" id="edit-sp-name">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Email</label>
-                    <input class="form-input" type="email" id="edit-sp-email">
-                </div>
+                <div class="form-group"><label class="form-label">Nombre empresa</label><input class="form-input" id="edit-sp-name"></div>
+                <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="edit-sp-email"></div>
             </div>
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Teléfono</label>
-                    <input class="form-input" type="tel" id="edit-sp-phone">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Sector</label>
-                    <input class="form-input" id="edit-sp-sector">
-                </div>
+                <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" id="edit-sp-phone"></div>
+                <div class="form-group"><label class="form-label">Sector</label><input class="form-input" id="edit-sp-sector"></div>
             </div>
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Dirección</label>
-                    <input class="form-input" id="edit-sp-address">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Contacto</label>
-                    <input class="form-input" id="edit-sp-contact">
-                </div>
+                <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" id="edit-sp-address"></div>
+                <div class="form-group"><label class="form-label">Contacto</label><input class="form-input" id="edit-sp-contact"></div>
             </div>
         </div>
         <div class="modal-footer">
@@ -937,50 +1199,29 @@
 <!-- Nuevo contrato -->
 <div class="modal-overlay" id="modal-nuevo-contrato">
     <div class="modal">
-        <div class="modal-head">
-            <div class="modal-title">Nuevo contrato</div>
-            <button class="modal-close" onclick="closeModal('modal-nuevo-contrato')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Nuevo contrato</div><button class="modal-close" onclick="closeModal('modal-nuevo-contrato')">×</button></div>
         <div class="modal-body">
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Fecha inicio *</label>
-                    <input class="form-input" type="date" id="new-ct-start">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Fecha fin *</label>
-                    <input class="form-input" type="date" id="new-ct-end">
-                </div>
+                <div class="form-group"><label class="form-label">Fecha inicio *</label><input class="form-input" type="date" id="new-ct-start"></div>
+                <div class="form-group"><label class="form-label">Fecha fin *</label><input class="form-input" type="date" id="new-ct-end"></div>
             </div>
             <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Importe (€) *</label>
-                    <input class="form-input" type="number" step="0.01" id="new-ct-amount" placeholder="5000.00">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Tipo de patrocinio *</label>
+                <div class="form-group"><label class="form-label">Importe (€) *</label><input class="form-input" type="number" step="0.01" id="new-ct-amount" placeholder="5000.00"></div>
+                <div class="form-group"><label class="form-label">Tipo de patrocinio *</label>
                     <select class="form-input form-select" id="new-ct-type">
-                        <option value="MAIN">MAIN</option>
-                        <option value="TECHNICAL">TECHNICAL</option>
-                        <option value="SLEEVE">SLEEVE</option>
-                        <option value="BACK">BACK</option>
-                        <option value="SHORT">SHORT</option>
-                        <option value="STADIUM_NAME">STADIUM_NAME</option>
-                        <option value="STADIUM_ADVERT">STADIUM_ADVERT</option>
-                        <option value="OFFICIAL">OFFICIAL</option>
-                        <option value="SUPPLIER">SUPPLIER</option>
+                        <option value="MAIN">MAIN</option><option value="TECHNICAL">TECHNICAL</option>
+                        <option value="SLEEVE">SLEEVE</option><option value="BACK">BACK</option><option value="SHORT">SHORT</option>
+                        <option value="STADIUM_NAME">STADIUM_NAME</option><option value="STADIUM_ADVERT">STADIUM_ADVERT</option>
+                        <option value="OFFICIAL">OFFICIAL</option><option value="SUPPLIER">SUPPLIER</option>
                     </select>
                 </div>
             </div>
-            <div class="form-group">
-                <label class="form-label">Beneficio</label>
+            <div class="form-group"><label class="form-label">Beneficio</label>
                 <select class="form-input form-select" id="new-ct-benefit">
                     <option value="">Sin beneficio</option>
-                    <option value="SHIRT_LOGO">SHIRT_LOGO</option>
-                    <option value="STADIUM_ADVERTISING">STADIUM_ADVERTISING</option>
+                    <option value="SHIRT_LOGO">SHIRT_LOGO</option><option value="STADIUM_ADVERTISING">STADIUM_ADVERTISING</option>
                     <option value="SOCIAL_MEDIA_PROMOTION">SOCIAL_MEDIA_PROMOTION</option>
-                    <option value="VIP_TICKETS">VIP_TICKETS</option>
-                    <option value="EVENT_ACCESS">EVENT_ACCESS</option>
+                    <option value="VIP_TICKETS">VIP_TICKETS</option><option value="EVENT_ACCESS">EVENT_ACCESS</option>
                 </select>
             </div>
         </div>
@@ -991,124 +1232,86 @@
     </div>
 </div>
 
-<!-- Editar abono -->
-<div class="modal-overlay" id="modal-editar-abono">
+<!-- Editar contrato -->
+<div class="modal-overlay" id="modal-editar-contrato">
     <div class="modal" style="max-width:440px">
-        <div class="modal-head">
-            <div class="modal-title">Editar abono</div>
-            <button class="modal-close" onclick="closeModal('modal-editar-abono')">×</button>
-        </div>
+        <div class="modal-head"><div class="modal-title">Editar contrato</div><button class="modal-close" onclick="closeModal('modal-editar-contrato')">×</button></div>
         <div class="modal-body">
-            <input type="hidden" id="edit-ab-uuid">
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Estado</label>
-                    <select class="form-input form-select" id="edit-ab-state">
-                        <option value="ACTIVE">ACTIVE</option>
-                        <option value="PENDING">PENDING</option>
-                        <option value="CANCELLED">CANCELLED</option>
-                        <option value="EXPIRED">EXPIRED</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Zona</label>
-                    <select class="form-input form-select" id="edit-ab-zone">
-                        <option value="GENERAL">GENERAL</option>
-                        <option value="MEMBER">MEMBER</option>
-                        <option value="EXCLUSIVE">EXCLUSIVE</option>
-                        <option value="VIP">VIP</option>
-                    </select>
-                </div>
+            <input type="hidden" id="ec-uuid">
+            <div class="form-group"><label class="form-label">Estado</label>
+                <select class="form-input form-select" id="ec-state">
+                    <option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option>
+                </select>
             </div>
-            <div class="form-group">
-                <label class="form-label">Asiento</label>
-                <input class="form-input" id="edit-ab-seat" placeholder="Ej: A-14">
+            <div class="form-group"><label class="form-label">Beneficio</label>
+                <select class="form-input form-select" id="ec-benefit">
+                    <option value="">Sin beneficio</option>
+                    <option value="SHIRT_LOGO">SHIRT_LOGO</option><option value="STADIUM_ADVERTISING">STADIUM_ADVERTISING</option>
+                    <option value="SOCIAL_MEDIA_PROMOTION">SOCIAL_MEDIA_PROMOTION</option>
+                    <option value="VIP_TICKETS">VIP_TICKETS</option><option value="EVENT_ACCESS">EVENT_ACCESS</option>
+                </select>
             </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Fecha fin</label>
-                    <input class="form-input" type="date" id="edit-ab-end">
-                </div>
-            </div>
+            <div class="form-group"><label class="form-label">Fecha fin</label><input class="form-input" type="date" id="ec-enddate"></div>
         </div>
         <div class="modal-footer">
-            <button class="btn btn-ghost" onclick="closeModal('modal-editar-abono')">Cancelar</button>
-            <button class="btn btn-primary" onclick="guardarAbono()">Guardar cambios</button>
+            <button class="btn btn-ghost" onclick="closeModal('modal-editar-contrato')">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarContrato()">Guardar cambios</button>
         </div>
     </div>
 </div>
 
-<!-- Toast container -->
 <div id="toast-container"></div>
 
 <script>
-    // ══════════════════════════════════════════════════════
-    //  CONFIG
-    // ══════════════════════════════════════════════════════
-    const API = 'http://localhost:8080/api';
+    // ══════════════════════════════
+    //  CONFIG & STATE
+    // ══════════════════════════════
+    const API = '/api'; // Cambia a 'http://localhost:8080/api' si abres el HTML fuera de Spring
 
-    // ══════════════════════════════════════════════════════
-    //  STATE
-    // ══════════════════════════════════════════════════════
     let token = localStorage.getItem('tb_token') || null;
     let currentUser = JSON.parse(localStorage.getItem('tb_user') || 'null');
-    let allSocios = [];
-    let allSponsors = [];
-    let currentSponsorUuid = null;
-    let currentSponsorName = '';
+    let allSocios = [], allSponsors = [], allJugadores = [], allEquipos = [], allPartidos = [];
+    let currentSponsorUuid = null, currentSponsorName = '';
+    let jugadoresView = 'cards';
+    let currentEquipoTab = 'details';
+    let liveMatch = null;
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  BOOT
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-        if (token && currentUser) {
-            enterApp();
-        }
+        if (token && currentUser) enterApp();
         document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
         document.getElementById('login-dni').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('login-pass').focus(); });
     });
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  AUTH
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     async function doLogin() {
         const dni = document.getElementById('login-dni').value.trim();
         const passwd = document.getElementById('login-pass').value;
         const btn = document.getElementById('login-btn');
         const err = document.getElementById('login-err');
-
-        if (!dni || !passwd) { showErr('Rellena todos los campos'); return; }
-
-        btn.disabled = true; btn.textContent = 'Entrando…';
-        err.classList.remove('show');
-
+        if (!dni || !passwd) { showLoginErr('Rellena todos los campos'); return; }
+        btn.disabled = true; btn.textContent = 'Entrando…'; err.classList.remove('show');
         try {
-            const res = await fetch(`${API}/members/login`, {
-                method: 'POST',
-                headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({dni, passwd})
+            const base = API;
+            const res = await fetch(`${base}/members/login`, {
+                method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({dni,passwd})
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.message || 'Credenciales incorrectas');
             if (data.memberResponse.role !== 'ADMINISTRATOR') throw new Error('Acceso denegado: necesitas rol de Administrador');
-
-            token = data.token;
-            currentUser = data.memberResponse;
-            localStorage.setItem('tb_token', token);
-            localStorage.setItem('tb_user', JSON.stringify(currentUser));
+            token = data.token; currentUser = data.memberResponse;
+            localStorage.setItem('tb_token', token); localStorage.setItem('tb_user', JSON.stringify(currentUser));
             enterApp();
-        } catch(e) {
-            showErr(e.message);
-        } finally {
-            btn.disabled = false; btn.textContent = 'Entrar al panel';
-        }
+        } catch(e) { showLoginErr(e.message); }
+        finally { btn.disabled = false; btn.textContent = 'Entrar al panel'; }
     }
 
-    function showErr(msg) {
-        const el = document.getElementById('login-err');
-        el.textContent = msg; el.classList.add('show');
-    }
+    function showLoginErr(msg) { const el=document.getElementById('login-err'); el.textContent=msg; el.classList.add('show'); }
 
     function enterApp() {
         document.getElementById('login-page').style.display = 'none';
@@ -1125,26 +1328,27 @@
         location.reload();
     }
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  API HELPER
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     async function api(method, path, body) {
-        const opts = { method, headers: {'Content-Type':'application/json', 'Authorization':`Bearer ${token}`} };
-        if (body) opts.body = JSON.stringify(body);
-        const res = await fetch(API + path, opts);
+        const base = API;
+        const opts = { method, headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`} };
+        if (body !== undefined) opts.body = JSON.stringify(body);
+        const res = await fetch(base + path, opts);
         if (res.status === 401) { doLogout(); throw new Error('Sesión expirada'); }
-        let data;
-        try { data = await res.json(); } catch { data = null; }
+        let data; try { data = await res.json(); } catch { data = null; }
         if (!res.ok) throw new Error((data && data.message) || `Error ${res.status}`);
         return data;
     }
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  NAVIGATION
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     const PAGE_TITLES = {
-        dashboard:'Dashboard', socios:'Socios', carnets:'Carnets',
-        abonos:'Abonos / Pases', patrocinadores:'Patrocinadores', contratos:'Contratos'
+        dashboard:'Dashboard', socios:'Socios', carnets:'Carnets', abonos:'Abonos / Pases',
+        jugadores:'Jugadores', equipos:'Equipos · Clasificación', partidos:'Partidos',
+        patrocinadores:'Patrocinadores', contratos:'Contratos'
     };
 
     function showPage(name) {
@@ -1158,63 +1362,76 @@
         if (name==='socios') loadSocios();
         if (name==='carnets') loadCarnets();
         if (name==='patrocinadores') loadSponsors();
+        if (name==='jugadores') loadJugadores();
+        if (name==='equipos') loadEquipos();
+        if (name==='partidos') loadPartidos();
+        if (name==='abonos') loadAbonosSocios();
+        if (name==='contratos') { loadContratosSponsorList(); if(!currentSponsorUuid) { document.getElementById('contratos-title').textContent='Selecciona un patrocinador'; document.getElementById('contratos-sub').textContent='Haz clic en un patrocinador para ver sus contratos'; document.getElementById('nuevo-contrato-btn').style.display='none'; } }
     }
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  DASHBOARD
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     async function loadDashboard() {
         try {
-            const [sociosCount, issues, sponsorsCount, earnings] = await Promise.allSettled([
-                api('GET','/members/sum'),
-                api('GET','/card/issues'),
-                api('GET','/sponsors/number'),
-                api('GET','/contracts/totals')
+            const [sociosCount, issues, sponsorsCount, earnings, players, matches, teams] = await Promise.allSettled([
+                api('GET','/members/sum'), api('GET','/card/issues'), api('GET','/sponsors/number'),
+                api('GET','/contracts/totals'), api('GET','/players'), api('GET','/matches'), api('GET','/teams')
             ]);
-
             document.getElementById('stat-socios').textContent = sociosCount.status==='fulfilled' ? sociosCount.value : '—';
             document.getElementById('stat-carnets-issues').textContent = issues.status==='fulfilled' ? issues.value.length : '—';
             document.getElementById('stat-sponsors').textContent = sponsorsCount.status==='fulfilled' ? sponsorsCount.value : '—';
             document.getElementById('stat-earnings').textContent = earnings.status==='fulfilled' ? earnings.value.toFixed(2)+' €' : '—';
+            document.getElementById('stat-players').textContent = players.status==='fulfilled' ? players.value.length : '—';
+            document.getElementById('stat-matches').textContent = matches.status==='fulfilled' ? matches.value.length : '—';
 
-            // Badge carnets
             if (issues.status==='fulfilled' && issues.value.length > 0) {
-                const b = document.getElementById('badge-carnets');
-                b.textContent = issues.value.length; b.classList.add('show');
+                const b = document.getElementById('badge-carnets'); b.textContent = issues.value.length; b.classList.add('show');
             }
 
-            // Tabla socios recientes
-            const socios = await api('GET','/members');
-            allSocios = socios;
-            const tbody = document.getElementById('dash-socios-table');
-            tbody.innerHTML = socios.slice(0,5).map(s=>`
-      <tr>
-        <td><div style="display:flex;align-items:center;gap:8px">
-          <div class="avatar">${s.name.charAt(0)}</div>
-          <div><div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div><div style="font-size:11px;color:var(--n400)">${s.email}</div></div>
-        </div></td>
-        <td>${memberTypeBadge(s.memberType)}</td>
-        <td>${memberStateBadge(s.memberState)}</td>
-      </tr>`).join('');
+            const socios = await api('GET','/members'); allSocios = socios;
+            document.getElementById('dash-socios-table').innerHTML = socios.slice(0,5).map(s=>`
+            <tr><td><div style="display:flex;align-items:center;gap:8px">
+                <div class="avatar">${s.name.charAt(0)}</div>
+                <div><div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div><div style="font-size:11px;color:var(--n400)">${s.email}</div></div>
+            </div></td><td>${memberTypeBadge(s.memberType)}</td><td>${memberStateBadge(s.memberState)}</td></tr>`).join('');
 
-            // Tabla carnets incidencias
             if (issues.status==='fulfilled') {
-                const tbody2 = document.getElementById('dash-carnets-table');
-                tbody2.innerHTML = issues.value.length===0
+                document.getElementById('dash-carnets-table').innerHTML = issues.value.length===0
                     ? '<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--n400)">Sin incidencias ✓</td></tr>'
-                    : issues.value.map(c=>`
-          <tr>
-            <td><span style="font-family:var(--mono);font-size:13px">${c.cardNumber}</span></td>
-            <td>${cardStateBadge(c.cardState)}</td>
-            <td><button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button></td>
-          </tr>`).join('');
+                    : issues.value.map(c=>`<tr>
+                    <td><span style="font-family:var(--mono);font-size:13px">${c.cardNumber}</span></td>
+                    <td>${cardStateBadge(c.cardState)}</td>
+                    <td><button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button></td>
+                </tr>`).join('');
+            }
+
+            if (matches.status==='fulfilled') {
+                const upcoming = matches.value.filter(m=>m.matchStatus==='SCHEDULED').slice(0,5);
+                document.getElementById('dash-matches-table').innerHTML = upcoming.length===0
+                    ? '<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--n400)">No hay partidos programados</td></tr>'
+                    : upcoming.map(m=>`<tr>
+                    <td style="font-size:12px">${m.matchDate||'—'}</td>
+                    <td><span class="badge badge-blue" style="font-size:10px">${m.matchType}</span></td>
+                    <td>${matchStatusBadge(m.matchStatus)}</td>
+                </tr>`).join('');
+            }
+
+            if (teams.status==='fulfilled') {
+                const sorted = [...teams.value].sort((a,b)=>b.points-a.points).slice(0,5);
+                document.getElementById('dash-teams-table').innerHTML = sorted.map((t,i)=>`<tr>
+                <td style="font-weight:700;color:var(--n400)">${i+1}</td>
+                <td><div style="font-weight:600;font-size:13px">${t.isMyTeam?'<span style="color:var(--g600)">⭐ </span>':''}${t.name}</div></td>
+                <td style="font-size:12px;color:var(--n400)">${t.playedMatches||0}</td>
+                <td><b style="color:var(--g600)">${t.points||0}</b></td>
+            </tr>`).join('');
             }
         } catch(e) { toast(e.message,'error'); }
     }
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  SOCIOS
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     async function loadSocios() {
         document.getElementById('socios-table').innerHTML = '<tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>';
         try {
@@ -1227,104 +1444,115 @@
 
     function renderSocios(list) {
         const tbody = document.getElementById('socios-table');
-        if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" class="empty"><p>No hay socios</p></td></tr>'; return; }
+        if (!list.length) { tbody.innerHTML='<tr><td colspan="7" class="empty"><p>No hay socios</p></td></tr>'; return; }
         tbody.innerHTML = list.map(s=>`
-    <tr>
-      <td><div style="display:flex;align-items:center;gap:10px">
-        <div class="avatar">${s.name.charAt(0)}</div>
-        <div><div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div></div>
-      </div></td>
-      <td><span style="font-family:var(--mono);font-size:12px">${s.dni}</span></td>
-      <td style="font-size:12px;color:var(--n400)">${s.email}</td>
-      <td>${memberTypeBadge(s.memberType)}</td>
-      <td>${memberStateBadge(s.memberState)}</td>
-      <td style="font-size:12px;color:var(--n400)">${s.registerDate||'—'}</td>
-      <td>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-sm btn-ghost" data-tip="Ver detalle" onclick="verDetalleSocio('${s.uuid}')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-          <button class="btn btn-sm btn-secondary" data-tip="Editar" onclick="abrirEditarSocio('${s.uuid}','${s.memberType}','${s.memberState}')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          </button>
-          ${s.memberState==='ACTIVE'?`<button class="btn btn-sm btn-danger" data-tip="Desactivar" onclick="desactivarSocio('${s.uuid}')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-          </button>`:''}
-        </div>
-      </td>
-    </tr>`).join('');
+        <tr>
+            <td><div style="display:flex;align-items:center;gap:10px">
+                <div class="avatar">${s.name.charAt(0)}</div>
+                <div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div>
+            </div></td>
+            <td><span style="font-family:var(--mono);font-size:12px">${s.dni}</span></td>
+            <td style="font-size:12px;color:var(--n400)">${s.email}</td>
+            <td>${memberTypeBadge(s.memberType)}</td>
+            <td>${memberStateBadge(s.memberState)}</td>
+            <td style="font-size:12px;color:var(--n400)">${s.registerDate||'—'}</td>
+            <td><div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-ghost" data-tip="Ver detalle" onclick="verDetalleSocio('${s.uuid}')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <button class="btn btn-sm btn-secondary" data-tip="Editar" onclick="abrirEditarSocio('${s.uuid}','${s.memberType}','${s.memberState}','${s.dni||''}','${s.birthDate||''}')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                ${s.memberState==='ACTIVE'?`<button class="btn btn-sm btn-danger" data-tip="Desactivar" onclick="desactivarSocio('${s.uuid}')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                </button>`:''}
+            </div></td>
+        </tr>`).join('');
     }
 
     function filterSocios() {
         const q = document.getElementById('socios-search').value.toLowerCase();
         const t = document.getElementById('socios-filter-type').value;
         const s = document.getElementById('socios-filter-state').value;
-        const filtered = allSocios.filter(x =>
+        renderSocios(allSocios.filter(x =>
             (!q || `${x.name} ${x.lastName} ${x.dni} ${x.email}`.toLowerCase().includes(q)) &&
             (!t || x.memberType===t) && (!s || x.memberState===s)
-        );
-        renderSocios(filtered);
+        ));
     }
 
-    function abrirEditarSocio(uuid, type, state) {
+    async function crearSocio() {
+        const dni=v('ns-dni'),name=v('ns-name'),lastName=v('ns-lastname'),email=v('ns-email'),
+            birthDate=v('ns-birth'),passwd=v('ns-passwd'),repeatPasswd=v('ns-passwd2'),memberType=v('ns-type');
+        if (!dni||!name||!lastName||!email||!birthDate||!passwd) { toast('Rellena los campos obligatorios','error'); return; }
+        if (passwd!==repeatPasswd) { toast('Las contraseñas no coinciden','error'); return; }
+        const body={dni,name,lastName,email,birthDate,passwd,repeatPasswd,memberType};
+        const phone=v('ns-phone'); if(phone) body.phoneNumber=phone;
+        const addr=v('ns-address'); if(addr) body.address=addr;
+        try {
+            await api('POST','/members/register',body);
+            closeModal('modal-nuevo-socio');
+            ['ns-dni','ns-name','ns-lastname','ns-email','ns-birth','ns-phone','ns-address','ns-passwd','ns-passwd2'].forEach(id=>document.getElementById(id).value='');
+            toast('Socio registrado','success'); loadSocios();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function abrirEditarSocio(uuid, type, state, dni, birth) {
         document.getElementById('edit-socio-uuid').value = uuid;
         document.getElementById('edit-socio-type').value = type;
         document.getElementById('edit-socio-state').value = state;
+        document.getElementById('edit-socio-dni').value = dni;
+        document.getElementById('edit-socio-birth').value = birth;
         openModal('modal-editar-socio');
     }
 
     async function guardarSocio() {
         const uuid = document.getElementById('edit-socio-uuid').value;
-        const memberType = document.getElementById('edit-socio-type').value;
-        const memberState = document.getElementById('edit-socio-state').value;
+        const body = {};
+        const type=v('edit-socio-type'); if(type) body.memberType=type;
+        const state=v('edit-socio-state'); if(state) body.memberState=state;
+        const dni=v('edit-socio-dni'); if(dni) body.DNI=dni;
+        const birth=v('edit-socio-birth'); if(birth) body.birthDate=birth;
         try {
-            await api('PATCH',`/members/${uuid}`,{memberType,memberState});
-            closeModal('modal-editar-socio'); toast('Socio actualizado','success');
-            loadSocios();
+            await api('PATCH',`/members/${uuid}`,body);
+            closeModal('modal-editar-socio'); toast('Socio actualizado','success'); loadSocios();
         } catch(e) { toast(e.message,'error'); }
     }
 
     async function desactivarSocio(uuid) {
         if (!confirm('¿Desactivar este socio?')) return;
-        try {
-            await api('PATCH',`/members/${uuid}/deactivate`,{});
-            toast('Socio desactivado','success'); loadSocios();
-        } catch(e) { toast(e.message,'error'); }
+        try { await api('PATCH',`/members/${uuid}/deactivate`,{}); toast('Socio desactivado','success'); loadSocios(); }
+        catch(e) { toast(e.message,'error'); }
     }
 
     async function verDetalleSocio(uuid) {
         const socio = allSocios.find(s=>s.uuid===uuid);
         if (!socio) return;
-        const body = document.getElementById('detalle-socio-body');
-        body.innerHTML = `
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
-      <div class="avatar" style="width:52px;height:52px;font-size:20px">${socio.name.charAt(0)}</div>
-      <div>
-        <div style="font-size:18px;font-weight:700">${socio.name} ${socio.lastName}</div>
-        <div style="font-size:13px;color:var(--n400)">${socio.email}</div>
-      </div>
-    </div>
-    ${dr('DNI',socio.dni)}${dr('UUID',`<span style="font-family:var(--mono);font-size:11px">${socio.uuid}</span>`)}
-    ${dr('Teléfono',socio.phoneNumber||'—')}${dr('Dirección',socio.address||'—')}
-    ${dr('Tipo',memberTypeBadge(socio.memberType))}${dr('Estado',memberStateBadge(socio.memberState))}
-    ${dr('Rol',socio.role)}${dr('Registro',socio.registerDate||'—')}
-    <div style="margin-top:14px;font-weight:600;font-size:13px;margin-bottom:8px">Abonos (${socio.passes?socio.passes.length:0})</div>
-    ${socio.passes&&socio.passes.length?socio.passes.map(p=>`<div style="background:var(--n50);border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:12px"><b>${p.passType||'?'}</b> · ${p.zone||'?'} · ${passStateBadge(p.passState)}</div>`).join(''):'<div style="font-size:13px;color:var(--n400)">Sin abonos</div>'}
-  `;
+        document.getElementById('detalle-socio-body').innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <div class="avatar" style="width:52px;height:52px;font-size:20px">${socio.name.charAt(0)}</div>
+            <div><div style="font-size:18px;font-weight:700">${socio.name} ${socio.lastName}</div>
+            <div style="font-size:13px;color:var(--n400)">${socio.email}</div></div>
+        </div>
+        ${dr('DNI',socio.dni)}${dr('UUID',`<span style="font-family:var(--mono);font-size:11px">${socio.uuid}</span>`)}
+        ${dr('Teléfono',socio.phoneNumber||'—')}${dr('Dirección',socio.address||'—')}
+        ${dr('Tipo',memberTypeBadge(socio.memberType))}${dr('Estado',memberStateBadge(socio.memberState))}
+        ${dr('Rol',socio.role)}${dr('Registro',socio.registerDate||'—')}
+        ${socio.cardUuid?dr('UUID Carnet',`<span style="font-family:var(--mono);font-size:11px">${socio.cardUuid}</span>`):''}
+        <div style="margin-top:14px;font-weight:600;font-size:13px;margin-bottom:8px">Abonos (${socio.passes?socio.passes.length:0})</div>
+        ${socio.passes&&socio.passes.length?socio.passes.map(p=>`<div style="background:var(--n50);border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:12px"><b>${p.passType||'?'}</b> · ${p.zone||'?'} · ${passStateBadge(p.passState)} · Usos: ${p.usesLeft==null?'—':p.usesLeft===-1?'∞':p.usesLeft}</div>`).join(''):'<div style="font-size:13px;color:var(--n400)">Sin abonos</div>'}
+    `;
         openModal('modal-detalle-socio');
     }
 
-    function dr(label,val){return`<div class="detail-row"><div class="detail-label">${label}</div><div class="detail-value">${val}</div></div>`}
-
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  CARNETS
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     async function loadCarnets() {
         document.getElementById('carnets-table').innerHTML = '<tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr>';
         try {
             const carnets = await api('GET','/card/issues');
             const b = document.getElementById('badge-carnets');
-            if (carnets.length>0){b.textContent=carnets.length;b.classList.add('show')}else{b.classList.remove('show')}
+            if(carnets.length>0){b.textContent=carnets.length;b.classList.add('show')}else{b.classList.remove('show')}
             renderCarnets(carnets);
         } catch(e) { toast(e.message,'error'); }
     }
@@ -1333,17 +1561,17 @@
         const tbody = document.getElementById('carnets-table');
         if (!list.length) { tbody.innerHTML='<tr><td colspan="6" class="empty"><p>Sin incidencias ✓</p></td></tr>'; return; }
         tbody.innerHTML = list.map(c=>`
-    <tr>
-      <td><span style="font-family:var(--mono);font-weight:600">${c.cardNumber}</span></td>
-      <td>${cardStateBadge(c.cardState)}</td>
-      <td style="font-size:12px;color:var(--n400)">${c.creationDate||'—'}</td>
-      <td style="font-size:12px;color:var(--n400)">${c.expirationDate||'—'}</td>
-      <td><span style="font-family:var(--mono);font-size:11px;color:var(--n400)">${c.memberUuid}</span></td>
-      <td><div style="display:flex;gap:6px">
-        <button class="btn btn-sm btn-secondary" onclick="abrirActualizarCarnet('${c.uuid}','${c.cardState}','${c.expirationDate||''}')">Actualizar</button>
-        <button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button>
-      </div></td>
-    </tr>`).join('');
+        <tr>
+            <td><span style="font-family:var(--mono);font-weight:600">${c.cardNumber}</span></td>
+            <td>${cardStateBadge(c.cardState)}</td>
+            <td style="font-size:12px;color:var(--n400)">${c.creationDate||'—'}</td>
+            <td style="font-size:12px;color:var(--n400)">${c.expirationDate||'—'}</td>
+            <td><span style="font-family:var(--mono);font-size:11px;color:var(--n400)">${c.memberUuid}</span></td>
+            <td><div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-secondary" onclick="abrirActualizarCarnet('${c.uuid}','${c.cardState}','${c.expirationDate||''}')">Actualizar</button>
+                <button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button>
+            </div></td>
+        </tr>`).join('');
     }
 
     function abrirActualizarCarnet(uuid, state, exp) {
@@ -1357,8 +1585,7 @@
         const uuid = document.getElementById('update-carnet-uuid').value;
         const cardState = document.getElementById('update-carnet-state').value;
         const exp = document.getElementById('update-carnet-exp').value;
-        const body = {cardState};
-        if (exp) body.expirationDate = exp;
+        const body = {cardState}; if(exp) body.expirationDate = exp;
         try {
             await api('PATCH',`/card/${uuid}`,body);
             closeModal('modal-actualizar-carnet'); toast('Carnet actualizado','success'); loadCarnets();
@@ -1367,10 +1594,8 @@
 
     async function openRenew(uuid, num) {
         if (!confirm(`¿Renovar el carnet ${num}?`)) return;
-        try {
-            await api('PATCH',`/card/${uuid}/renew`,{});
-            toast('Carnet renovado','success'); loadCarnets();
-        } catch(e) { toast(e.message,'error'); }
+        try { await api('PATCH',`/card/${uuid}/renew`,{}); toast('Carnet renovado','success'); loadCarnets(); }
+        catch(e) { toast(e.message,'error'); }
     }
 
     async function buscarCarnetPorUuid() {
@@ -1378,38 +1603,80 @@
         if (!uuid) return;
         try {
             const c = await api('GET',`/card/user/${uuid}`);
-            closeModal('modal-buscar-carnet');
-            renderCarnets([c]);
-            toast('Carnet encontrado','success');
+            closeModal('modal-buscar-carnet'); renderCarnets([c]); toast('Carnet encontrado','success');
         } catch(e) { toast(e.message,'error'); }
     }
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  ABONOS
-    // ══════════════════════════════════════════════════════
-    async function buscarAbonos() {
-        const uuid = document.getElementById('abonos-uuid-input').value.trim();
-        if (!uuid) { toast('Introduce un UUID','info'); return; }
+    // ══════════════════════════════
+    let abonosSocioSeleccionado = null;
+
+    async function loadAbonosSocios() {
+        const listEl = document.getElementById('abonos-socios-list');
+        listEl.innerHTML = '<div class="spinner" style="margin:20px auto"></div>';
+        try {
+            if (!allSocios.length) allSocios = await api('GET','/members');
+            document.getElementById('abonos-socios-count').textContent = `${allSocios.length} socios`;
+            renderAbonosSocioList(allSocios);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function renderAbonosSocioList(list) {
+        const listEl = document.getElementById('abonos-socios-list');
+        if (!list.length) { listEl.innerHTML='<div class="empty"><p>Sin resultados</p></div>'; return; }
+        listEl.innerHTML = list.map(s=>`
+        <div class="socio-list-item${abonosSocioSeleccionado===s.uuid?' selected':''}" onclick="seleccionarAboneSocio('${s.uuid}','${escHtml(s.name)}','${escHtml(s.lastName)}')" style="
+            display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;
+            cursor:pointer;transition:background .15s;
+            background:${abonosSocioSeleccionado===s.uuid?'var(--g100)':'transparent'};
+            border:1px solid ${abonosSocioSeleccionado===s.uuid?'var(--g200)':'transparent'};
+            margin-bottom:2px">
+            <div class="avatar" style="${abonosSocioSeleccionado===s.uuid?'background:var(--g600);color:#fff':''}">${s.name.charAt(0)}</div>
+            <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name} ${s.lastName}</div>
+                <div style="font-size:11px;color:var(--n400)">${memberStateBadge(s.memberState)}</div>
+            </div>
+            <div style="margin-left:auto;flex-shrink:0">
+                <span style="font-size:11px;color:var(--n400)">${s.passes?s.passes.length:0} abonos</span>
+            </div>
+        </div>`).join('');
+    }
+
+    function filterAbonosSocios() {
+        const q = document.getElementById('abonos-search-socio').value.toLowerCase();
+        renderAbonosSocioList(allSocios.filter(s=>`${s.name} ${s.lastName} ${s.dni} ${s.email}`.toLowerCase().includes(q)));
+    }
+
+    async function seleccionarAboneSocio(uuid, name, lastName) {
+        abonosSocioSeleccionado = uuid;
+        // Re-render list to update selected style
+        filterAbonosSocios();
+        document.getElementById('abonos-panel-title').textContent = `${name} ${lastName}`;
         const tbody = document.getElementById('abonos-table');
         tbody.innerHTML = '<tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr>';
         try {
             const passes = await api('GET',`/passes/user/${uuid}`);
-            if (!passes.length) { tbody.innerHTML='<tr><td colspan="8" class="empty"><p>Este socio no tiene abonos</p></td></tr>'; return; }
+            document.getElementById('abonos-panel-sub').textContent = `${passes.length} abono${passes.length!==1?'s':''}`;
+            if (!passes.length) {
+                tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">Este socio no tiene abonos</td></tr>';
+                return;
+            }
             tbody.innerHTML = passes.map(p=>`
-      <tr>
-        <td><span style="font-size:12px;font-weight:600">${p.passType||'—'}</span></td>
-        <td>${p.zone||'—'}</td>
-        <td>${p.seat||'—'}</td>
-        <td><b>${p.usesLeft!=null?p.usesLeft:'—'}</b></td>
-        <td>${p.price!=null?p.price.toFixed(2)+' €':'—'}</td>
-        <td>${passStateBadge(p.passState)}</td>
-        <td style="font-size:12px;color:var(--n400)">${p.endDate||'—'}</td>
-        <td><div style="display:flex;gap:6px">
-          <button class="btn btn-sm btn-secondary" onclick="abrirEditarAbono('${p.uuid}','${p.passState||''}','${p.zone||''}','${p.seat||''}','${p.endDate||''}')">Editar</button>
-          ${p.passState==='ACTIVE'?`<button class="btn btn-sm btn-primary" onclick="consumirAcceso('${p.uuid}')">Consumir</button>`:''}
-        </div></td>
-      </tr>`).join('');
-        } catch(e) { toast(e.message,'error'); tbody.innerHTML='<tr><td colspan="8" class="empty"><p>Error al buscar</p></td></tr>'; }
+            <tr style="border-bottom:1px solid var(--n100)">
+                <td style="padding:12px 16px"><span style="font-size:12px;font-weight:700">${p.passType||'—'}</span></td>
+                <td style="padding:12px 16px">${p.zone||'—'}</td>
+                <td style="padding:12px 16px">${p.seat||'—'}</td>
+                <td style="padding:12px 16px"><b style="font-size:${p.usesLeft===-1?'18px':'14px'}">${p.usesLeft==null?'—':p.usesLeft===-1?'∞':p.usesLeft}</b></td>
+                <td style="padding:12px 16px">${p.price!=null?p.price.toFixed(2)+' €':'—'}</td>
+                <td style="padding:12px 16px">${passStateBadge(p.passState)}</td>
+                <td style="padding:12px 16px;font-size:12px;color:var(--n400)">${p.endDate||'—'}</td>
+                <td style="padding:12px 16px"><div style="display:flex;gap:6px">
+                    <button class="btn btn-sm btn-secondary" onclick="abrirEditarAbono('${p.uuid}','${p.passState||''}','${p.zone||''}','${escHtml(p.seat||'')}','${p.endDate||''}')">Editar</button>
+                    ${p.passState==='ACTIVE'?`<button class="btn btn-sm btn-primary" onclick="consumirAcceso('${p.uuid}')">Consumir</button>`:''}
+                </div></td>
+            </tr>`).join('');
+        } catch(e) { toast(e.message,'error'); tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--red)">Error al cargar abonos</td></tr>'; }
     }
 
     function abrirEditarAbono(uuid, state, zone, seat, endDate) {
@@ -1424,14 +1691,17 @@
     async function guardarAbono() {
         const uuid = document.getElementById('edit-ab-uuid').value;
         const body = {};
-        const s = document.getElementById('edit-ab-state').value; if(s) body.passState=s;
-        const z = document.getElementById('edit-ab-zone').value; if(z) body.zone=z;
-        const seat = document.getElementById('edit-ab-seat').value; if(seat) body.seat=seat;
-        const end = document.getElementById('edit-ab-end').value; if(end) body.endDate=end;
+        const s=v('edit-ab-state'); if(s) body.passState=s;
+        const z=v('edit-ab-zone'); if(z) body.zone=z;
+        const seat=v('edit-ab-seat'); if(seat) body.seat=seat;
+        const end=v('edit-ab-end'); if(end) body.endDate=end;
         try {
             await api('PATCH',`/passes/patch/${uuid}`,body);
             closeModal('modal-editar-abono'); toast('Abono actualizado','success');
-            buscarAbonos();
+            if (abonosSocioSeleccionado) {
+                const s = allSocios.find(x=>x.uuid===abonosSocioSeleccionado);
+                if(s) seleccionarAboneSocio(s.uuid, s.name, s.lastName);
+            }
         } catch(e) { toast(e.message,'error'); }
     }
 
@@ -1439,13 +1709,484 @@
         if (!confirm('¿Registrar consumo de este acceso?')) return;
         try {
             await api('PATCH',`/passes/${uuid}/consume`,{});
-            toast('Acceso consumido','success'); buscarAbonos();
+            toast('Acceso consumido','success');
+            if (abonosSocioSeleccionado) {
+                const s = allSocios.find(x=>x.uuid===abonosSocioSeleccionado);
+                if(s) seleccionarAboneSocio(s.uuid, s.name, s.lastName);
+            }
+        }
+        catch(e) { toast(e.message,'error'); }
+    }
+
+    // ══════════════════════════════
+    //  JUGADORES
+    // ══════════════════════════════
+    async function loadJugadores() {
+        document.getElementById('jugadores-cards').innerHTML = '<div class="spinner"></div>';
+        try {
+            const players = await api('GET','/players');
+            allJugadores = players;
+            players.forEach(p => _playerMap[p.uuid] = p);
+            document.getElementById('jugadores-count').textContent = `${players.length} jugadores en plantilla`;
+            renderJugadores(players);
         } catch(e) { toast(e.message,'error'); }
     }
 
-    // ══════════════════════════════════════════════════════
+    function setJugadoresView(view) {
+        jugadoresView = view;
+        document.querySelectorAll('#jugadores-view-tabs .tab-btn').forEach((b,i)=>b.classList.toggle('active',i===(view==='cards'?0:1)));
+        document.getElementById('jugadores-cards-view').style.display = view==='cards' ? 'block' : 'none';
+        document.getElementById('jugadores-table-view').style.display = view==='table' ? 'block' : 'none';
+        renderJugadores(allJugadores);
+    }
+
+    function filterJugadores() {
+        const q = document.getElementById('jugadores-search').value.toLowerCase();
+        const pos = document.getElementById('jugadores-filter-pos').value;
+        const status = document.getElementById('jugadores-filter-status').value;
+        renderJugadores(allJugadores.filter(p=>
+            (!q || `${p.name} ${p.lastName}`.toLowerCase().includes(q)) &&
+            (!pos || p.playerPosition===pos) && (!status || p.playerStatus===status)
+        ));
+    }
+
+    // Map to store player objects by uuid for card buttons
+    const _playerMap = {};
+
+    function renderJugadores(list) {
+        if (jugadoresView === 'cards') {
+            const el = document.getElementById('jugadores-cards');
+            if (!list.length) { el.innerHTML='<div class="empty"><p>No hay jugadores</p></div>'; return; }
+            // Store players in map
+            list.forEach(p => _playerMap[p.uuid] = p);
+            const statusColor = {ACTIVE:'var(--g600)',INJURED:'var(--orange)',SANCTIONED:'var(--red)'};
+            const statusLabel = {ACTIVE:'Activo',INJURED:'Lesionado',SANCTIONED:'Sancionado'};
+            const footLabel = {RIGHT:'Der.',LEFT:'Izq.',BOTH:'Ambos'};
+            el.innerHTML = list.map(p=>{
+                const sc = statusColor[p.playerStatus]||'var(--n400)';
+                return `<div class="player-card">
+                <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+                    <div style="background:var(--n50);border-radius:10px;padding:6px 10px;text-align:center;min-width:44px;flex-shrink:0">
+                        <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--n700);line-height:1">${p.number}</div>
+                        <div style="font-size:9px;font-weight:700;color:var(--n400);letter-spacing:.5px;margin-top:2px">${p.playerPosition}</div>
+                    </div>
+                    <div style="flex:1;min-width:0">
+                        <div style="font-size:13px;font-weight:700;line-height:1.2;margin-bottom:4px">${p.name}<br>${p.lastName}</div>
+                        <div style="display:flex;align-items:center;gap:4px">
+                            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${sc};flex-shrink:0"></span>
+                            <span style="font-size:11px;color:${sc};font-weight:600">${statusLabel[p.playerStatus]||p.playerStatus}</span>
+                        </div>
+                        <div style="font-size:11px;color:var(--n400);margin-top:2px">Pie: ${footLabel[p.goodFoot]||p.goodFoot}</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:3px;flex-shrink:0">
+                        <button class="btn btn-sm btn-secondary btn-icon" title="Editar" onclick="_playerMap['${p.uuid}']&&abrirEditarJugadorById('${p.uuid}')">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="btn btn-sm btn-ghost btn-icon" title="Estadísticas" onclick="abrirStats('${p.uuid}','${p.name} ${p.lastName}')">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        </button>
+                        <button class="btn btn-sm btn-danger btn-icon" title="Eliminar" onclick="eliminarJugador('${p.uuid}','${p.name}')">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:10px;border-top:1px solid var(--n100)">
+                    <div style="text-align:center;background:var(--n50);border-radius:6px;padding:6px 2px">
+                        <div style="font-size:16px;font-weight:800;color:var(--n900)">${p.goals||0}</div>
+                        <div style="font-size:9px;font-weight:600;color:var(--n400);text-transform:uppercase;letter-spacing:.4px">Goles</div>
+                    </div>
+                    <div style="text-align:center;background:var(--n50);border-radius:6px;padding:6px 2px">
+                        <div style="font-size:16px;font-weight:800;color:var(--n900)">${p.assists||0}</div>
+                        <div style="font-size:9px;font-weight:600;color:var(--n400);text-transform:uppercase;letter-spacing:.4px">Asist.</div>
+                    </div>
+                    <div style="text-align:center;background:#fff8e1;border-radius:6px;padding:6px 2px">
+                        <div style="font-size:16px;font-weight:800;color:var(--orange)">${p.yellowCards||0}</div>
+                        <div style="font-size:9px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:.4px">TA</div>
+                    </div>
+                    <div style="text-align:center;background:#fde8e8;border-radius:6px;padding:6px 2px">
+                        <div style="font-size:16px;font-weight:800;color:var(--red)">${p.redCards||0}</div>
+                        <div style="font-size:9px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.4px">TR</div>
+                    </div>
+                </div>
+            </div>`;
+            }).join('');
+        } else {
+            const tbody = document.getElementById('jugadores-table-body');
+            if (!list.length) { tbody.innerHTML='<tr><td colspan="10" class="empty"><p>No hay jugadores</p></td></tr>'; return; }
+            tbody.innerHTML = list.map(p=>`
+            <tr>
+                <td style="font-family:var(--mono);font-weight:700;font-size:16px">${p.number}</td>
+                <td><div style="font-weight:600">${p.name} ${p.lastName}</div></td>
+                <td><span class="badge badge-blue" style="font-size:10px">${p.playerPosition}</span></td>
+                <td style="font-size:12px">${p.goodFoot}</td>
+                <td>${playerStatusBadge(p.playerStatus)}</td>
+                <td style="font-weight:700;color:var(--g600)">${p.goals||0}</td>
+                <td>${p.assists||0}</td>
+                <td style="color:var(--orange)">${p.yellowCards||0}</td>
+                <td style="color:var(--red)">${p.redCards||0}</td>
+                <td><div style="display:flex;gap:6px">
+                    <button class="btn btn-sm btn-secondary" onclick="_playerMap['${p.uuid}']&&abrirEditarJugadorById('${p.uuid}')">Editar</button>
+                    <button class="btn btn-sm btn-ghost" onclick="abrirStats('${p.uuid}','${p.name} ${p.lastName}')">Stats</button>
+                    <button class="btn btn-sm btn-danger" onclick="eliminarJugador('${p.uuid}','${p.name}')">Eliminar</button>
+                </div></td>
+            </tr>`).join('');
+        }
+    }
+
+    async function crearJugador() {
+        const name=v('nj-name'),lastName=v('nj-lastname'),number=v('nj-number'),
+            playerPosition=v('nj-position'),goodFoot=v('nj-foot'),playerStatus=v('nj-status');
+        if (!name||!lastName||!number) { toast('Rellena los campos obligatorios','error'); return; }
+        try {
+            await api('POST','/players',{name,lastName,number:parseInt(number),playerPosition,goodFoot,playerStatus});
+            closeModal('modal-nuevo-jugador');
+            ['nj-name','nj-lastname','nj-number'].forEach(id=>document.getElementById(id).value='');
+            toast('Jugador creado','success'); loadJugadores();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function abrirEditarJugadorById(uuid) {
+        const p = _playerMap[uuid];
+        if (!p) { toast('Jugador no encontrado','error'); return; }
+        abrirEditarJugador(p);
+    }
+
+    function abrirEditarJugador(p) {
+        if (typeof p === 'string') p = JSON.parse(p.replace(/&quot;/g,'"'));
+        document.getElementById('ej-uuid').value = p.uuid;
+        document.getElementById('ej-name').value = p.name||'';
+        document.getElementById('ej-lastname').value = p.lastName||'';
+        document.getElementById('ej-number').value = p.number||'';
+        document.getElementById('ej-position').value = p.playerPosition||'GK';
+        document.getElementById('ej-foot').value = p.goodFoot||'RIGHT';
+        document.getElementById('ej-status').value = p.playerStatus||'ACTIVE';
+        document.getElementById('ej-goals').value = p.goals||0;
+        document.getElementById('ej-assists').value = p.assists||0;
+        document.getElementById('ej-yellow').value = p.yellowCards||0;
+        document.getElementById('ej-red').value = p.redCards||0;
+        openModal('modal-editar-jugador');
+    }
+
+    async function guardarJugador() {
+        const uuid = document.getElementById('ej-uuid').value;
+        const body = {};
+        const fields = [{id:'ej-name',key:'name'},{id:'ej-lastname',key:'lastName'},{id:'ej-position',key:'playerPosition'},
+            {id:'ej-foot',key:'goodFoot'},{id:'ej-status',key:'playerStatus'}];
+        fields.forEach(f=>{ const val=v(f.id); if(val) body[f.key]=val; });
+        const num=v('ej-number'); if(num) body.number=parseInt(num);
+        const goals=document.getElementById('ej-goals').value; if(goals!=='') body.goals=parseInt(goals);
+        const assists=document.getElementById('ej-assists').value; if(assists!=='') body.assists=parseInt(assists);
+        const yellow=document.getElementById('ej-yellow').value; if(yellow!=='') body.yellowCards=parseInt(yellow);
+        const red=document.getElementById('ej-red').value; if(red!=='') body.redCards=parseInt(red);
+        try {
+            await api('PATCH',`/players/${uuid}`,body);
+            closeModal('modal-editar-jugador'); toast('Jugador actualizado','success'); loadJugadores();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function abrirStats(uuid, name) {
+        const p = _playerMap[uuid];
+        document.getElementById('stats-jug-uuid').value = uuid;
+        document.getElementById('stats-jugador-title').textContent = name;
+        document.getElementById('stats-jugador-sub').textContent = p ? `${p.playerPosition} · #${p.number}` : '';
+        // Render current stats
+        if (p) {
+            document.getElementById('stats-current-grid').innerHTML = `
+            <div style="text-align:center;background:var(--n50);border-radius:8px;padding:10px 4px">
+                <div style="font-size:22px;font-weight:800;color:var(--n900)">${p.goals||0}</div>
+                <div style="font-size:10px;font-weight:600;color:var(--n400);text-transform:uppercase;letter-spacing:.4px">Goles</div>
+            </div>
+            <div style="text-align:center;background:var(--n50);border-radius:8px;padding:10px 4px">
+                <div style="font-size:22px;font-weight:800;color:var(--n900)">${p.assists||0}</div>
+                <div style="font-size:10px;font-weight:600;color:var(--n400);text-transform:uppercase;letter-spacing:.4px">Asist.</div>
+            </div>
+            <div style="text-align:center;background:#fff8e1;border-radius:8px;padding:10px 4px">
+                <div style="font-size:22px;font-weight:800;color:var(--orange)">${p.yellowCards||0}</div>
+                <div style="font-size:10px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:.4px">TA</div>
+            </div>
+            <div style="text-align:center;background:#fde8e8;border-radius:8px;padding:10px 4px">
+                <div style="font-size:22px;font-weight:800;color:var(--red)">${p.redCards||0}</div>
+                <div style="font-size:10px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.4px">TR</div>
+            </div>`;
+        }
+        openModal('modal-stats-jugador');
+    }
+
+    async function quickStat(statToUpdate) {
+        const uuid = document.getElementById('stats-jug-uuid').value;
+        try {
+            await api('PATCH',`/players/${uuid}/stats`,{statToUpdate});
+            // Update local playerMap immediately for responsive feel
+            const p = _playerMap[uuid];
+            if (p) {
+                const map = {GOALS:'goals',ASSISTS:'assists',YELLOWS:'yellowCards',REDS:'redCards'};
+                const key = map[statToUpdate];
+                if (key) p[key] = (p[key]||0) + 1;
+                _playerMap[uuid] = p;
+            }
+            // Re-render stats in modal
+            abrirStats(uuid, document.getElementById('stats-jugador-title').textContent);
+            // Show quick feedback
+            const labels = {GOALS:'⚽ Gol',ASSISTS:'🎯 Asistencia',YELLOWS:'🟨 Amarilla',REDS:'🟥 Roja'};
+            toast(`${labels[statToUpdate]||statToUpdate} registrado`,'success');
+            // Refresh cards/table in background
+            renderJugadores(allJugadores.map(j=>j.uuid===uuid?_playerMap[uuid]:j));
+            allJugadores = allJugadores.map(j=>j.uuid===uuid?_playerMap[uuid]:j);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function actualizarStats() {
+        // Legacy, kept for safety
+        const uuid = document.getElementById('stats-jug-uuid').value;
+        await quickStat(v('stats-jug-stat'));
+    }
+
+    async function eliminarJugador(uuid, name) {
+        if (!confirm(`¿Eliminar al jugador ${name}? Esta acción no se puede deshacer.`)) return;
+        try { await api('DELETE',`/players/${uuid}`); toast('Jugador eliminado','success'); loadJugadores(); }
+        catch(e) { toast(e.message,'error'); }
+    }
+
+    // ══════════════════════════════
+    //  EQUIPOS
+    // ══════════════════════════════
+    async function loadEquipos() {
+        document.getElementById('equipos-table').innerHTML = '<tr class="loading-row"><td colspan="11"><div class="spinner"></div></td></tr>';
+        try {
+            const teams = await api('GET','/teams');
+            allEquipos = [...teams].sort((a,b)=>b.points-a.points);
+            document.getElementById('equipos-count').textContent = `${teams.length} equipos`;
+            renderEquipos(allEquipos);
+            // Populate rival select for partido modal
+            const sel = document.getElementById('np-rival');
+            sel.innerHTML = '<option value="">— Sin rival —</option>' + teams.map(t=>`<option value="${t.uuid}">${t.name}</option>`).join('');
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function filterEquipos() {
+        const q = document.getElementById('equipos-search').value.toLowerCase();
+        renderEquipos(allEquipos.filter(t=>`${t.name} ${t.abbreviation||''} ${t.stadium||''}`.toLowerCase().includes(q)));
+    }
+
+    function renderEquipos(list) {
+        const tbody = document.getElementById('equipos-table');
+        if (!list.length) { tbody.innerHTML='<tr><td colspan="11" class="empty"><p>No hay equipos</p></td></tr>'; return; }
+        tbody.innerHTML = list.map((t,i)=>`
+        <tr>
+            <td style="font-weight:700;color:var(--n400)">${i+1}</td>
+            <td><div style="display:flex;align-items:center;gap:8px">
+                ${t.isMyTeam?'<span title="Mi equipo" style="color:var(--g500)">⭐</span>':''}
+                <div>
+                    <div style="font-weight:700">${t.name}</div>
+                    <div style="font-size:11px;color:var(--n400)">${t.abbreviation||''}</div>
+                </div>
+            </div></td>
+            <td style="font-size:12px;color:var(--n400)">${t.stadium||'—'}</td>
+            <td style="text-align:center">${t.playedMatches||0}</td>
+            <td style="text-align:center;color:var(--g600);font-weight:600">${t.matchesWon||0}</td>
+            <td style="text-align:center">${t.matchesDrawn||0}</td>
+            <td style="text-align:center;color:var(--red)">${t.matchesLost||0}</td>
+            <td style="text-align:center">${t.goalsScored||0}</td>
+            <td style="text-align:center">${t.goalsReceived||0}</td>
+            <td style="text-align:center"><b style="font-size:15px;color:${t.isMyTeam?'var(--g600)':'var(--n900)'}">${t.points||0}</b></td>
+            <td><div style="display:flex;gap:5px">
+                <button class="btn btn-sm btn-secondary" onclick="abrirEditarEquipo('${t.uuid}','${escHtml(t.stadium||'')}',${t.goalsScored||0},${t.goalsReceived||0},${t.playedMatches||0},${t.matchesWon||0},${t.matchesDrawn||0},${t.matchesLost||0},${t.points||0})">Editar</button>
+                <button class="btn btn-sm btn-danger" onclick="eliminarEquipo('${t.uuid}','${escHtml(t.name)}')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a1,1,0,0,1,1-1h4a1,1,0,0,1,1,1v2"/></svg>
+                </button>
+            </div></td>
+        </tr>`).join('');
+    }
+
+    async function crearEquipo() {
+        const name=v('ne-name'),abbreviation=v('ne-abbr'),stadium=v('ne-stadium');
+        if (!name||!abbreviation||!stadium) { toast('Rellena todos los campos','error'); return; }
+        try {
+            await api('POST','/teams',{name,abbreviation,stadium});
+            closeModal('modal-nuevo-equipo');
+            ['ne-name','ne-abbr','ne-stadium'].forEach(id=>document.getElementById(id).value='');
+            toast('Equipo creado','success'); loadEquipos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    let currentEquipoEditUuid = null;
+    function abrirEditarEquipo(uuid,stadium,gs,gr,played,won,drawn,lost,pts) {
+        currentEquipoEditUuid = uuid;
+        document.getElementById('ee-uuid').value = uuid;
+        document.getElementById('ee-stadium').value = stadium;
+        document.getElementById('ee-gscored').value = gs;
+        document.getElementById('ee-greceived').value = gr;
+        document.getElementById('ee-played').value = played;
+        document.getElementById('ee-won').value = won;
+        document.getElementById('ee-drawn').value = drawn;
+        document.getElementById('ee-lost').value = lost;
+        document.getElementById('ee-points').value = pts;
+        document.getElementById('ee-pts-add').value = 0;
+        document.getElementById('ee-gf-add').value = 0;
+        document.getElementById('ee-gc-add').value = 0;
+        currentEquipoTab = 'details';
+        switchEquipoTab('details');
+        openModal('modal-editar-equipo');
+    }
+
+    function switchEquipoTab(tab) {
+        currentEquipoTab = tab;
+        document.querySelectorAll('#equipo-edit-tabs .tab-btn').forEach((b,i)=>b.classList.toggle('active',['details','stats','standings'][i]===tab));
+        ['details','stats','standings'].forEach(t=>document.getElementById(`equipo-tab-${t}`).style.display=t===tab?'block':'none');
+    }
+
+    async function guardarEquipo() {
+        const uuid = document.getElementById('ee-uuid').value;
+        try {
+            if (currentEquipoTab === 'details') {
+                const body = {stadium:v('ee-stadium')};
+                const gs=document.getElementById('ee-gscored').value; if(gs!=='') body.goalsScored=parseInt(gs);
+                const gr=document.getElementById('ee-greceived').value; if(gr!=='') body.goalsReceived=parseInt(gr);
+                await api('PATCH',`/teams/${uuid}/details`,body);
+            } else if (currentEquipoTab === 'stats') {
+                const body={playedMatches:parseInt(v('ee-played')),matchesWon:parseInt(v('ee-won')),
+                    matchesDrawn:parseInt(v('ee-drawn')),matchesLost:parseInt(v('ee-lost')),points:parseInt(v('ee-points'))};
+                await api('PATCH',`/teams/${uuid}/stats`,body);
+            } else {
+                const body={pointsToAdd:parseInt(v('ee-pts-add'))||0,scoredGoalsToAdd:parseInt(v('ee-gf-add'))||0,receivedGoalsToAdd:parseInt(v('ee-gc-add'))||0};
+                await api('PATCH',`/teams/${uuid}/standings`,body);
+            }
+            closeModal('modal-editar-equipo'); toast('Equipo actualizado','success'); loadEquipos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function eliminarEquipo(uuid, name) {
+        if (!confirm(`¿Eliminar el equipo "${name}"? Esta acción no se puede deshacer.`)) return;
+        try { await api('DELETE',`/teams/${uuid}`); toast('Equipo eliminado','success'); loadEquipos(); }
+        catch(e) { toast(e.message,'error'); }
+    }
+
+    // ══════════════════════════════
+    //  PARTIDOS
+    // ══════════════════════════════
+    async function loadPartidos() {
+        document.getElementById('partidos-table').innerHTML = '<tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr>';
+        try {
+            const matches = await api('GET','/matches');
+            allPartidos = matches;
+            document.getElementById('partidos-count').textContent = `${matches.length} partidos`;
+            // Check if there's a match in play
+            const inPlay = matches.find(m=>m.matchStatus==='IN_PLAY');
+            if (inPlay) { showLiveControl(inPlay); } else { document.getElementById('partido-live-control').style.display='none'; }
+            const hasScheduled = matches.some(m=>m.matchStatus==='SCHEDULED');
+            document.getElementById('btn-iniciar-partido').style.display = hasScheduled&&!inPlay ? 'inline-flex' : 'none';
+            // Populate rival select
+            if (!allEquipos.length) { try { allEquipos = await api('GET','/teams'); } catch(e){} }
+            const sel = document.getElementById('np-rival');
+            sel.innerHTML = '<option value="">— Sin rival —</option>' + allEquipos.map(t=>`<option value="${t.uuid}">${t.name}</option>`).join('');
+            renderPartidos(matches);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function filterPartidos() {
+        const status = document.getElementById('partidos-filter-status').value;
+        const type = document.getElementById('partidos-filter-type').value;
+        renderPartidos(allPartidos.filter(m=>(!status||m.matchStatus===status)&&(!type||m.matchType===type)));
+    }
+
+    function renderPartidos(list) {
+        const tbody = document.getElementById('partidos-table');
+        if (!list.length) { tbody.innerHTML='<tr><td colspan="8" class="empty"><p>No hay partidos</p></td></tr>'; return; }
+        tbody.innerHTML = list.map(m=>{
+            const rival = allEquipos.find(t=>t.uuid===m.otherTeamUuid);
+            const rivalName = rival ? rival.name : (m.otherTeamUuid ? m.otherTeamUuid.split('-')[0]+'…' : '—');
+            return `<tr>
+            <td style="font-size:12px">${m.matchDate||'—'}</td>
+            <td style="font-size:12px;color:var(--n400)">${m.matchTime||'—'}</td>
+            <td><span class="badge badge-blue" style="font-size:10px">${m.matchType}</span></td>
+            <td>${m.localMatch?'<span class="badge badge-green">Local</span>':'<span class="badge badge-grey">Visitante</span>'}</td>
+            <td style="font-size:12px;font-weight:600">${rivalName}</td>
+            <td style="font-family:var(--mono);font-weight:700;font-size:15px">${m.matchStatus==='SCHEDULED'||m.matchStatus==='POSTPONED'||m.matchStatus==='CANCELLED'?'—':`${m.homeGoals??0} - ${m.awayGoals??0}`}</td>
+            <td>${matchStatusBadge(m.matchStatus)}</td>
+            <td><div style="display:flex;gap:5px">
+                <button class="btn btn-sm btn-secondary" onclick="abrirEditarPartido('${m.uuid||''}','${m.matchDate||''}','${m.matchTime||''}','${m.matchStatus}')">Editar</button>
+            </div></td>
+        </tr>`;
+        }).join('');
+    }
+
+    async function crearPartido() {
+        const matchType=v('np-type'), localMatch=v('np-local')==='true';
+        const body={matchType,localMatch};
+        const date=v('np-date'); if(date) body.matchDate=date;
+        const time=v('np-time'); if(time) body.matchTime=time;
+        const rival=v('np-rival'); if(rival) body.otherTeamUuid=rival;
+        try {
+            await api('POST','/matches',body);
+            closeModal('modal-nuevo-partido'); toast('Partido creado','success'); loadPartidos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function abrirEditarPartido(uuid, date, time, status) {
+        document.getElementById('ep-uuid').value = uuid;
+        document.getElementById('ep-date').value = date;
+        document.getElementById('ep-time').value = time;
+        document.getElementById('ep-status').value = status;
+        openModal('modal-editar-partido');
+    }
+
+    async function guardarPartido() {
+        const uuid = document.getElementById('ep-uuid').value;
+        const body = {};
+        const date=v('ep-date'); if(date) body.matchDate=date;
+        const time=v('ep-time'); if(time) body.matchTime=time;
+        const status=v('ep-status'); if(status) body.matchStatus=status;
+        try {
+            await api('PATCH',`/matches/${uuid}`,body);
+            closeModal('modal-editar-partido'); toast('Partido actualizado','success'); loadPartidos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function iniciarPartido() {
+        if (!confirm('¿Iniciar el siguiente partido programado?')) return;
+        try { const m = await api('PATCH','/matches/start',{}); toast('Partido iniciado','success'); liveMatch=m; showLiveControl(m); loadPartidos(); }
+        catch(e) { toast(e.message,'error'); }
+    }
+
+    async function marcarGol(team) {
+        try {
+            const m = await api('PATCH',`/matches/${team==='home'?'homeGoal':'awayGoal'}`,{});
+            liveMatch = m;
+            document.getElementById('live-home-goals').textContent = m.homeGoals??0;
+            document.getElementById('live-away-goals').textContent = m.awayGoals??0;
+            toast(`⚽ Gol ${team==='home'?'local':'visitante'}!`,'success');
+            loadPartidos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    async function terminarPartido() {
+        if (!confirm('¿Finalizar el partido?')) return;
+        try {
+            await api('PATCH','/matches/end',{});
+            document.getElementById('partido-live-control').style.display='none';
+            toast('Partido finalizado','success'); loadPartidos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function showLiveControl(match) {
+        document.getElementById('partido-live-control').style.display = 'block';
+        const rival = allEquipos.find(t=>t.uuid===match.otherTeamUuid);
+        const rivalName = rival ? rival.name : 'Visitante';
+        if (match.localMatch) {
+            document.getElementById('live-home').textContent = 'TuerceBotas FC (Local)';
+            document.getElementById('live-away').textContent = rivalName;
+        } else {
+            document.getElementById('live-home').textContent = rivalName;
+            document.getElementById('live-away').textContent = 'TuerceBotas FC (Visitante)';
+        }
+        document.getElementById('live-home-goals').textContent = match.homeGoals??0;
+        document.getElementById('live-away-goals').textContent = match.awayGoals??0;
+        document.getElementById('live-status').textContent = match.matchStatus;
+    }
+
+    // ══════════════════════════════
     //  PATROCINADORES
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     async function loadSponsors() {
         document.getElementById('sponsors-table').innerHTML = '<tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr>';
         try {
@@ -1462,20 +2203,20 @@
         tbody.innerHTML = list.map(s=>{
             const active = s.contracts ? s.contracts.filter(c=>c.contractState==='ACTIVE').length : 0;
             return`<tr>
-      <td><div style="display:flex;align-items:center;gap:10px">
-        <div class="avatar" style="background:var(--n100);color:var(--n600)">${s.name.charAt(0)}</div>
-        <div><div style="font-weight:600;font-size:13px">${s.name}</div>${s.sector?`<div style="font-size:11px;color:var(--n400)">${s.sector}</div>`:''}</div>
-      </div></td>
-      <td><span style="font-family:var(--mono);font-size:12px">${s.nif}</span></td>
-      <td style="font-size:12px">${s.email}</td>
-      <td style="font-size:12px;color:var(--n400)">${s.phoneNumber||'—'}</td>
-      <td style="font-size:12px;color:var(--n400)">${s.sector||'—'}</td>
-      <td><span class="badge ${active>0?'badge-green':'badge-grey'}">${active} activo${active!==1?'s':''}</span></td>
-      <td><div style="display:flex;gap:6px">
-        <button class="btn btn-sm btn-ghost" onclick="verContratos('${s.uuid}','${escHtml(s.name)}')">Contratos</button>
-        <button class="btn btn-sm btn-secondary" onclick="abrirEditarSponsor('${s.uuid}','${escHtml(s.name)}','${s.email}','${s.phoneNumber||''}','${s.sector||''}','${escHtml(s.address||'')}','${escHtml(s.contact||'')}')">Editar</button>
-      </div></td>
-    </tr>`;
+            <td><div style="display:flex;align-items:center;gap:10px">
+                <div class="avatar" style="background:var(--n100);color:var(--n600)">${s.name.charAt(0)}</div>
+                <div><div style="font-weight:600;font-size:13px">${s.name}</div>${s.sector?`<div style="font-size:11px;color:var(--n400)">${s.sector}</div>`:''}</div>
+            </div></td>
+            <td><span style="font-family:var(--mono);font-size:12px">${s.nif}</span></td>
+            <td style="font-size:12px">${s.email}</td>
+            <td style="font-size:12px;color:var(--n400)">${s.phoneNumber||'—'}</td>
+            <td style="font-size:12px;color:var(--n400)">${s.sector||'—'}</td>
+            <td><span class="badge ${active>0?'badge-green':'badge-grey'}">${active} activo${active!==1?'s':''}</span></td>
+            <td><div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-ghost" onclick="verContratos('${s.uuid}','${escHtml(s.name)}')">Contratos</button>
+                <button class="btn btn-sm btn-secondary" onclick="abrirEditarSponsor('${s.uuid}','${escHtml(s.name)}','${s.email}','${s.phoneNumber||''}','${s.sector||''}','${escHtml(s.address||'')}','${escHtml(s.contact||'')}')">Editar</button>
+            </div></td>
+        </tr>`;
         }).join('');
     }
 
@@ -1524,36 +2265,89 @@
         }catch(e){toast(e.message,'error');}
     }
 
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
     //  CONTRATOS
-    // ══════════════════════════════════════════════════════
-    async function verContratos(uuid, name) {
-        currentSponsorUuid = uuid;
-        currentSponsorName = name;
-        document.getElementById('contratos-title').textContent = `Contratos · ${name}`;
-        document.getElementById('contratos-sub').textContent = '';
-        showPage('contratos');
+    // ══════════════════════════════
+    async function loadContratosSponsorList() {
+        const listEl = document.getElementById('contratos-sponsors-list');
+        listEl.innerHTML = '<div class="spinner" style="margin:20px auto"></div>';
+        try {
+            if (!allSponsors.length) allSponsors = await api('GET','/sponsors');
+            document.getElementById('contratos-sponsors-count').textContent = `${allSponsors.length} patrocinadores`;
+            renderContratosSponsorList(allSponsors);
+        } catch(e) { toast(e.message,'error'); }
+    }
+
+    function renderContratosSponsorList(list) {
+        const listEl = document.getElementById('contratos-sponsors-list');
+        if (!list.length) { listEl.innerHTML='<div class="empty"><p>Sin resultados</p></div>'; return; }
+        listEl.innerHTML = list.map(s=>{
+            const active = s.contracts ? s.contracts.filter(c=>c.contractState==='ACTIVE').length : 0;
+            return `<div onclick="seleccionarSponsorContratos('${s.uuid}','${escHtml(s.name)}')" style="
+            display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;
+            cursor:pointer;transition:background .15s;
+            background:${currentSponsorUuid===s.uuid?'var(--g100)':'transparent'};
+            border:1px solid ${currentSponsorUuid===s.uuid?'var(--g200)':'transparent'};
+            margin-bottom:2px">
+            <div class="avatar" style="background:var(--n100);color:var(--n600);${currentSponsorUuid===s.uuid?'background:var(--g600);color:#fff':''}">${s.name.charAt(0)}</div>
+            <div style="min-width:0;flex:1">
+                <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name}</div>
+                <div style="font-size:11px;color:var(--n400)">${s.sector||s.nif||''}</div>
+            </div>
+            <span class="badge ${active>0?'badge-green':'badge-grey'}" style="flex-shrink:0">${active}</span>
+        </div>`;
+        }).join('');
+    }
+
+    function filterContratosSponsor() {
+        const q = document.getElementById('contratos-search-sponsor').value.toLowerCase();
+        renderContratosSponsorList(allSponsors.filter(s=>`${s.name} ${s.nif} ${s.email}`.toLowerCase().includes(q)));
+    }
+
+    async function seleccionarSponsorContratos(uuid, name) {
+        currentSponsorUuid = uuid; currentSponsorName = name;
+        // Re-render list for selection highlight
+        filterContratosSponsor();
+        document.getElementById('contratos-title').textContent = name;
+        document.getElementById('nuevo-contrato-btn').style.display = 'inline-flex';
         await loadContratos();
+    }
+
+    // También desde patrocinadores -> Contratos
+    async function verContratos(uuid, name) {
+        currentSponsorUuid = uuid; currentSponsorName = name;
+        showPage('contratos');
+        // La lista de sponsors se carga en showPage -> loadContratosSponsorList
+        // pero esperamos un tick para que el DOM esté listo
+        setTimeout(async () => {
+            document.getElementById('contratos-title').textContent = name;
+            document.getElementById('nuevo-contrato-btn').style.display = 'inline-flex';
+            renderContratosSponsorList(allSponsors);
+            await loadContratos();
+        }, 50);
     }
 
     async function loadContratos(){
         if(!currentSponsorUuid) return;
-        document.getElementById('contratos-table').innerHTML='<tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr>';
+        const tbody = document.getElementById('contratos-table');
+        tbody.innerHTML='<tr class="loading-row"><td colspan="8" style="text-align:center;padding:40px"><div class="spinner"></div></td></tr>';
         try{
             const list = await api('GET',`/contracts/sponsor/${currentSponsorUuid}`);
-            document.getElementById('contratos-sub').textContent=`${list.length} contratos`;
-            const tbody=document.getElementById('contratos-table');
-            if(!list.length){tbody.innerHTML='<tr><td colspan="8" class="empty"><p>Sin contratos</p></td></tr>';return;}
-            tbody.innerHTML=list.map(c=>`<tr>
-      <td><span style="font-family:var(--mono);font-size:11px;color:var(--n400)">${c.uuid.split('-')[0]}…</span></td>
-      <td><span class="badge badge-blue" style="font-size:10px">${c.sponsorshipType||'—'}</span></td>
-      <td style="font-size:12px">${c.benefit||'—'}</td>
-      <td><b style="color:var(--g600)">${c.paymentAmount!=null?c.paymentAmount.toFixed(2)+' €':'—'}</b></td>
-      <td style="font-size:12px;color:var(--n400)">${c.startDate||'—'}</td>
-      <td style="font-size:12px;color:var(--n400)">${c.endDate||'—'}</td>
-      <td>${c.contractState==='ACTIVE'?'<span class="badge badge-green">ACTIVE</span>':'<span class="badge badge-grey">INACTIVE</span>'}</td>
-      <td>${c.contractState==='ACTIVE'?`<button class="btn btn-sm btn-danger" onclick="desactivarContrato('${c.uuid}')">Desactivar</button>`:'—'}</td>
-    </tr>`).join('');
+            document.getElementById('contratos-sub').textContent=`${list.length} contrato${list.length!==1?'s':''}`;
+            if(!list.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">Este patrocinador no tiene contratos</td></tr>';return;}
+            tbody.innerHTML=list.map(c=>`<tr style="border-bottom:1px solid var(--n100)">
+            <td style="padding:12px 16px"><span style="font-family:var(--mono);font-size:11px;color:var(--n400)">${c.uuid.split('-')[0]}…</span></td>
+            <td style="padding:12px 16px"><span class="badge badge-blue" style="font-size:10px">${c.sponsorshipType||'—'}</span></td>
+            <td style="padding:12px 16px;font-size:12px">${c.benefit||'—'}</td>
+            <td style="padding:12px 16px"><b style="color:var(--g600)">${c.paymentAmount!=null?c.paymentAmount.toFixed(2)+' €':'—'}</b></td>
+            <td style="padding:12px 16px;font-size:12px;color:var(--n400)">${c.startDate||'—'}</td>
+            <td style="padding:12px 16px;font-size:12px;color:var(--n400)">${c.endDate||'—'}</td>
+            <td style="padding:12px 16px">${c.contractState==='ACTIVE'?'<span class="badge badge-green">ACTIVE</span>':'<span class="badge badge-grey">INACTIVE</span>'}</td>
+            <td style="padding:12px 16px"><div style="display:flex;gap:5px">
+                <button class="btn btn-sm btn-secondary" onclick="abrirEditarContrato('${c.uuid}','${c.contractState}','${c.benefit||''}','${c.endDate||''}')">Editar</button>
+                ${c.contractState==='ACTIVE'?`<button class="btn btn-sm btn-danger" onclick="desactivarContrato('${c.uuid}')">Desactivar</button>`:''}
+            </div></td>
+        </tr>`).join('');
         }catch(e){toast(e.message,'error');}
     }
 
@@ -1568,6 +2362,26 @@
         }catch(e){toast(e.message,'error');}
     }
 
+    function abrirEditarContrato(uuid, state, benefit, endDate) {
+        document.getElementById('ec-uuid').value = uuid;
+        document.getElementById('ec-state').value = state;
+        document.getElementById('ec-benefit').value = benefit;
+        document.getElementById('ec-enddate').value = endDate;
+        openModal('modal-editar-contrato');
+    }
+
+    async function guardarContrato() {
+        const uuid = document.getElementById('ec-uuid').value;
+        const body = {};
+        const s=v('ec-state'); if(s) body.contractState=s;
+        const b=v('ec-benefit'); if(b) body.benefit=b;
+        const end=v('ec-enddate'); if(end) body.endDate=end;
+        try {
+            await api('PATCH',`/contracts/${uuid}`,body);
+            closeModal('modal-editar-contrato'); toast('Contrato actualizado','success'); loadContratos();
+        } catch(e) { toast(e.message,'error'); }
+    }
+
     async function desactivarContrato(uuid){
         if(!confirm('¿Desactivar este contrato?')) return;
         try{
@@ -1576,11 +2390,12 @@
         }catch(e){toast(e.message,'error');}
     }
 
-    // ══════════════════════════════════════════════════════
-    //  UTILS
-    // ══════════════════════════════════════════════════════
+    // ══════════════════════════════
+    //  UTILS / HELPERS
+    // ══════════════════════════════
     function v(id){return document.getElementById(id).value.trim();}
-    function escHtml(s){return s.replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
+    function escHtml(s){return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+    function dr(label,val){return`<div class="detail-row"><div class="detail-label">${label}</div><div class="detail-value">${val}</div></div>`}
 
     function memberTypeBadge(t){
         const map={JUNIOR:'badge-blue',STANDARD:'badge-teal',SENIOR:'badge-orange',LARGE_FAMILY:'badge-green',DISABLED:'badge-grey'};
@@ -1600,15 +2415,30 @@
         const map={ACTIVE:'badge-green',PENDING:'badge-orange',CANCELLED:'badge-red',EXPIRED:'badge-grey'};
         return`<span class="badge ${map[s]||'badge-grey'}">${s||'—'}</span>`;
     }
+    function playerStatusBadge(s){
+        const map={ACTIVE:'badge-green',INJURED:'badge-orange',SANCTIONED:'badge-red'};
+        const labels={ACTIVE:'Activo',INJURED:'Lesionado',SANCTIONED:'Sancionado'};
+        return`<span class="badge ${map[s]||'badge-grey'}">${labels[s]||s}</span>`;
+    }
+    function matchStatusBadge(s){
+        const map={SCHEDULED:'badge-blue',IN_PLAY:'badge-green',FINISHED:'badge-grey',POSTPONED:'badge-orange',CANCELLED:'badge-red'};
+        const labels={SCHEDULED:'Programado',IN_PLAY:'En juego',FINISHED:'Finalizado',POSTPONED:'Aplazado',CANCELLED:'Cancelado'};
+        return`<span class="badge ${map[s]||'badge-grey'}">${labels[s]||s}</span>`;
+    }
 
     function openModal(id){document.getElementById(id).classList.add('show')}
     function closeModal(id){document.getElementById(id).classList.remove('show')}
     document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
 
-    function toast(msg, type='success'){
+    function toast(msg,type='success'){
         const el=document.createElement('div');
         el.className=`toast ${type}`;
-        el.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">${type==='success'?'<polyline points="20,6 9,17 4,12"/>':type==='error'?'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>':'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}</svg> ${msg}`;
+        const icons={
+            success:'<polyline points="20,6 9,17 4,12"/>',
+            error:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+            info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+        };
+        el.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">${icons[type]||icons.info}</svg> ${msg}`;
         document.getElementById('toast-container').appendChild(el);
         setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300)},3200);
     }
