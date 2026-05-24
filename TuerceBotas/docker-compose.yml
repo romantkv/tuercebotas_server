@@ -1,11 +1,37 @@
 version: '3.8'
 
 services:
-  tuercebotas_backend:
-    build: .
-    container_name: tuercebotas_api
+  db:
+    image: mysql:8.0
+    container_name: tuercebotas_db
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: tuercebotas
+      MYSQL_USER: tuercebotas
+      MYSQL_PASSWORD: 1234
     ports:
-      - "8080:8080" #Linkea el puerto 8080 del pc con el puerto 8080 del contenedor
+      - "3307:3306"
     volumes:
-      - ./uploads:/app/uploads #Para linkear la capreta uploads del proyecto con la del docker
+      - db_data:/var/lib/mysql
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "tuercebotas", "-p1234"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build: .
+    container_name: tuercebotas_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
     restart: unless-stopped
+
+volumes:
+  db_data:

@@ -1,14 +1,18 @@
-# Imagen oficial de java
-FROM eclipse-temurin:21-jdk-alpine
+FROM eclipse-temurin:21-jdk-alpine AS build
 
-#Carpeta de trabajo dentro del contenedor
 WORKDIR /app
 
-#Copiamos el archivo .jar que genera Spring al contenedor
-COPY target/*.jar app.jar
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+RUN ./mvnw dependency:go-offline -q
 
-#Configoramos el puerto
+COPY src ./src
+RUN ./mvnw clean package -DskipTests -q
+
+FROM eclipse-temurin:21-jdk-alpine
+
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+
 EXPOSE 8080
-
-#Comando que ejecutara docker al encenderse
-ENTRYPOINT["java","-jar","app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
