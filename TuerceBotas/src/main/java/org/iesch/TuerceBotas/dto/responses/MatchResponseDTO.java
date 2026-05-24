@@ -22,6 +22,8 @@ import java.util.UUID;
 @AllArgsConstructor
 public class MatchResponseDTO {
 
+    private UUID uuid;
+
     private LocalDate matchDate;
     private LocalTime matchTime;
 
@@ -37,6 +39,7 @@ public class MatchResponseDTO {
     private UUID otherTeamUuid;
 
     public MatchResponseDTO(Match match){
+        this.uuid = match.getUuid();
         this.matchDate = match.getMatchDate();
         this.matchTime = match.getMatchTime();
         this.matchType = match.getMatchType();
