@@ -491,264 +491,265 @@
                                 Buscar carnet
                             </button>
                         </div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>Nº Carnet</th><th>Estado</th><th>Creación</th><th>Expiración</th><th>UUID Socio</th><th>Acciones</th></tr></thead>
-                                <tbody id="carnets-table"><tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr></tbody>
-                            </table>
-                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Nº Carnet</th><th>Estado</th><th>Creación</th><th>Expiración</th><th>UUID Socio</th><th>Acciones</th></tr></thead>
+                            <tbody id="carnets-table"><tr class="loading-row"><td colspan="6"><div class="spinner"></div></td></tr></tbody>
+                        </table>
                     </div>
                 </div>
-
-                <!-- ABONOS -->
-                <div class="page" id="page-abonos">
-                    <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;height:calc(100vh - 120px)">
-                        <!-- Panel izquierdo: lista de socios -->
-                        <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
-                            <div class="panel-head" style="flex-shrink:0">
-                                <div><div class="panel-title">Socios</div><div class="panel-sub" id="abonos-socios-count">Cargando...</div></div>
-                            </div>
-                            <div style="padding:10px 12px;border-bottom:1px solid var(--n100);flex-shrink:0">
-                                <div class="search-input" style="max-width:100%">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                    <input type="text" placeholder="Buscar socio…" id="abonos-search-socio" oninput="filterAbonosSocios()">
-                                </div>
-                            </div>
-                            <div id="abonos-socios-list" style="overflow-y:auto;flex:1;padding:6px"></div>
-                        </div>
-                        <!-- Panel derecho: abonos del socio seleccionado -->
-                        <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
-                            <div class="panel-head" style="flex-shrink:0">
-                                <div>
-                                    <div class="panel-title" id="abonos-panel-title">Selecciona un socio</div>
-                                    <div class="panel-sub" id="abonos-panel-sub">Haz clic en un socio de la lista para ver sus abonos</div>
-                                </div>
-                            </div>
-                            <div style="overflow-y:auto;flex:1">
-                                <table style="width:100%;border-collapse:collapse;font-size:13.5px">
-                                    <thead><tr>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Tipo</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Zona</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Asiento</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Usos</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Precio</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Estado</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Válido hasta</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Acciones</th>
-                                    </tr></thead>
-                                    <tbody id="abonos-table">
-                                    <tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">← Selecciona un socio</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- JUGADORES -->
-                <div class="page" id="page-jugadores">
-                    <div class="panel mb-24">
-                        <div class="panel-head">
-                            <div><div class="panel-title">Plantilla de Jugadores</div><div class="panel-sub" id="jugadores-count">Cargando...</div></div>
-                            <div style="display:flex;gap:8px">
-                                <div class="tab-bar" id="jugadores-view-tabs" style="margin:0">
-                                    <button class="tab-btn active" onclick="setJugadoresView('cards')">Tarjetas</button>
-                                    <button class="tab-btn" onclick="setJugadoresView('table')">Tabla</button>
-                                </div>
-                                <button class="btn btn-primary" onclick="openModal('modal-nuevo-jugador')">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                    Nuevo jugador
-                                </button>
-                            </div>
-                        </div>
-                        <div class="filter-bar">
-                            <div class="search-input">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                <input type="text" placeholder="Buscar jugador…" id="jugadores-search" oninput="filterJugadores()">
-                            </div>
-                            <select class="filter-select" id="jugadores-filter-pos" onchange="filterJugadores()">
-                                <option value="">Todas las posiciones</option>
-                                <option value="GK">GK - Portero</option>
-                                <option value="CB">CB</option><option value="RB">RB</option><option value="LB">LB</option>
-                                <option value="RWB">RWB</option><option value="LWB">LWB</option>
-                                <option value="CDM">CDM</option><option value="CM">CM</option><option value="CAM">CAM</option>
-                                <option value="RM">RM</option><option value="LM">LM</option>
-                                <option value="RW">RW</option><option value="LW">LW</option><option value="CF">CF</option><option value="ST">ST</option>
-                            </select>
-                            <select class="filter-select" id="jugadores-filter-status" onchange="filterJugadores()">
-                                <option value="">Todos los estados</option>
-                                <option value="ACTIVE">Activo</option><option value="INJURED">Lesionado</option><option value="SANCTIONED">Sancionado</option>
-                            </select>
-                        </div>
-                        <div id="jugadores-cards-view" class="panel-body">
-                            <div id="jugadores-cards" class="player-grid"><div class="spinner"></div></div>
-                        </div>
-                        <div id="jugadores-table-view" style="display:none">
-                            <div class="table-wrap">
-                                <table>
-                                    <thead><tr><th>#</th><th>Jugador</th><th>Posición</th><th>Pie</th><th>Estado</th><th>Goles</th><th>Asist.</th><th>TA</th><th>TR</th><th>Acciones</th></tr></thead>
-                                    <tbody id="jugadores-table-body"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- EQUIPOS -->
-                <div class="page" id="page-equipos">
-                    <div class="panel">
-                        <div class="panel-head">
-                            <div><div class="panel-title">Equipos · Clasificación</div><div class="panel-sub" id="equipos-count">Cargando...</div></div>
-                            <button class="btn btn-primary" onclick="openModal('modal-nuevo-equipo')">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                Nuevo equipo
-                            </button>
-                        </div>
-                        <div class="filter-bar">
-                            <div class="search-input">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                <input type="text" placeholder="Buscar equipo…" id="equipos-search" oninput="filterEquipos()">
-                            </div>
-                        </div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>#</th><th>Equipo</th><th>Estadio</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th><th>Acciones</th></tr></thead>
-                                <tbody id="equipos-table"><tr class="loading-row"><td colspan="11"><div class="spinner"></div></td></tr></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PARTIDOS -->
-                <div class="page" id="page-partidos">
-                    <div id="partido-live-control" style="display:none" class="mb-24">
-                        <div class="match-control">
-                            <div class="match-teams">
-                                <span id="live-home">Local</span>
-                                <span id="live-away">Visitante</span>
-                            </div>
-                            <div class="match-score"><span id="live-home-goals">0</span> — <span id="live-away-goals">0</span></div>
-                            <div style="text-align:center;margin-top:8px;opacity:.7;font-size:12px" id="live-status">EN JUEGO</div>
-                            <div class="match-btns">
-                                <button class="btn-match btn-goal" onclick="marcarGol('home')">⚽ Gol Local</button>
-                                <button class="btn-match btn-goal" onclick="marcarGol('away')">⚽ Gol Visitante</button>
-                                <button class="btn-match btn-end" onclick="terminarPartido()">🏁 Finalizar</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="panel">
-                        <div class="panel-head">
-                            <div><div class="panel-title">Partidos</div><div class="panel-sub" id="partidos-count">Cargando...</div></div>
-                            <div style="display:flex;gap:8px">
-                                <button class="btn btn-secondary" id="btn-iniciar-partido" onclick="iniciarPartido()" style="display:none">
-                                    ▶ Iniciar siguiente partido
-                                </button>
-                                <button class="btn btn-primary" onclick="openModal('modal-nuevo-partido')">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                    Nuevo partido
-                                </button>
-                            </div>
-                        </div>
-                        <div class="filter-bar">
-                            <select class="filter-select" id="partidos-filter-status" onchange="filterPartidos()">
-                                <option value="">Todos los estados</option>
-                                <option value="SCHEDULED">Programado</option><option value="IN_PLAY">En juego</option>
-                                <option value="FINISHED">Finalizado</option><option value="POSTPONED">Aplazado</option>
-                                <option value="CANCELLED">Cancelado</option>
-                            </select>
-                            <select class="filter-select" id="partidos-filter-type" onchange="filterPartidos()">
-                                <option value="">Todos los tipos</option>
-                                <option value="LEAGUE">Liga</option><option value="CUP">Copa</option><option value="FRIENDLY">Amistoso</option>
-                            </select>
-                        </div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Local/Visitante</th><th>Rival</th><th>Marcador</th><th>Estado</th><th>Acciones</th></tr></thead>
-                                <tbody id="partidos-table"><tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PATROCINADORES -->
-                <div class="page" id="page-patrocinadores">
-                    <div class="panel">
-                        <div class="panel-head">
-                            <div><div class="panel-title">Patrocinadores</div><div class="panel-sub" id="sponsors-count">Cargando...</div></div>
-                            <button class="btn btn-primary" onclick="openModal('modal-nuevo-sponsor')">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                Nuevo patrocinador
-                            </button>
-                        </div>
-                        <div class="filter-bar">
-                            <div class="search-input">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                <input type="text" placeholder="Buscar patrocinador…" id="sponsors-search" oninput="filterSponsors()">
-                            </div>
-                        </div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>Empresa</th><th>NIF</th><th>Email</th><th>Teléfono</th><th>Sector</th><th>Contratos activos</th><th>Acciones</th></tr></thead>
-                                <tbody id="sponsors-table"><tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CONTRATOS -->
-                <div class="page" id="page-contratos">
-                    <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;height:calc(100vh - 120px)">
-                        <!-- Panel izquierdo: lista de patrocinadores -->
-                        <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
-                            <div class="panel-head" style="flex-shrink:0">
-                                <div><div class="panel-title">Patrocinadores</div><div class="panel-sub" id="contratos-sponsors-count">Cargando...</div></div>
-                            </div>
-                            <div style="padding:10px 12px;border-bottom:1px solid var(--n100);flex-shrink:0">
-                                <div class="search-input" style="max-width:100%">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                    <input type="text" placeholder="Buscar patrocinador…" id="contratos-search-sponsor" oninput="filterContratosSponsor()">
-                                </div>
-                            </div>
-                            <div id="contratos-sponsors-list" style="overflow-y:auto;flex:1;padding:6px"></div>
-                        </div>
-                        <!-- Panel derecho: contratos del patrocinador seleccionado -->
-                        <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
-                            <div class="panel-head" style="flex-shrink:0">
-                                <div>
-                                    <div class="panel-title" id="contratos-title">Selecciona un patrocinador</div>
-                                    <div class="panel-sub" id="contratos-sub">Haz clic en un patrocinador para ver sus contratos</div>
-                                </div>
-                                <button class="btn btn-primary" id="nuevo-contrato-btn" onclick="openModal('modal-nuevo-contrato')" style="display:none">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                    Nuevo contrato
-                                </button>
-                            </div>
-                            <div style="overflow-y:auto;flex:1">
-                                <table style="width:100%;border-collapse:collapse;font-size:13.5px">
-                                    <thead><tr>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">UUID</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Tipo</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Beneficio</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Importe</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Inicio</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Fin</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Estado</th>
-                                        <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Acciones</th>
-                                    </tr></thead>
-                                    <tbody id="contratos-table">
-                                    <tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">← Selecciona un patrocinador</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
+
+            <!-- ABONOS -->
+            <div class="page" id="page-abonos">
+                <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;height:calc(100vh - 120px)">
+                    <!-- Panel izquierdo: lista de socios -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div><div class="panel-title">Socios</div><div class="panel-sub" id="abonos-socios-count">Cargando...</div></div>
+                        </div>
+                        <div style="padding:10px 12px;border-bottom:1px solid var(--n100);flex-shrink:0">
+                            <div class="search-input" style="max-width:100%">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" placeholder="Buscar socio…" id="abonos-search-socio" oninput="filterAbonosSocios()">
+                            </div>
+                        </div>
+                        <div id="abonos-socios-list" style="overflow-y:auto;flex:1;padding:6px"></div>
+                    </div>
+                    <!-- Panel derecho: abonos del socio seleccionado -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div>
+                                <div class="panel-title" id="abonos-panel-title">Selecciona un socio</div>
+                                <div class="panel-sub" id="abonos-panel-sub">Haz clic en un socio de la lista para ver sus abonos</div>
+                            </div>
+                        </div>
+                        <div style="overflow-y:auto;flex:1">
+                            <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+                                <thead><tr>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Tipo</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Zona</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Asiento</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Usos</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Precio</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Estado</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Válido hasta</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Acciones</th>
+                                </tr></thead>
+                                <tbody id="abonos-table">
+                                <tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">← Selecciona un socio</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUGADORES -->
+            <div class="page" id="page-jugadores">
+                <div class="panel mb-24">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Plantilla de Jugadores</div><div class="panel-sub" id="jugadores-count">Cargando...</div></div>
+                        <div style="display:flex;gap:8px">
+                            <div class="tab-bar" id="jugadores-view-tabs" style="margin:0">
+                                <button class="tab-btn active" onclick="setJugadoresView('cards')">Tarjetas</button>
+                                <button class="tab-btn" onclick="setJugadoresView('table')">Tabla</button>
+                            </div>
+                            <button class="btn btn-primary" onclick="openModal('modal-nuevo-jugador')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nuevo jugador
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Buscar jugador…" id="jugadores-search" oninput="filterJugadores()">
+                        </div>
+                        <select class="filter-select" id="jugadores-filter-pos" onchange="filterJugadores()">
+                            <option value="">Todas las posiciones</option>
+                            <option value="GK">GK - Portero</option>
+                            <option value="CB">CB</option><option value="RB">RB</option><option value="LB">LB</option>
+                            <option value="RWB">RWB</option><option value="LWB">LWB</option>
+                            <option value="CDM">CDM</option><option value="CM">CM</option><option value="CAM">CAM</option>
+                            <option value="RM">RM</option><option value="LM">LM</option>
+                            <option value="RW">RW</option><option value="LW">LW</option><option value="CF">CF</option><option value="ST">ST</option>
+                        </select>
+                        <select class="filter-select" id="jugadores-filter-status" onchange="filterJugadores()">
+                            <option value="">Todos los estados</option>
+                            <option value="ACTIVE">Activo</option><option value="INJURED">Lesionado</option><option value="SANCTIONED">Sancionado</option>
+                        </select>
+                    </div>
+                    <div id="jugadores-cards-view" class="panel-body">
+                        <div id="jugadores-cards" class="player-grid"><div class="spinner"></div></div>
+                    </div>
+                    <div id="jugadores-table-view" style="display:none">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>#</th><th>Jugador</th><th>Posición</th><th>Pie</th><th>Estado</th><th>Goles</th><th>Asist.</th><th>TA</th><th>TR</th><th>Acciones</th></tr></thead>
+                                <tbody id="jugadores-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EQUIPOS -->
+            <div class="page" id="page-equipos">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Equipos · Clasificación</div><div class="panel-sub" id="equipos-count">Cargando...</div></div>
+                        <button class="btn btn-primary" onclick="openModal('modal-nuevo-equipo')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nuevo equipo
+                        </button>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Buscar equipo…" id="equipos-search" oninput="filterEquipos()">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>#</th><th>Equipo</th><th>Estadio</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th><th>Acciones</th></tr></thead>
+                            <tbody id="equipos-table"><tr class="loading-row"><td colspan="11"><div class="spinner"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIDOS -->
+            <div class="page" id="page-partidos">
+                <div id="partido-live-control" style="display:none" class="mb-24">
+                    <div class="match-control">
+                        <div class="match-teams">
+                            <span id="live-home">Local</span>
+                            <span id="live-away">Visitante</span>
+                        </div>
+                        <div class="match-score"><span id="live-home-goals">0</span> — <span id="live-away-goals">0</span></div>
+                        <div style="text-align:center;margin-top:8px;opacity:.7;font-size:12px" id="live-status">EN JUEGO</div>
+                        <div class="match-btns">
+                            <button class="btn-match btn-goal" onclick="marcarGol('home')">⚽ Gol Local</button>
+                            <button class="btn-match btn-goal" onclick="marcarGol('away')">⚽ Gol Visitante</button>
+                            <button class="btn-match btn-end" onclick="terminarPartido()">🏁 Finalizar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Partidos</div><div class="panel-sub" id="partidos-count">Cargando...</div></div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn btn-secondary" id="btn-iniciar-partido" onclick="iniciarPartido()" style="display:none">
+                                ▶ Iniciar siguiente partido
+                            </button>
+                            <button class="btn btn-primary" onclick="openModal('modal-nuevo-partido')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nuevo partido
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filter-bar">
+                        <select class="filter-select" id="partidos-filter-status" onchange="filterPartidos()">
+                            <option value="">Todos los estados</option>
+                            <option value="SCHEDULED">Programado</option><option value="IN_PLAY">En juego</option>
+                            <option value="FINISHED">Finalizado</option><option value="POSTPONED">Aplazado</option>
+                            <option value="CANCELLED">Cancelado</option>
+                        </select>
+                        <select class="filter-select" id="partidos-filter-type" onchange="filterPartidos()">
+                            <option value="">Todos los tipos</option>
+                            <option value="LEAGUE">Liga</option><option value="CUP">Copa</option><option value="FRIENDLY">Amistoso</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Local/Visitante</th><th>Rival</th><th>Marcador</th><th>Estado</th><th>Acciones</th></tr></thead>
+                            <tbody id="partidos-table"><tr class="loading-row"><td colspan="8"><div class="spinner"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PATROCINADORES -->
+            <div class="page" id="page-patrocinadores">
+                <div class="panel">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Patrocinadores</div><div class="panel-sub" id="sponsors-count">Cargando...</div></div>
+                        <button class="btn btn-primary" onclick="openModal('modal-nuevo-sponsor')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nuevo patrocinador
+                        </button>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="search-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Buscar patrocinador…" id="sponsors-search" oninput="filterSponsors()">
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Empresa</th><th>NIF</th><th>Email</th><th>Teléfono</th><th>Sector</th><th>Contratos activos</th><th>Acciones</th></tr></thead>
+                            <tbody id="sponsors-table"><tr class="loading-row"><td colspan="7"><div class="spinner"></div></td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTRATOS -->
+            <div class="page" id="page-contratos">
+                <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;height:calc(100vh - 120px)">
+                    <!-- Panel izquierdo: lista de patrocinadores -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div><div class="panel-title">Patrocinadores</div><div class="panel-sub" id="contratos-sponsors-count">Cargando...</div></div>
+                        </div>
+                        <div style="padding:10px 12px;border-bottom:1px solid var(--n100);flex-shrink:0">
+                            <div class="search-input" style="max-width:100%">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--n300)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" placeholder="Buscar patrocinador…" id="contratos-search-sponsor" oninput="filterContratosSponsor()">
+                            </div>
+                        </div>
+                        <div id="contratos-sponsors-list" style="overflow-y:auto;flex:1;padding:6px"></div>
+                    </div>
+                    <!-- Panel derecho: contratos del patrocinador seleccionado -->
+                    <div class="panel" style="display:flex;flex-direction:column;overflow:hidden">
+                        <div class="panel-head" style="flex-shrink:0">
+                            <div>
+                                <div class="panel-title" id="contratos-title">Selecciona un patrocinador</div>
+                                <div class="panel-sub" id="contratos-sub">Haz clic en un patrocinador para ver sus contratos</div>
+                            </div>
+                            <button class="btn btn-primary" id="nuevo-contrato-btn" onclick="openModal('modal-nuevo-contrato')" style="display:none">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nuevo contrato
+                            </button>
+                        </div>
+                        <div style="overflow-y:auto;flex:1">
+                            <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+                                <thead><tr>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">UUID</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Tipo</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Beneficio</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Importe</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Inicio</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Fin</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Estado</th>
+                                    <th style="padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--n400);letter-spacing:.4px;text-transform:uppercase;background:var(--n50);border-bottom:1px solid var(--n100)">Acciones</th>
+                                </tr></thead>
+                                <tbody id="contratos-table">
+                                <tr><td colspan="8" style="text-align:center;padding:60px;color:var(--n400)">← Selecciona un patrocinador</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
+</div>
 
-    <!-- ══════════ MODALS ══════════ -->
+<!-- ══════════ MODALS ══════════ -->
 
     <!-- Nuevo socio -->
     <div class="modal-overlay" id="modal-nuevo-socio">
@@ -1436,7 +1437,9 @@
                 document.getElementById('stat-socios').textContent = sociosCount.status==='fulfilled' ? sociosCount.value : '—';
                 document.getElementById('stat-carnets-issues').textContent = issues.status==='fulfilled' ? issues.value.length : '—';
                 document.getElementById('stat-sponsors').textContent = sponsorsCount.status==='fulfilled' ? sponsorsCount.value : '—';
-                document.getElementById('stat-earnings').textContent = earnings.status==='fulfilled' ? earnings.value.toFixed(2)+' €' : '—';
+                const earningsVal = earnings.status==='fulfilled' ? earnings.value : null;
+                const earningsNum = earningsVal != null ? (typeof earningsVal === 'object' ? (earningsVal.total ?? earningsVal.amount ?? null) : earningsVal) : null;
+                document.getElementById('stat-earnings').textContent = earningsNum != null ? Number(earningsNum).toFixed(2)+' €' : '—';
                 document.getElementById('stat-players').textContent = players.status==='fulfilled' ? players.value.length : '—';
                 document.getElementById('stat-matches').textContent = matches.status==='fulfilled' ? matches.value.length : '—';
 
@@ -1444,8 +1447,11 @@
                     const b = document.getElementById('badge-carnets'); b.textContent = issues.value.length; b.classList.add('show');
                 }
 
-                const socios = await api('GET','/members'); allSocios = socios;
-                document.getElementById('dash-socios-table').innerHTML = socios.slice(0,5).map(s=>`
+                let socios = [];
+                try { socios = await api('GET','/members'); allSocios = socios; } catch(_) {}
+                document.getElementById('dash-socios-table').innerHTML = socios.length === 0
+                    ? '<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--n400)">Sin datos</td></tr>'
+                    : socios.slice(0,5).map(s=>`
                 <tr><td><div style="display:flex;align-items:center;gap:8px">
                     <div class="avatar">${s.name.charAt(0)}</div>
                     <div><div style="font-weight:600;font-size:13px">${s.name} ${s.lastName}</div><div style="font-size:11px;color:var(--n400)">${s.email}</div></div>
@@ -1459,6 +1465,8 @@
                         <td>${cardStateBadge(c.cardState)}</td>
                         <td><button class="btn btn-sm btn-primary" onclick="openRenew('${c.uuid}','${c.cardNumber}')">Renovar</button></td>
                     </tr>`).join('');
+                } else {
+                    document.getElementById('dash-carnets-table').innerHTML = '<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--n400)">Error al cargar carnets</td></tr>';
                 }
 
                 if (matches.status==='fulfilled') {
@@ -1470,6 +1478,8 @@
                         <td><span class="badge badge-blue" style="font-size:10px">${m.matchType}</span></td>
                         <td>${matchStatusBadge(m.matchStatus)}</td>
                     </tr>`).join('');
+                } else {
+                    document.getElementById('dash-matches-table').innerHTML = '<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--n400)">Error al cargar partidos</td></tr>';
                 }
 
                 if (teams.status==='fulfilled') {
@@ -1480,6 +1490,8 @@
                     <td style="font-size:12px;color:var(--n400)">${t.playedMatches||0}</td>
                     <td><b style="color:var(--g600)">${t.points||0}</b></td>
                 </tr>`).join('');
+                } else {
+                    document.getElementById('dash-teams-table').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--n400)">Error al cargar clasificación</td></tr>';
                 }
             } catch(e) { toast(e.message,'error'); }
         }
