@@ -23,5 +23,6 @@ public class NewMatchRequestDTO {
     @NotNull
     private Boolean localMatch;
 
+    @NotNull
     private String otherTeamUuid;
 }
