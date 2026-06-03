@@ -28,6 +28,7 @@ public class Match {
     @Column(updatable = false, nullable = false, unique = true)
     private UUID uuid = UUID.randomUUID();
 
+    @Column(unique = true)
     private LocalDate matchDate;
     private LocalTime matchTime;
 
