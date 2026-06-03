@@ -56,9 +56,11 @@ public class SecurityConfiguration {
                         .requestMatchers("verify/**").permitAll()
                         .requestMatchers("/img/**").permitAll()
                         .requestMatchers("/*.html", "/*.css", "/*.js", "/", "/favicon.ico").permitAll()
+                        .requestMatchers("/h2-console/**").permitAll()
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .headers(headers -> headers.frameOptions(frame -> frame.disable()));
 
         return http.build();
     }
